@@ -1,0 +1,24 @@
+[package]
+name = "mindz"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.70"
+description = "Learn AI by watching it think: gradient descent and BPE tokenization recorded step by step with real numbers, the same runs as the mindz desktop app."
+license = "MIT"
+authors = ["Bayram Kotan"]
+repository = "https://github.com/bayramkotan/mindz"
+homepage = "https://github.com/bayramkotan/mindz"
+readme = "README.md"
+keywords = ["machine-learning", "tokenizer", "gradient-descent", "education", "ai"]
+categories = ["science", "visualization", "command-line-utilities"]
+include = ["/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/rust/lib.rs", "/rust/main.rs"]
+
+[lib]
+name = "mindz"
+path = "rust/lib.rs"
+
+[[bin]]
+name = "mindz"
+path = "rust/main.rs"
+
+[dependencies]

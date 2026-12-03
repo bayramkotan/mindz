@@ -1,0 +1,190 @@
+name: release
+
+# Tag push (vX.Y.Z): the run is named after the tagged commit's title, e.g. "v0.0.3: ...".
+# Manual run: "vX.Y.Z: manual publish".
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('v{0}: manual publish', inputs.version) || '' }}"
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (without v), e.g. 0.0.3"
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+  REF: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Qt runtime libraries
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      - name: Version matches the tag
+        run: |
+          V="${VERSION#v}"
+          grep -q "^version = \"$V\"" pyproject.toml
+          grep -q "__version__ = \"$V\"" src/mindz/__init__.py
+          grep -q "\"version\": \"$V\"" package.json
+          grep -q "^version = \"$V\"" Cargo.toml
+      - name: Python tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          pip install -e .[dev]
+          pytest -q
+      - name: JavaScript tests
+        run: npm test
+      - name: Rust tests
+        run: cargo test --locked
+
+  # ------------------------------------------------------------------ portable desktop builds
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+          - os: ubuntu-22.04
+          - os: macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Linux packaging tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libfontconfig1 libdbus-1-3 file
+      - name: Build
+        shell: bash
+        run: |
+          pip install . pyinstaller pillow
+          python packaging/build.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mindz-${{ runner.os }}
+          path: |
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.zip
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/download-artifact@v8
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Create or update the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="v${VERSION#v}"
+          ls -la assets
+          if gh release view "$V" >/dev/null 2>&1; then
+            gh release upload "$V" assets/* --clobber
+          else
+            gh release create "$V" assets/* --title "$V" --notes-from-tag --verify-tag
+          fi
+
+  # ------------------------------------------------------------------ registries
+  pypi:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build and upload to PyPI
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          pip install build twine
+          python -m build
+          twine check dist/*
+          twine upload --skip-existing dist/*
+
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # npm Trusted Publishing: no token, no OTP
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      # no registry-url: setup-node would write a placeholder token into .npmrc,
+      # and npm must authenticate with the OIDC token only
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Publish to npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          V="${VERSION#v}"
+          # ask the registry anonymously, so a bad token can never make this check lie
+          if curl -sf "https://registry.npmjs.org/mindz/$V" >/dev/null; then
+            echo "mindz $V is already on npm"
+          else
+            npm install -g npm@latest
+            npm --version
+            # first release: the package does not exist yet, so Trusted Publishing cannot be set up;
+            # an NPM_TOKEN secret publishes it once. Later releases use OIDC (Trusted Publisher)
+            # and the secret can be deleted.
+            if [ -n "$NPM_TOKEN" ]; then
+              echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
+            fi
+            npm publish --access public
+          fi
+
+  crates:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.REF }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          V="${VERSION#v}"
+          if curl -sf -A "mindz-release" "https://crates.io/api/v1/crates/mindz/$V" >/dev/null; then
+            echo "mindz $V is already on crates.io"
+          else
+            cargo publish --locked
+          fi

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mindz"
+version = "0.0.1"
+description = "Learn AI by watching it think: machine learning, neural networks, tokenization, attention and language models, step by step with play, pause and scrub."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Bayram Kotan" }]
+keywords = ["machine learning", "deep learning", "artificial intelligence", "nlp", "transformer", "attention", "education", "visualization", "pyside6"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Education",
+    "Environment :: X11 Applications :: Qt",
+]
+dependencies = ["PySide6>=6.6", "numpy>=1.24"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/bayramkotan/mindz"
+Issues = "https://github.com/bayramkotan/mindz/issues"
+
+[project.scripts]
+mindz = "mindz.cli:main"
+mz = "mindz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mindz.assets" = ["icon.png", "fonts/*.ttf", "fonts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
