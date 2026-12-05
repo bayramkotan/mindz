@@ -1,10 +1,17 @@
-//! mindz for Rust: the same gradient-descent and BPE runs as the Python desktop app,
-//! recorded step by step. The data come from the same tiny random generator (mulberry32),
-//! so every number matches the Python package.
+//! mindz for Rust: the lessons of the Python desktop app, recorded step by step, a command line
+//! that prints every step in ten languages and (feature "gui") a native desktop window.
+//! Linear regression and BPE use the same tiny random generator (mulberry32) as Python, so their
+//! numbers match the Python package exactly (tests/golden.json).
+
+pub mod i18n;
+pub mod lessons;
+#[cfg(feature = "gui")]
+pub mod gui;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const TOPICS: [&str; 6] = ["linreg", "kmeans", "mlp", "tokens", "attention", "sampling"];
-pub const PORTED: [&str; 2] = ["linreg", "tokens"];
+pub const TOPICS: [&str; 17] = ["linreg", "logreg", "overfit", "knn", "tree", "kmeans", "mlp", "conv", "tokens", "embed",
+                                "attention", "block", "learnattn", "sampling", "beam", "qlearn", "diffusion"];
+pub use lessons::PORTED;
 
 // ------------------------------------------------------------------ random numbers
 pub struct Rng {
@@ -26,6 +33,13 @@ impl Rng {
 
     pub fn uniform(&mut self, lo: f64, hi: f64) -> f64 {
         lo + (hi - lo) * (self.next_u32() as f64 / 4294967296.0)
+    }
+
+    /// Normal numbers by Box–Muller (the lessons other than linear regression and BPE).
+    pub fn normal(&mut self, mean: f64, sd: f64) -> f64 {
+        let u1 = (self.next_u32() as f64 + 1.0) / 4294967297.0;
+        let u2 = self.next_u32() as f64 / 4294967296.0;
+        mean + sd * (-2.0 * u1.ln()).sqrt() * (std::f64::consts::TAU * u2).cos()
     }
 }
 
@@ -97,10 +111,26 @@ pub fn linreg(lr: f64, steps: usize, noise: f64, seed: u32) -> LinReg {
 pub const WORD_MARK: &str = "▁";
 pub const DEFAULT_TEXT_TR: &str = "evler evlerde evde ev kitaplar kitaplarda kitap okullar okullarda okul";
 pub const DEFAULT_TEXT_EN: &str = "low lower lowest new newer newest wide wider widest slow slower slowest";
-const PUNCT: &str = ".,;:!?\"'()[]{}…“”‘’";
+const PUNCT: &str = ".,;:!?\"'()[]{}…“”‘’«»„،؛؟。，、！？";
+
+/// The BPE lesson's default text in a language (the same as in Python).
+pub fn default_text(lang: &str) -> &'static str {
+    match lang {
+        "tr" => "evler evlerde evde ev kitaplar kitaplarda kitap okullar okullarda okul",
+        "az" => "evlər evlərdə evdə ev kitablar kitablarda kitab məktəblər məktəblərdə məktəb",
+        "de" => "spielen spielte spielt gespielt lernen lernte lernt gelernt machen machte macht gemacht",
+        "fr" => "manger mangeons mangez mangent parler parlons parlez parlent chanter chantons chantez chantent",
+        "es" => "hablar hablamos hablaban comer comemos comían vivir vivimos vivían cantar cantamos cantaban",
+        "ru" => "читать читаю читаешь читает писать пишу пишешь пишет играть играю играешь играет",
+        "ar" => "كتب كاتب مكتوب كتاب مكتبة كتابة درس دارس مدرسة دروس علم عالم معلم",
+        "fa" => "کتاب کتاب‌ها کتابخانه دانش دانشجو دانشگاه کار کارگر کارخانه خانه خانه‌ها",
+        "zh" => "人工 智能 人工 神经 网络 机器 学习 深度 学习 学习 机器 学生",
+        _ => DEFAULT_TEXT_EN,
+    }
+}
 
 pub fn lower(text: &str, lang: &str) -> String {
-    let t = if lang == "tr" { text.replace('İ', "i").replace('I', "ı") } else { text.to_string() };
+    let t = if lang == "tr" || lang == "az" { text.replace('İ', "i").replace('I', "ı") } else { text.to_string() };
     t.to_lowercase().replace("i\u{0307}", "i")
 }
 
@@ -195,6 +225,93 @@ pub fn bpe(text: &str, merges: usize, lang: &str) -> Bpe {
     }
     let ids = tokens.iter().map(|t| vocab.iter().position(|v| v == t).unwrap()).collect();
     Bpe { words: order, merges: history, split, vocab, tokens, ids }
+}
+
+/// One merge of BPE: the pair, its count, all pair counts before it, and the words and vocabulary after it.
+pub struct MergeStep {
+    pub a: String,
+    pub b: String,
+    pub count: usize,
+    pub pairs: Vec<(String, String, usize)>,
+    pub split: Vec<Vec<String>>,
+    pub vocab: Vec<String>,
+}
+
+pub struct BpeSteps {
+    pub words: Vec<(String, usize)>,
+    pub first: Vec<Vec<String>>,
+    pub base_vocab: Vec<String>,
+    pub merges: Vec<MergeStep>,
+}
+
+/// BPE recorded merge by merge (the same rules as `bpe`).
+pub fn bpe_steps(text: &str, merges: usize, lang: &str) -> BpeSteps {
+    let mut words: Vec<(String, usize)> = Vec::new();
+    for w in split_words(text, lang) {
+        match words.iter_mut().find(|(o, _)| *o == w) {
+            Some((_, c)) => *c += 1,
+            None => words.push((w, 1)),
+        }
+    }
+    let first: Vec<Vec<String>> = words
+        .iter()
+        .map(|(w, _)| std::iter::once(WORD_MARK.to_string()).chain(w.chars().map(|c| c.to_string())).collect())
+        .collect();
+    let mut vocab: Vec<String> = Vec::new();
+    for s in &first {
+        for t in s {
+            if !vocab.contains(t) {
+                vocab.push(t.clone());
+            }
+        }
+    }
+    let base_vocab = vocab.clone();
+    let mut split = first.clone();
+    let mut out = Vec::new();
+    for _ in 0..merges {
+        let mut pc: Vec<(String, String, usize)> = Vec::new();
+        for (wi, toks) in split.iter().enumerate() {
+            for pair in toks.windows(2) {
+                match pc.iter_mut().find(|(a, b, _)| *a == pair[0] && *b == pair[1]) {
+                    Some((_, _, c)) => *c += words[wi].1,
+                    None => pc.push((pair[0].clone(), pair[1].clone(), words[wi].1)),
+                }
+            }
+        }
+        if pc.is_empty() {
+            break;
+        }
+        let mut best = 0;
+        for (i, p) in pc.iter().enumerate() {
+            if p.2 > pc[best].2 {
+                best = i;
+            }
+        }
+        let (a, b, bc) = pc[best].clone();
+        if bc < 2 {
+            break;
+        }
+        let new = format!("{a}{b}");
+        for toks in split.iter_mut() {
+            let mut o = Vec::new();
+            let mut i = 0;
+            while i < toks.len() {
+                if i + 1 < toks.len() && toks[i] == a && toks[i + 1] == b {
+                    o.push(new.clone());
+                    i += 2;
+                } else {
+                    o.push(toks[i].clone());
+                    i += 1;
+                }
+            }
+            *toks = o;
+        }
+        if !vocab.contains(&new) {
+            vocab.push(new);
+        }
+        out.push(MergeStep { a, b, count: bc, pairs: pc, split: split.clone(), vocab: vocab.clone() });
+    }
+    BpeSteps { words, first, base_vocab, merges: out }
 }
 
 #[cfg(test)]

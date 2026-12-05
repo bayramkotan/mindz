@@ -41,8 +41,13 @@ def logreg_data(seed: int = 4, n: int = 30):
     return X, y
 
 
-def build_logreg(lr=1.0, seed=4) -> Trace:
-    X, y = logreg_data(int(seed))
+def _cls(data):
+    d = np.array(data, float)
+    return d[:, :2], d[:, 2]
+
+
+def build_logreg(lr=1.0, seed=4, data=None) -> Trace:
+    X, y = _cls(data) if data else logreg_data(int(seed))
     lr = float(lr)
     w = np.array([-0.9, 0.6])
     b = 0.3
@@ -134,9 +139,13 @@ def ridge(x, y, d, lam):
     return np.linalg.solve(A.T @ A + reg + 1e-12 * np.eye(d + 1), A.T @ y)
 
 
-def build_overfit(lam=0.0, noise=0.25, seed=5) -> Trace:
+def build_overfit(lam=0.0, noise=0.25, seed=5, data=None) -> Trace:
     lam, noise = float(lam), float(noise)
-    xt, yt, xv, yv, f = overfit_data(noise, int(seed))
+    if data:   # your points: every second one (in x order) is held out for validation
+        d = np.array(sorted(map(tuple, data)), float)
+        xt, yt, xv, yv, f = d[0::2, 0], d[0::2, 1], d[1::2, 0], d[1::2, 1], None
+    else:
+        xt, yt, xv, yv, f = overfit_data(noise, int(seed))
     rec = Recorder()
     rec.set(xt=xt, yt=yt, xv=xv, yv=yv)
     rec.add("of_data", 0, ["train", "val"], [], f"n_train = {len(xt)}   n_val = {len(xv)}", "train_val",
@@ -162,7 +171,7 @@ def build_overfit(lam=0.0, noise=0.25, seed=5) -> Trace:
     rec.add("of_done", MAXDEG + 1, ["curve", "best"], [],
             f"best degree = {best}   MSE val = {va_err[best - 1]:.4f}", "regularization",
             best=best, ev=f"{va_err[best - 1]:.4f}", lam=f"{lam:g}")
-    return Trace("overfit", rec.frames, {"xs": xs, "truth": f(xs), "lam": lam, "best": best})
+    return Trace("overfit", rec.frames, {"xs": xs, "truth": None if f is None else f(xs), "lam": lam, "best": best})
 
 
 # ====================================================================== k nearest neighbours
@@ -203,9 +212,9 @@ def knn_predict(X, y, Q, k):
     return out
 
 
-def build_knn(k=5, dataset="blobs", seed=3) -> Trace:
-    k = int(k)
-    X, y = two_class_data(dataset, int(seed))
+def build_knn(k=5, dataset="blobs", seed=3, data=None) -> Trace:
+    X, y = _cls(data) if data else two_class_data(dataset, int(seed))
+    k = min(int(k), len(X))
     nc = int(y.max()) + 1
     rng = np.random.default_rng(int(seed) + 100)
     queries = rng.uniform(-0.9, 0.9, (3, 2))
@@ -272,9 +281,9 @@ def best_split(X, y, nc):
     return best[0], best[1], best[2], scans
 
 
-def build_tree(depth=3, dataset="moons", seed=2) -> Trace:
+def build_tree(depth=3, dataset="moons", seed=2, data=None) -> Trace:
     depth = int(depth)
-    X, y = two_class_data(dataset, int(seed))
+    X, y = _cls(data) if data else two_class_data(dataset, int(seed))
     nc = int(y.max()) + 1
     rec = Recorder()
     rec.set(X=X, yc=y)

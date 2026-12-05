@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mindz"
-version = "0.0.3"
+version = "0.0.4"
 description = "Learn AI by watching it think: 17 step-by-step lessons from linear regression to Transformers, Q-learning and diffusion, with play, pause and scrub, in ten languages."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,7 +20,7 @@ classifiers = [
     "Topic :: Education",
     "Environment :: X11 Applications :: Qt",
 ]
-dependencies = ["PySide6>=6.6", "numpy>=1.24"]
+dependencies = ["PySide6>=6.6", "numpy>=1.24", "Pillow>=9"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]

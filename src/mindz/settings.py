@@ -22,6 +22,20 @@ DEFAULTS = {
     "mono_font": None,
     "ui_scale": 1.0,
     "diagram_scale": 1.0,
+    "data": {},            # topic → your own data (points, picture, text)
+    "recent": [],          # recently opened or saved session files
+    "last_dir": "",        # folder of the last import / export
+    "auto_update": True,   # look for a new version once a day at start
+    "last_update_check": 0,
+    "autoplay": False,     # start playing when a lesson opens
+    "reopen_topic": True,  # open the last lesson at start
+    "live_params": True,   # sliders recompute while you drag
+    "export_scale": 2,     # PNG size: 1 → 1200×680, 2 → 2400×1360, 3 → 3600×2040
+    "gif_fps": 4,
+    "gif_width": 960,
+    "pdf_all_frames": False,   # PDF report: every step (True) or the moments of the lesson (False)
+    "pdf_explain": True,       # PDF report: add the explanation of each step's concept
+    "pdf_light": True,         # PDF report: print-friendly light colours
 }
 
 
@@ -56,6 +70,8 @@ class Settings(dict):
         except (OSError, ValueError):
             pass
         self["params"] = {k: dict(v) for k, v in (self.get("params") or {}).items() if isinstance(v, dict)}
+        self["data"] = dict(self.get("data") or {}) if isinstance(self.get("data"), dict) else {}
+        self["recent"] = [r for r in (self.get("recent") or []) if isinstance(r, str)][:10]
         if not self.get("lang"):
             self["lang"] = system_lang()
 
@@ -65,3 +81,9 @@ class Settings(dict):
             self.path.write_text(json.dumps(self, indent=2, ensure_ascii=False), encoding="utf-8")
         except OSError:
             pass
+
+
+def add_recent(settings: "Settings", path: str) -> None:
+    rec = [p for p in settings.get("recent", []) if p != path]
+    settings["recent"] = [path] + rec[:9]
+    settings.save()

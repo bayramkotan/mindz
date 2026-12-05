@@ -157,8 +157,11 @@ def ideal_x0(xt, X0, abar):
     return w @ X0
 
 
-def build_diffusion(shape="spiral", seed=2) -> Trace:
-    X0 = diff_data(shape, int(seed))
+def build_diffusion(shape="spiral", seed=2, data=None) -> Trace:
+    if data and shape != "images":
+        X0 = np.array(data, float)[:, :2]
+    else:
+        X0 = diff_data(shape, int(seed))
     ab = schedule()
     rng = np.random.default_rng(int(seed) + 9)
     images = shape == "images"

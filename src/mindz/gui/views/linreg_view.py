@@ -76,6 +76,7 @@ class LinRegView(Canvas):
         self.panel(p, left, ui(L, "data_line"))
         pr = QRectF(left.x() + 52, left.y() + 44, left.width() - 80, left.height() - 84)
         pl = Plot(pr, X0, X1, Y0, Y1)
+        self.data_plot = pl
         pl.axes(p, pal, ticks_x=(-2, 0, 2, 4), ticks_y=(-2, 0, 2, 4, 6), label_x="x", label_y="y")
         p.save()
         p.setClipRect(pr.adjusted(-2, -2, 2, 2))

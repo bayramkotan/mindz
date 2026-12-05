@@ -68,6 +68,7 @@ def defaults(topic: str) -> dict:
 def build(topic: str, lang: str = "en", **params) -> Trace:
     p = defaults(topic)
     p.update({k: v for k, v in params.items() if k in p and v is not None})
+    data = params.get("data")
     from . import more_dl, more_gen, more_ml, more_tf
     fn = {"linreg": build_linreg, "kmeans": build_kmeans, "mlp": build_mlp, "tokens": build_tokens,
           "attention": build_attention, "sampling": build_sampling, "logreg": more_ml.build_logreg,
@@ -75,6 +76,10 @@ def build(topic: str, lang: str = "en", **params) -> Trace:
           "conv": more_dl.build_conv, "embed": more_dl.build_embed, "block": more_tf.build_block,
           "learnattn": more_tf.build_learnattn, "beam": more_tf.build_beam, "qlearn": more_gen.build_qlearn,
           "diffusion": more_gen.build_diffusion}[topic]
+    if data is not None:
+        from .userdata import KIND
+        if KIND.get(topic) in ("xy", "pts", "cls", "img", "corpus"):
+            p["data"] = data
     if topic in LANG_TOPICS:
         return fn(lang=lang if lang in lexicon.CORPUS else "en", **p)
     return fn(**p)
@@ -110,8 +115,12 @@ def gd_step(x, y, w, b, lr):
     return yhat, e, loss, dw, db, w - lr * dw, b - lr * db
 
 
-def build_linreg(lr=0.08, steps=40, noise=0.8, seed=3) -> Trace:
-    x, y = linreg_data(int(seed), float(noise))
+def build_linreg(lr=0.08, steps=40, noise=0.8, seed=3, data=None) -> Trace:
+    if data:
+        d = np.array(sorted(map(tuple, data)), float)
+        x, y = d[:, 0], d[:, 1]
+    else:
+        x, y = linreg_data(int(seed), float(noise))
     n = len(x)
     A = np.vstack([x, np.ones(n)]).T
     wopt, bopt = np.linalg.lstsq(A, y, rcond=None)[0]
@@ -181,9 +190,10 @@ def kmeans_data(blobs: int = 3, seed: int = 11, per: int = 22):
     return X
 
 
-def build_kmeans(k=3, seed=4, blobs=3) -> Trace:
+def build_kmeans(k=3, seed=4, blobs=3, data=None) -> Trace:
     k, blobs = int(k), int(blobs)
-    X = kmeans_data(blobs)
+    X = np.array(data, float)[:, :2] if data else kmeans_data(blobs)
+    k = min(k, len(X))
     rng = np.random.default_rng(int(seed))
     C = X[rng.choice(len(X), size=k, replace=False)].copy()
     rec = Recorder()
@@ -294,8 +304,12 @@ def _grid_probs(W1, b1, W2, b2):
     return P.reshape(GRID, GRID)
 
 
-def build_mlp(dataset="circle", hidden=4, lr=1.0, seed=2) -> Trace:
-    X, y = mlp_data(dataset)
+def build_mlp(dataset="circle", hidden=4, lr=1.0, seed=2, data=None) -> Trace:
+    if data:
+        d = np.array(data, float)
+        X, y = d[:, :2], d[:, 2]
+    else:
+        X, y = mlp_data(dataset)
     H = int(hidden)
     rng = np.random.default_rng(int(seed))
     W1 = rng.normal(0, 1.2, (H, 2))

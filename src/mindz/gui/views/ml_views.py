@@ -69,6 +69,7 @@ class LogRegView(Canvas):
         side = min(reg.width() - 70, reg.height() - 80)
         pr = QRectF(reg.x() + 46, reg.y() + 46, side, side)
         pl = Plot(pr, -lim, lim, -lim, lim)
+        self.data_plot = pl
         p.drawImage(pr, grid_image(pal, self.val("grid"), [pal.neg, pal.pos], size=side))
         self.hit(pr, "grid", "decision_boundary")
         pl.axes(p, pal, ticks_x=(-1, 0, 1), ticks_y=(-1, 0, 1), label_x="x₁", label_y="x₂")
@@ -167,16 +168,18 @@ class OverfitView(Canvas):
         self.panel(p, left, ui(L, "data_line"))
         pr = QRectF(left.x() + 52, left.y() + 46, left.width() - 80, left.height() - 96)
         pl = Plot(pr, -1.1, 1.1, -2.2, 2.2)
+        self.data_plot = pl
         pl.axes(p, pal, ticks_x=(-1, 0, 1), ticks_y=(-2, -1, 0, 1, 2), label_x="x", label_y="y")
         p.save()
         p.setClipRect(pr)
         xs, truth = meta["xs"], meta["truth"]
-        path = QPainterPath()
-        for k, (a, b) in enumerate(zip(xs, truth)):
-            path.moveTo(pl.pt(a, b)) if k == 0 else path.lineTo(pl.pt(a, b))
-        p.setPen(QPen(pal.faint, 1.4, Qt.PenStyle.DashLine))
-        p.setBrush(Qt.BrushStyle.NoBrush)
-        p.drawPath(path)
+        if truth is not None:          # your own points have no known rule behind them
+            path = QPainterPath()
+            for k, (a, b) in enumerate(zip(xs, truth)):
+                path.moveTo(pl.pt(a, b)) if k == 0 else path.lineTo(pl.pt(a, b))
+            p.setPen(QPen(pal.faint, 1.4, Qt.PenStyle.DashLine))
+            p.setBrush(Qt.BrushStyle.NoBrush)
+            p.drawPath(path)
         cv = self.val("curve")
         if cv is not None:
             path = QPainterPath()
@@ -204,8 +207,10 @@ class OverfitView(Canvas):
                 self.hit(QRectF(q.x() - 7, q.y() - 7, 14, 14), "pts", concept)
         p.restore()
         ly = pr.bottom() + 22
-        for k, (col, name, sq) in enumerate(((pal.h, ui(L, "train"), False), (pal.pos, ui(L, "validation"), True),
-                                             (pal.faint, ui(L, "truth"), None))):
+        legend = [(pal.h, ui(L, "train"), False), (pal.pos, ui(L, "validation"), True)]
+        if truth is not None:
+            legend.append((pal.faint, ui(L, "truth"), None))
+        for k, (col, name, sq) in enumerate(legend):
             x = pr.x() + k * 170
             p.setPen(Qt.PenStyle.NoPen)
             p.setBrush(col)
@@ -296,6 +301,7 @@ class KNNView(Canvas):
         side = min(area.width() - 80, area.height() - 60)
         pr = QRectF(area.x() + 46 + (area.width() - 80 - side) / 2, area.y() + 26, side, side)
         pl = Plot(pr, -lim, lim, -lim, lim)
+        self.data_plot = pl
         grid = self.val("grid")
         if grid is not None:
             p.drawImage(pr, grid_image(pal, grid, cols, alpha=0.9, size=side))
@@ -430,6 +436,7 @@ class TreeView(Canvas):
         side = min(area.width() - 80, area.height() - 60)
         pr = QRectF(area.x() + 46, area.y() + 26, side, side)
         pl = Plot(pr, -lim, lim, -lim, lim)
+        self.data_plot = pl
         for nd in nodes:
             if not nd["leaf"]:
                 continue

@@ -2,23 +2,21 @@
 explanations and lessons on the right."""
 from __future__ import annotations
 
-import json
 import re
-import threading
-import urllib.request
 
-from PySide6.QtCore import QObject, QPoint, QPointF, Qt, Signal
+from PySide6.QtCore import QPoint, QPointF, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QActionGroup, QFont, QKeySequence
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QCheckBox, QComboBox, QFormLayout, QFrame, QHBoxLayout,
                                QLabel, QLineEdit, QListWidget, QListWidgetItem, QMainWindow, QMessageBox, QPushButton,
-                               QRadioButton, QScrollArea, QSizePolicy, QSpinBox, QStackedWidget, QTabWidget,
+                               QRadioButton, QScrollArea, QSizePolicy, QSlider, QSpinBox, QStackedWidget, QTabWidget,
                                QTextBrowser, QVBoxLayout, QWidget)
 
 from .. import __version__
-from ..core import glossary, lessons, lexicon, topics
+from ..core import glossary, lessons, lexicon, topics, userdata
 from ..core.i18n import LANGS, is_rtl, lang_name, phase, ui
 from ..settings import Settings
 from . import theme
+from .actions import ISSUES, RELEASES, ActionsMixin
 from .dialogs import SettingsDialog
 from .player import SPEEDS, Player
 from .theme import THEME_ORDER, Palette, stylesheet
@@ -76,18 +74,6 @@ def eyebrow(text: str = "") -> QLabel:
 
 def _plain(html: str) -> str:
     return re.sub(r"<[^>]+>", "", html)
-
-
-def _vtuple(v: str):
-    out = []
-    for part in v.split("."):
-        num = "".join(ch for ch in part if ch.isdigit())
-        out.append(int(num) if num else 0)
-    return tuple(out)
-
-
-class _UpdateSignal(QObject):
-    done = Signal(str, str)
 
 
 class ConceptPopup(QFrame):
@@ -240,14 +226,23 @@ class LessonPanel(QWidget):
         self.result.setStyleSheet(f"color: {'#8DCB7C' if ok else '#EC6B6B'}; font-weight: 600;")
 
 
-class MainWindow(QMainWindow):
+class MainWindow(ActionsMixin, QMainWindow):
     def __init__(self, settings: Settings | None = None) -> None:
         super().__init__()
         self.s = settings or Settings()
         self.lang = self.s["lang"] if self.s["lang"] in LANGS else "en"
         self._apply_fonts()
         self.pal = Palette(self.s["theme"])
-        self.topic = self.s["topic"] if self.s["topic"] in topics.TOPICS else "linreg"
+        self.topic = self.s["topic"] if self.s["topic"] in topics.TOPICS and self.s.get("reopen_topic", True) \
+            else "linreg"
+        self.editing = False
+        self.session_path = None
+        self.latest_version = None
+        self._live = QTimer(self)
+        self._live.setSingleShot(True)
+        self._live.setInterval(140)
+        self._live.timeout.connect(self._apply_live)
+        self._pending: dict = {}
         self.trace = None
         self.follow = True
         self.concept = "machine_learning"
@@ -257,8 +252,6 @@ class MainWindow(QMainWindow):
         self.player.loop = bool(self.s.get("loop", False))
         self.popup = ConceptPopup(self)
         self.popup.more.connect(self._more)
-        self._upd = _UpdateSignal()
-        self._upd.done.connect(self._update_result)
 
         self.setWindowTitle(f"mindz {__version__}")
         scr = QApplication.primaryScreen()
@@ -276,6 +269,7 @@ class MainWindow(QMainWindow):
         self.apply_theme()
         self.retranslate()
         self.select_topic(self.topic)
+        QTimer.singleShot(2500, self.auto_check_updates)
 
     # ================================================================== layout
     def _build(self) -> None:
@@ -331,6 +325,8 @@ class MainWindow(QMainWindow):
         self.params_lay.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         sl.addWidget(self.params_box)
         sl.addSpacing(12)
+        self._build_data_box(sl)
+        sl.addSpacing(12)
         self.lbl_concepts = eyebrow()
         sl.addWidget(self.lbl_concepts)
         self.concepts = QListWidget()
@@ -374,6 +370,7 @@ class MainWindow(QMainWindow):
                       "qlearn": QLearnView(), "diffusion": DiffusionView()}
         for v in self.views.values():
             v.clicked.connect(self._canvas_click)
+            v.dataEdited.connect(self._canvas_data)
             self.stage.addWidget(v)
         cl.addWidget(self.stage, 1)
 
@@ -534,13 +531,17 @@ class MainWindow(QMainWindow):
         for key, (kind, spec, _default) in topics.PARAMS[self.topic].items():
             label = QLabel(ui(L, "p_" + key))
             label.setObjectName("muted")
-            if kind == "choice":
+            if kind == "choice" and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in spec):
+                w = self._slider_choice(key, spec, vals[key])
+            elif kind == "choice":
                 w = QComboBox()
                 for v in spec:
                     w.addItem(self._choice_label(key, v), v)
                 idx = max(0, spec.index(vals[key]) if vals[key] in spec else 0)
                 w.setCurrentIndex(idx)
                 w.currentIndexChanged.connect(lambda i, k=key, w=w: self._set_param(k, w.itemData(i)))
+            elif kind == "int" and spec[1] - spec[0] <= 160:
+                w = self._slider_int(key, spec, int(vals[key]))
             elif kind == "int":
                 w = QSpinBox()
                 w.setRange(*spec)
@@ -560,7 +561,7 @@ class MainWindow(QMainWindow):
                     items = lexicon.BEAM_STARTS[LL]
                 else:
                     from ..core.more_dl import cooccurrence, sentences
-                    items = cooccurrence(sentences(LL))[0]
+                    items = cooccurrence(sentences(LL, self.custom_data("embed")))[0]
                 for v in items:
                     w.addItem(v, v)
                 i = w.findData(vals[key])
@@ -593,6 +594,11 @@ class MainWindow(QMainWindow):
                 self.param_widgets[key] = edit
                 continue
             w.setFocusPolicy(Qt.FocusPolicy.StrongFocus if kind != "choice" else Qt.FocusPolicy.ClickFocus)
+            if isinstance(w, QWidget) and w.property("slider"):
+                self.params_lay.addRow(label)
+                self.params_lay.addRow(w)
+                self.param_widgets[key] = w
+                continue
             self.params_lay.addRow(label, w)
             self.param_widgets[key] = w
         reset = QPushButton(ui(L, "reset_params"))
@@ -600,6 +606,70 @@ class MainWindow(QMainWindow):
         reset.setCursor(Qt.CursorShape.PointingHandCursor)
         reset.clicked.connect(self.reset_params)
         self.params_lay.addRow(reset)
+
+    # ---------------- sliders: the run is recomputed while you drag (or when you let go)
+    def _slider_row(self, key: str, slider: QSlider, text: str) -> QWidget:
+        box = QWidget()
+        box.setProperty("slider", True)
+        h = QHBoxLayout(box)
+        h.setContentsMargins(0, 0, 0, 0)
+        h.setSpacing(10)
+        lab = QLabel(text)
+        lab.setObjectName("sliderVal")
+        lab.setMinimumWidth(52)
+        lab.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        slider.setOrientation(Qt.Orientation.Horizontal)
+        slider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        h.addWidget(slider, 1)
+        h.addWidget(lab)
+        box.value_label = lab
+        box.slider = slider
+        return box
+
+    def _slider_int(self, key: str, spec, value: int) -> QWidget:
+        s = QSlider()
+        s.setRange(*spec)
+        s.setValue(value)
+        s.setPageStep(max(1, (spec[1] - spec[0]) // 10))
+        box = self._slider_row(key, s, str(value))
+        s.valueChanged.connect(lambda v, k=key, b=box: (b.value_label.setText(str(v)), self._live_param(k, int(v))))
+        s.sliderReleased.connect(lambda k=key, s=s: self._commit_param(k, int(s.value())))
+        return box
+
+    def _slider_choice(self, key: str, spec, value) -> QWidget:
+        s = QSlider()
+        s.setRange(0, len(spec) - 1)
+        s.setPageStep(1)
+        s.setTickPosition(QSlider.TickPosition.TicksBelow)
+        s.setTickInterval(1)
+        i = spec.index(value) if value in spec else 0
+        s.setValue(i)
+        box = self._slider_row(key, s, self._choice_label(key, spec[i]))
+        s.valueChanged.connect(lambda j, k=key, b=box, sp=spec: (b.value_label.setText(self._choice_label(k, sp[j])),
+                                                                 self._live_param(k, sp[j])))
+        s.sliderReleased.connect(lambda k=key, s=s, sp=spec: self._commit_param(k, sp[s.value()]))
+        return box
+
+    def _live_param(self, key: str, value) -> None:
+        self._pending[key] = value
+        slider = self.param_widgets.get(key)
+        dragging = slider is not None and hasattr(slider, "slider") and slider.slider.isSliderDown()
+        if dragging and not self.s.get("live_params", True):
+            return
+        self._live.start()
+
+    def _apply_live(self) -> None:
+        if not self._pending:
+            return
+        self.s["params"].setdefault(self.topic, {}).update(self._pending)
+        self._pending = {}
+        self.s.save()
+        self.rebuild(keep_index=True, quiet=True)
+
+    def _commit_param(self, key: str, value) -> None:
+        self._pending[key] = value
+        self._live.stop()
+        self._apply_live()
 
     def reset_params(self) -> None:
         self.s["params"].pop(self.topic, None)
@@ -624,7 +694,28 @@ class MainWindow(QMainWindow):
         mb = self.menuBar()
         mb.clear()
         L = self.lang
+        pts = userdata.KIND.get(self.topic) in ("xy", "pts", "cls")
+
         m = mb.addMenu(ui(L, "menu_file"))
+        self._act(m, ui(L, "new_session"), self.new_session, "Ctrl+N")
+        self._act(m, ui(L, "open_session") + "…", self.open_session, "Ctrl+O")
+        rm = m.addMenu(ui(L, "recent"))
+        self._fill_recent(rm)
+        self._act(m, ui(L, "save_session"), self.save_session, "Ctrl+S")
+        self._act(m, ui(L, "save_session_as") + "…", lambda: self.save_session(True), "Ctrl+Shift+S")
+        m.addSeparator()
+        self._act(m, ui(L, "data_import") + "…", self.import_data, "Ctrl+I")
+        em = m.addMenu(ui(L, "export"))
+        self._act(em, ui(L, "export_pdf") + "…", self.export_pdf, "Ctrl+P")
+        em.addSeparator()
+        self._act(em, ui(L, "export_png") + "…", self.export_png, "Ctrl+Shift+E")
+        self._act(em, ui(L, "export_svg") + "…", self.export_svg)
+        em.addSeparator()
+        self._act(em, ui(L, "export_gif") + "…", self.export_gif)
+        self._act(em, ui(L, "export_mp4") + "…", self.export_mp4)
+        em.addSeparator()
+        self._act(em, ui(L, "export_data") + "…", self.export_data)
+        m.addSeparator()
         self._act(m, ui(L, "settings"), self.open_settings, "Ctrl+,")
         m.addSeparator()
         self._act(m, ui(L, "quit"), self.close, "Ctrl+Q")
@@ -640,11 +731,16 @@ class MainWindow(QMainWindow):
         for k in LANGS:
             g2.addAction(self._act(lm, lang_name(k), lambda _=False, k=k: self.set_lang(k), checkable=True,
                                    checked=self.lang == k))
+        zm = m.addMenu(ui(L, "text_size"))
+        for pct in (90, 100, 110, 125, 140):
+            self._act(zm, f"{pct} %", lambda _=False, v=pct: self._set_scale(v / 100), checkable=True,
+                      checked=abs(float(self.s.get("ui_scale", 1.0)) * 100 - pct) < 1)
         m.addSeparator()
         self._act(m, ui(L, "show_left"), lambda on: self._panel("show_left", self.sidebar, on), "Ctrl+B", True,
                   self.sidebar.isVisible())
         self._act(m, ui(L, "show_right"), lambda on: self._panel("show_right", self.explain, on), "Ctrl+E", True,
                   self.explain.isVisible())
+        self._act(m, ui(L, "fullscreen"), self._fullscreen, "F11", True, self.isFullScreen())
 
         m = mb.addMenu(ui(L, "menu_play"))
         self._act(m, ui(L, "play_pause"), self.player.toggle, "Space")
@@ -656,6 +752,8 @@ class MainWindow(QMainWindow):
         self._act(m, ui(L, "faster"), self._faster, "+")
         self._act(m, ui(L, "slower"), self._slower, "-")
         self.act_loop = self._act(m, ui(L, "loop"), lambda on: self._toggle_loop(on), "L", True, self.player.loop)
+        self._act(m, ui(L, "autoplay"), lambda on: self._set_flag("autoplay", on), None, True,
+                  bool(self.s.get("autoplay")))
 
         m = mb.addMenu(ui(L, "menu_topic"))
         g3 = QActionGroup(self)
@@ -666,7 +764,25 @@ class MainWindow(QMainWindow):
                 g3.addAction(self._act(sub, f"{ui(L, k)} — {ui(L, k + '_sub')}", lambda _=False, k=k: self.select_topic(k),
                                        str(n) if n <= 9 else None, True, self.topic == k))
         m.addSeparator()
-        self._act(m, ui(L, "reset_params"), self.reset_params)
+        self._act(m, ui(L, "prev_topic"), lambda: self._step_topic(-1), "Ctrl+PgUp")
+        self._act(m, ui(L, "next_topic"), lambda: self._step_topic(1), "Ctrl+PgDown")
+        self._act(m, ui(L, "reset_params"), self.reset_params, "Ctrl+R")
+
+        m = mb.addMenu(ui(L, "menu_data"))
+        self.act_edit = self._act(m, ui(L, "data_edit"), lambda on: self.set_edit_mode(on), "Ctrl+D", True,
+                                  bool(self.editing))
+        self.act_edit.setEnabled(pts)
+        kind = userdata.KIND.get(self.topic)
+        a = self._act(m, {"img": ui(L, "data_draw"), "text": ui(L, "data_text"), "corpus": ui(L, "data_text")}
+                      .get(kind, ui(L, "data_table")) + "…", self.open_data_editor, "Ctrl+T")
+        a.setEnabled(kind is not None)
+        a = self._act(m, ui(L, "data_import") + "…", self.import_data)
+        a.setEnabled(kind is not None)
+        a = self._act(m, ui(L, "export_data") + "…", self.export_data)
+        a.setEnabled(kind is not None)
+        m.addSeparator()
+        a = self._act(m, ui(L, "data_builtin_btn"), self.use_builtin_data)
+        a.setEnabled(bool(self.custom_data()))
 
         m = mb.addMenu(ui(L, "menu_learn"))
         self._act(m, ui(L, "lesson"), lambda: (self._panel("show_right", self.explain, True),
@@ -677,9 +793,32 @@ class MainWindow(QMainWindow):
 
         m = mb.addMenu(ui(L, "menu_help"))
         self._act(m, ui(L, "shortcuts"), self._shortcuts, "Ctrl+/")
-        self._act(m, ui(L, "check_updates"), self.check_updates)
+        m.addSeparator()
+        self._act(m, ui(L, "check_updates"), lambda: self.check_updates(False))
+        self._act(m, ui(L, "upd_install"), self.install_update)
+        self._act(m, ui(L, "release_notes"), lambda: self.open_url(RELEASES))
+        self._act(m, ui(L, "report_issue"), lambda: self.open_url(ISSUES))
         m.addSeparator()
         self._act(m, ui(L, "about"), self._about)
+
+    def _set_flag(self, key: str, on) -> None:
+        self.s[key] = bool(on)
+        self.s.save()
+
+    def _set_scale(self, v: float) -> None:
+        self.s["ui_scale"] = v
+        self.s.save()
+        self._apply_fonts()
+        self.apply_theme()
+        self._build_menu()
+        self.retranslate()
+
+    def _fullscreen(self, on) -> None:
+        self.showFullScreen() if on else self.showNormal()
+
+    def _step_topic(self, d: int) -> None:
+        i = (topics.TOPICS.index(self.topic) + d) % len(topics.TOPICS)
+        self.select_topic(topics.TOPICS[i])
 
     # ================================================================== theme / fonts / language
     def _apply_fonts(self) -> None:
@@ -726,6 +865,22 @@ QPushButton#primary {{ background: {h['accent']}; color: {h['accent_text']}; bor
 QDialog {{ background: {h['surface']}; }}
 QTabWidget QWidget {{ background: transparent; }}
 QScrollArea {{ background: transparent; }}
+QPushButton#dataBtn {{ padding: 6px 8px; border-radius: 8px; font-size: {9.5 * k:.1f}pt; }}
+QPushButton#dataBtn:checked {{ background: {h['accent']}; color: {h['accent_text']}; border-color: {h['accent']}; }}
+QPushButton#dataBtn:disabled {{ color: {h['faint']}; }}
+QLabel#sliderVal {{ font-family: "{theme.MONO_FONT}"; color: {h['text']}; background: {h['bg']};
+                   border: 1px solid {h['line']}; border-radius: 6px; padding: 2px 6px; }}
+QSlider::groove:horizontal {{ height: 4px; background: {h['line']}; border-radius: 2px; }}
+QSlider::sub-page:horizontal {{ background: {h['accent']}; border-radius: 2px; }}
+QSlider::handle:horizontal {{ background: {h['text']}; border: 3px solid {h['accent']}; width: 12px; height: 12px;
+                             margin: -7px 0; border-radius: 9px; }}
+QSlider::handle:horizontal:hover {{ background: {h['accent']}; }}
+QStatusBar {{ background: {h['surface']}; color: {h['muted']}; }}
+QProgressDialog {{ background: {h['surface']}; }}
+QTableWidget {{ background: {h['bg']}; gridline-color: {h['line']}; border: 1px solid {h['line']}; border-radius: 8px; }}
+QHeaderView::section {{ background: {h['surface2']}; color: {h['muted']}; border: none; padding: 5px; }}
+QPlainTextEdit {{ background: {h['bg']}; border: 1px solid {h['line']}; border-radius: 8px; padding: 6px;
+                 font-family: "{theme.MONO_FONT}"; }}
 """
 
     def set_theme(self, name: str) -> None:
@@ -771,6 +926,8 @@ QScrollArea {{ background: transparent; }}
         self.lesson.load(self.topic, L)
         self._build_params()
         self._fill_concepts()
+        if hasattr(self, "data_box"):
+            self._refresh_data_box()
         if self.trace is not None:
             self.timeline.set_trace(self.trace, self._titles())
         self._refresh_text()
@@ -783,17 +940,36 @@ QScrollArea {{ background: transparent; }}
         self.s.save()
         self.stage.setCurrentWidget(self.views[key])
         self.follow = True
+        was_editing = self.editing
+        self.set_edit_mode(False)
         self._build_params()
         self._fill_concepts()
         self.lesson.load(key, self.lang)
         self.rebuild()
+        if was_editing and userdata.KIND.get(key) in ("xy", "pts", "cls"):
+            self.set_edit_mode(True)
+        self._refresh_data_box()
+        self._build_menu()
+        if self.s.get("autoplay") and not self.editing:
+            self.player.play()
 
-    def rebuild(self, keep_index: bool = False) -> None:
-        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+    def rebuild(self, keep_index: bool = False, quiet: bool = False) -> None:
+        if not quiet:
+            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        data = self.custom_data()
+        if self.topic == "diffusion" and self.params().get("shape") == "images":
+            data = None
         try:
+            self.trace = topics.build(self.topic, lang=self.lang, data=data, **self.params())
+        except Exception as e:  # noqa: BLE001 - bad own data must not take the window down
+            if data is None:
+                raise
+            self.statusBar().showMessage(f"{ui(self.lang, 'data_bad_file')} {e}", 6000)
+            (self.s.get("data") or {}).pop(self.topic, None)
             self.trace = topics.build(self.topic, lang=self.lang, **self.params())
         finally:
-            QApplication.restoreOverrideCursor()
+            if not quiet:
+                QApplication.restoreOverrideCursor()
         idx = min(self.player.index, len(self.trace) - 1) if keep_index else 0
         view = self.views[self.topic]
         view.set_trace(self.trace)
@@ -924,13 +1100,19 @@ QScrollArea {{ background: transparent; }}
 
     # ================================================================== windows
     def open_settings(self) -> None:
-        dlg = SettingsDialog(self.s, self.lang, self)
+        dlg = SettingsDialog(self.s, self.lang, self, self.latest_version)
         dlg.setStyleSheet(self.styleSheet())
+        dlg.action.connect(lambda a: self.check_updates(False) if a == "check_updates" else self.install_update())
 
         def changed():
             self._apply_fonts()
             self.pal = Palette(self.s["theme"])
             self.player.speed_i = int(self.s.get("speed_i", 3))
+            self.player.loop = bool(self.s.get("loop", False))
+            self.b_loop.setChecked(self.player.loop)
+            lv = self.s.get("level", "simple")
+            if lv in self.level_btns:
+                self.level_btns[lv].setChecked(True)
             self.apply_theme()
             dlg.setStyleSheet(self.styleSheet())
             if self.s["lang"] != self.lang:
@@ -975,28 +1157,6 @@ QScrollArea {{ background: transparent; }}
 
     def _about(self) -> None:
         QMessageBox.about(self, ui(self.lang, "about"), ui(self.lang, "about_text", v=__version__))
-
-    def check_updates(self) -> None:
-        self.statusBar().showMessage(ui(self.lang, "upd_checking"), 3000)
-
-        def work():
-            try:
-                with urllib.request.urlopen("https://pypi.org/pypi/mindz/json", timeout=8) as r:
-                    latest = json.load(r)["info"]["version"]
-                self._upd.done.emit(latest, "")
-            except Exception as e:  # noqa: BLE001 - shown to the user
-                self._upd.done.emit("", str(e))
-
-        threading.Thread(target=work, daemon=True).start()
-
-    def _update_result(self, latest: str, err: str) -> None:
-        L = self.lang
-        if err:
-            QMessageBox.warning(self, ui(L, "check_updates"), ui(L, "upd_fail", err=err))
-        elif _vtuple(latest) > _vtuple(__version__):
-            QMessageBox.information(self, ui(L, "check_updates"), ui(L, "upd_new", new=latest, cur=__version__))
-        else:
-            QMessageBox.information(self, ui(L, "check_updates"), ui(L, "upd_latest", v=__version__))
 
     def closeEvent(self, e) -> None:
         self.s.save()

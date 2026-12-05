@@ -32,7 +32,7 @@ EXCLUDES = [
     "PySide6.QtQuick", "PySide6.QtQuick3D", "PySide6.Qt3DCore", "PySide6.QtMultimedia", "PySide6.QtCharts",
     "PySide6.QtDataVisualization", "PySide6.QtGraphs", "PySide6.QtPdf", "PySide6.QtSql", "PySide6.QtTest",
     "PySide6.QtBluetooth", "PySide6.QtPositioning", "PySide6.QtSensors", "PySide6.QtSerialPort",
-    "PySide6.QtDesigner", "PySide6.QtHelp", "PySide6.QtOpenGL", "PySide6.QtSvg", "PySide6.QtNetwork",
+    "PySide6.QtDesigner", "PySide6.QtHelp", "PySide6.QtOpenGL", "PySide6.QtNetwork",
     "tkinter", "matplotlib", "scipy", "pandas", "IPython", "pytest",
 ]
 
@@ -47,6 +47,7 @@ def pyinstaller(name: str, onefile: bool) -> None:
         sys.executable, "-m", "PyInstaller", str(ENTRY), "--noconfirm", "--clean", "--windowed",
         "--name", name, "--distpath", str(DIST), "--workpath", str(WORK), "--specpath", str(WORK),
         "--collect-data", "mindz", "--icon", str(ICON),
+        "--hidden-import", "PySide6.QtSvg", "--hidden-import", "PIL.Image", "--hidden-import", "PIL.GifImagePlugin",
         "--onefile" if onefile else "--onedir",
     ]
     for mod in EXCLUDES:

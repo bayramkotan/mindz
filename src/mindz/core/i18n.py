@@ -287,6 +287,12 @@ def _merge_more() -> None:
             raise ValueError(f"interface keys defined twice: {sorted(clash)}")
         UI[code].update(UI_MORE[code])
         PHASES[code].update(PHASES_MORE[code])
+    from .i18n_v4 import UI_V4
+    for code in ("tr", "en"):
+        clash = set(UI[code]) & set(UI_V4[code])
+        if clash:
+            raise ValueError(f"interface keys defined twice: {sorted(clash)}")
+        UI[code].update(UI_V4[code])
 
 
 _merge_more()

@@ -1,17 +1,19 @@
 [package]
 name = "mindz"
-version = "0.0.3"
+version = "0.0.4"
 edition = "2021"
-rust-version = "1.70"
-description = "Learn AI by watching it think: gradient descent and BPE tokenization recorded step by step with real numbers, the same runs as the mindz desktop app."
+rust-version = "1.81"
+description = "Learn AI by watching it think: linear and logistic regression, overfitting, k-NN, decision trees, k-means, a neural network and BPE tokenization, recorded step by step, in a native desktop window or the terminal, in ten languages."
 license = "MIT"
 authors = ["Bayram Kotan"]
 repository = "https://github.com/bayramkotan/mindz"
 homepage = "https://github.com/bayramkotan/mindz"
 readme = "README.md"
 keywords = ["machine-learning", "tokenizer", "gradient-descent", "education", "ai"]
-categories = ["science", "visualization", "command-line-utilities"]
-include = ["/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/rust/lib.rs", "/rust/main.rs"]
+categories = ["science", "visualization", "command-line-utilities", "gui"]
+include = ["/Cargo.toml", "/Cargo.lock", "/README.md", "/LICENSE", "/rust/*.rs", "/rust/i18n.json", "/tests/golden.json",
+           "/src/mindz/assets/fonts/Inter-Regular.ttf", "/src/mindz/assets/fonts/Inter-SemiBold.ttf",
+           "/src/mindz/assets/fonts/JetBrainsMono-Regular.ttf", "/src/mindz/assets/icon.png"]
 
 [lib]
 name = "mindz"
@@ -21,4 +23,15 @@ path = "rust/lib.rs"
 name = "mindz"
 path = "rust/main.rs"
 
+[features]
+default = ["gui"]
+gui = ["dep:eframe"]
+
 [dependencies]
+serde_json = "1"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"], optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

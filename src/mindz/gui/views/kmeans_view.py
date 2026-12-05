@@ -26,6 +26,7 @@ class KMeansView(Canvas):
         self.panel(p, area, "")
         pr = QRectF(area.x() + 46, area.y() + 26, area.width() - 72, area.height() - 62)
         pl = Plot(pr, 0, 10, 0, 10)
+        self.data_plot = pl
         # regions of the centres
         if C is not None and labels is not None:
             N = 120

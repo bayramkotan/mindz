@@ -594,6 +594,7 @@ class DiffusionView(Canvas):
             side = min(main.width() - 60, main.height() - 60)
             pr = QRectF(main.x() + (main.width() - side) / 2, main.y() + 34, side, side)
             pl = Plot(pr, -lim, lim, -lim, lim)
+            self.data_plot = pl
             p.setPen(QPen(pal.line, 1))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawRoundedRect(pr, 8, 8)

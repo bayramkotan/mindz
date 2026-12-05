@@ -41,6 +41,11 @@ Seventeen lessons in six chapters. Each runs a real algorithm and records every 
 - **Lessons:** a guided lesson per topic, each step jumping to the moment it talks about, with a question at the end.
 - **Change everything:** learning rates, steps, noise, k, datasets, depth, hidden neurons, filters and pictures, your own text and sentences, temperature, top-k, top-p, beam width, exploration ε, seeds. The run is recomputed at once.
 - **Ten languages:** Türkçe, English, Azərbaycanca, Deutsch, Français, Español, Русский, العربية, فارسی, 中文 (right-to-left for Arabic and Persian). Everything is translated in every language: the interface, the narration of every step, all 119 concepts at three levels, the lessons and their questions. The word lessons (tokenization, word vectors, attention, Transformer block, next word, beam search) run on their own example sentences and a small corpus in each language.
+- **Your own data:** click points onto the canvas (shift or right click for the second class), drag them, delete them; edit them as a table; load CSV, TSV or JSON; draw the 10×10 picture for convolution or load a photo; give the tokenizer your text and the word vectors your corpus. Regression, logistic regression, overfitting, k-NN, the decision tree, k-means, the neural network and diffusion all learn from what you give them.
+- **Sliders:** every number is a slider and the run is recomputed while you drag.
+- **Export:** a PDF report of the lesson (cover with the settings, one page per step with the vector diagram, what happens, the formula and the concept, the question with its answer), PNG and SVG pictures, GIF and MP4 animations of the whole run, your data as CSV or JSON.
+- **Sessions:** save the lessons' settings and your data in a `.mindz` file and open it again; recent sessions in the File menu.
+- **Settings:** language, theme, fonts with a preview, text and diagram size, playback, export sizes, start-up behaviour, updates (a daily check and one-click update) and the list of shortcuts.
 - **9 themes**, your own interface and number fonts and text sizes.
 
 ![Attention learns](docs/learned-attention.png)
@@ -65,6 +70,8 @@ Every release on the [Releases page](https://github.com/bayramkotan/mindz/releas
 | Linux x86-64 | `mindz-<version>-linux-x86_64.AppImage` | `chmod +x mindz-*.AppImage && ./mindz-*.AppImage` |
 | macOS (Apple silicon) | `mindz-<version>-macos-arm64.zip` | unzip, then right-click `mindz.app` → *Open* (the app is not notarised) |
 
+The native Rust window (one small file, no Python): `mindz-rust-<version>-windows-x64.exe`, `mindz-rust-<version>-linux-x64.tar.gz`, `mindz-rust-<version>-macos-arm64.tar.gz`.
+
 ## Install
 
 The desktop app (Python, PyPI):
@@ -76,14 +83,22 @@ mindz        # or: mz
 
 Python 3.10+ with PySide6 and NumPy; runs on Windows, Linux and macOS.
 
-Gradient descent and the BPE tokenizer also run in the terminal or in your own code, without the window:
+The Rust version (crates.io) is a native desktop window of its own, written with egui, and a command line. It has eight lessons so far (linear and logistic regression, overfitting, k-NN, the decision tree, k-means, the neural network, BPE tokenization), the same narration, concepts, lessons and questions as the Python app and its nine themes, in eight languages (Arabic and Persian need text shaping that egui does not do yet; they stay in the Python app and in the terminal):
+
+```bash
+cargo install mindz
+mindz                                    # the window
+mindz run knn --k 1 --dataset xor --lang de   # every step in the terminal
+mindz explain gradient --level detail --lang fr
+```
+
+On Linux, building it needs the usual window libraries: `libxkbcommon-dev libgl1-mesa-dev libwayland-dev` (Debian/Ubuntu) or `libxkbcommon mesa wayland` (Arch).
+
+Gradient descent and the BPE tokenizer also run with JavaScript, in the terminal or in your own code:
 
 ```bash
 npm install -g mindz-js      # JavaScript (npm); the command is still mindz
 mindz run linreg --lr 0.18
-
-cargo install mindz          # Rust (crates.io)
-mindz run tokens --text "low lower lowest newer newest" --merges 5
 ```
 
 ```js
@@ -97,10 +112,7 @@ let r = mindz::linreg(0.08, 40, 0.8, 3);           // r.steps, r.diverged
 let t = mindz::bpe("low lower lowest", 4, "en");   // t.merges, t.vocab, t.tokens, t.ids
 ```
 
-The packages are `mindz` on PyPI and crates.io and `mindz-js` on npm (npm refuses `mindz` as too similar to other names); every one installs a `mindz` command. The data come from the same small random generator,
-so the JavaScript and Rust results match the Python app number for number (the test suites
-check this against `tests/golden.json`). `mindz gui` in the npm and Rust versions opens the
-Python desktop app if it is installed.
+The packages are `mindz` on PyPI and crates.io and `mindz-js` on npm (npm refuses `mindz` as too similar to other names); every one installs a `mindz` command. Linear regression and BPE use the same small random generator in every version, so the JavaScript and Rust results match the Python app number for number (the test suites check this against `tests/golden.json`); the other Rust lessons draw their data from the same generator and run the same algorithms. `mindz gui` in the npm version opens the Python desktop app if it is installed.
 
 ## Command line
 
@@ -138,6 +150,15 @@ mz -v
 | F1 / F2 / F3 | Simple / Detailed / Math explanations |
 | Ctrl+B / Ctrl+E | left / right panel |
 | Ctrl+L | lesson |
+| Ctrl+PgUp / Ctrl+PgDown | previous / next lesson |
+| Ctrl+D | edit your points on the canvas |
+| Ctrl+T | your data as a table (or picture, or text) |
+| Ctrl+I | import data |
+| Ctrl+N / Ctrl+O / Ctrl+S | new / open / save session |
+| Ctrl+P | PDF report |
+| Ctrl+Shift+E | PNG of this step |
+| Ctrl+R | reset the lesson's settings |
+| F11 | full screen |
 | Ctrl+, | settings |
 
 ## How it works
@@ -162,6 +183,7 @@ pytest -q                 # Python
 npm test                  # JavaScript
 cargo test                # Rust
 python tools/make_golden.py   # after changing the shared runs
+python tools/export_i18n.py   # after changing texts: the Rust window reads rust/i18n.json
 python packaging/build.py     # portable build for this system
 ```
 

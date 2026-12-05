@@ -66,6 +66,7 @@ class Canvas(QWidget):
     VH = 680.0
     clicked = Signal(str, str, QPointF)   # concept, element, global position
     hovered = Signal(str)                  # concept ('' when nothing)
+    dataEdited = Signal(list)              # your points after a click, a drag or a removal
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -81,6 +82,12 @@ class Canvas(QWidget):
         self._hits: list[tuple[QPainterPath, str, str]] = []
         self._hover: str = ""
         self._xf = QTransform()
+        # editing your own points: the view sets data_plot to the Plot its data are drawn in
+        self.data_plot = None
+        self.edit_kind = None          # None (not editing), "xy", "pts" or "cls"
+        self.edit_data: list = []
+        self.edit_hint = ""
+        self._drag = -1
 
     # ------------------------------------------------------------ state
     def set_palette(self, pal: Palette) -> None:
@@ -141,7 +148,90 @@ class Canvas(QWidget):
         v = self.frame.values.get(key)
         return v, key
 
+    # ------------------------------------------------------------ editing points
+    def set_edit(self, kind, data, hint: str = "") -> None:
+        self.edit_kind = kind
+        self.edit_data = [list(r) for r in (data or [])]
+        self.edit_hint = hint
+        self._drag = -1
+        self.setCursor(Qt.CursorShape.CrossCursor if kind else Qt.CursorShape.ArrowCursor)
+        self.update()
+
+    def _to_data(self, pos):
+        """Widget position → data coordinates of the edited plot (None outside it)."""
+        if self.data_plot is None:
+            return None
+        inv, ok = self._xf.inverted()
+        if not ok:
+            return None
+        v = inv.map(QPointF(pos))
+        pl = self.data_plot
+        if not pl.r.adjusted(-6, -6, 6, 6).contains(v):
+            return None
+        x = pl.x0 + (v.x() - pl.r.left()) / pl.r.width() * (pl.x1 - pl.x0)
+        y = pl.y0 + (pl.r.bottom() - v.y()) / pl.r.height() * (pl.y1 - pl.y0)
+        return min(max(x, min(pl.x0, pl.x1)), max(pl.x0, pl.x1)), min(max(y, min(pl.y0, pl.y1)), max(pl.y0, pl.y1))
+
+    def _nearest(self, pos, radius: float = 11.0) -> int:
+        if self.data_plot is None or not self.edit_data:
+            return -1
+        inv, ok = self._xf.inverted()
+        v = inv.map(QPointF(pos))
+        best, bi = radius, -1
+        for i, r in enumerate(self.edit_data):
+            q = self.data_plot.pt(r[0], r[1])
+            d = math.hypot(q.x() - v.x(), q.y() - v.y())
+            if d < best:
+                best, bi = d, i
+        return bi
+
+    def _edit_press(self, e: QMouseEvent) -> bool:
+        if not self.edit_kind:
+            return False
+        xy = self._to_data(e.position())
+        if xy is None:
+            return False
+        mods = e.modifiers()
+        near = self._nearest(e.position())
+        remove = (e.button() == Qt.MouseButton.MiddleButton or
+                  (e.button() == Qt.MouseButton.LeftButton and mods & Qt.KeyboardModifier.ControlModifier) or
+                  (e.button() == Qt.MouseButton.RightButton and near >= 0 and self.edit_kind != "cls"))
+        if remove:
+            if near >= 0:
+                self.edit_data.pop(near)
+                self.dataEdited.emit([list(r) for r in self.edit_data])
+            return True
+        if e.button() == Qt.MouseButton.LeftButton and near >= 0 and not (mods & Qt.KeyboardModifier.ShiftModifier):
+            self._drag = near
+            return True
+        if e.button() == Qt.MouseButton.RightButton and near >= 0 and self.edit_kind == "cls":
+            self.edit_data[near][2] = 1 - int(self.edit_data[near][2])        # right click on a point: other class
+            self.dataEdited.emit([list(r) for r in self.edit_data])
+            return True
+        if e.button() in (Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton):
+            if self.edit_kind == "cls":
+                c = 1 if (e.button() == Qt.MouseButton.RightButton or mods & Qt.KeyboardModifier.ShiftModifier) else 0
+                self.edit_data.append([round(xy[0], 4), round(xy[1], 4), c])
+            elif e.button() == Qt.MouseButton.LeftButton:
+                self.edit_data.append([round(xy[0], 4), round(xy[1], 4)])
+            else:
+                return True
+            self.dataEdited.emit([list(r) for r in self.edit_data])
+            return True
+        return False
+
+    def mouseReleaseEvent(self, e: QMouseEvent) -> None:
+        if self._drag >= 0:
+            self._drag = -1
+            self.dataEdited.emit([list(r) for r in self.edit_data])
+
     def mouseMoveEvent(self, e: QMouseEvent) -> None:
+        if self._drag >= 0:
+            xy = self._to_data(e.position())
+            if xy is not None:
+                self.edit_data[self._drag][0], self.edit_data[self._drag][1] = round(xy[0], 4), round(xy[1], 4)
+                self.update()
+            return
         el, concept = self._hit_at(e.position())
         if el != self._hover:
             self._hover = el
@@ -166,6 +256,8 @@ class Canvas(QWidget):
         self.update()
 
     def mousePressEvent(self, e: QMouseEvent) -> None:
+        if self._edit_press(e):
+            return
         if e.button() != Qt.MouseButton.LeftButton:
             return
         el, concept = self._hit_at(e.position())
@@ -175,30 +267,71 @@ class Canvas(QWidget):
     # ------------------------------------------------------------ painting
     def paintEvent(self, e) -> None:
         p = QPainter(self)
+        self._xf = self.paint_into(p, self.width(), self.height())
+        p.end()
+
+    def paint_into(self, p: QPainter, width: float, height: float, *, grid: bool = True,
+                   overlay: bool = True) -> QTransform:
+        """Draw the current frame into any painter (screen, image, SVG, PDF) of the given size."""
         p.setLayoutDirection(Qt.LayoutDirection.LeftToRight)   # numbers like −1 must not be mirrored in RTL languages
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setRenderHint(QPainter.RenderHint.TextAntialiasing)
-        p.fillRect(self.rect(), self.pal.bg)
-        self._draw_grid(p)
-        s = min(self.width() / self.VW, self.height() / self.VH)
-        ox = (self.width() - self.VW * s) / 2
-        oy = (self.height() - self.VH * s) / 2
-        self._xf = QTransform().translate(ox, oy).scale(s, s)
-        p.setTransform(self._xf)
+        base = QTransform(p.transform())
+        p.fillRect(QRectF(0, 0, width, height), self.pal.bg)
+        if grid:
+            self._draw_grid(p, width, height)
+        s = min(width / self.VW, height / self.VH)
+        ox = (width - self.VW * s) / 2
+        oy = (height - self.VH * s) / 2
+        xf = QTransform().translate(ox, oy).scale(s, s)
+        p.setTransform(xf * base)
+        self._xf = xf
         self._hits = []
+        self.data_plot = None
         if self.frame is not None:
             self.draw(p)
-        p.end()
+            if overlay and self.edit_kind and self.data_plot is not None:
+                self._draw_edit(p)
+        p.setTransform(base)
+        return xf
 
-    def _draw_grid(self, p: QPainter) -> None:
+    def _draw_edit(self, p: QPainter) -> None:
+        """Editing overlay: a dashed frame round the plot, your points on top, and how to use the mouse."""
+        pl, pal = self.data_plot, self.pal
+        p.save()
+        p.setPen(QPen(pal.accent, 1.6, Qt.PenStyle.DashLine))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(pl.r.adjusted(-6, -6, 6, 6), 8, 8)
+        if self._drag >= 0:
+            for i, r in enumerate(self.edit_data):
+                q = pl.pt(r[0], r[1])
+                col = pal.cat(int(r[2])) if self.edit_kind == "cls" else pal.accent
+                p.setPen(QPen(pal.text if i == self._drag else pal.bg, 2 if i == self._drag else 1))
+                p.setBrush(col)
+                p.drawEllipse(q, 7 if i == self._drag else 5, 7 if i == self._drag else 5)
+        if self.edit_hint:
+            p.setFont(F(10.5, QFont.Weight.DemiBold))
+            fm = p.fontMetrics()
+            w = fm.horizontalAdvance(self.edit_hint) + 24
+            rect = QRectF(pl.r.center().x() - w / 2, pl.r.bottom() - 30, w, 24)
+            bg = QColor(pal.raised)
+            bg.setAlphaF(0.92)
+            p.setPen(QPen(pal.accent, 1))
+            p.setBrush(bg)
+            p.drawRoundedRect(rect, 12, 12)
+            p.setPen(pal.text)
+            p.drawText(rect, Qt.AlignmentFlag.AlignCenter, self.edit_hint)
+        p.restore()
+
+    def _draw_grid(self, p: QPainter, width: float, height: float) -> None:
         """Faint dot grid: the 'engineering paper' the diagrams sit on."""
         c = QColor(self.pal.line)
         c.setAlpha(110)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(c)
         step = 22
-        for x in range(step // 2, self.width(), step):
-            for y in range(step // 2, self.height(), step):
+        for x in range(step // 2, int(width), step):
+            for y in range(step // 2, int(height), step):
                 p.drawEllipse(QPointF(x, y), 0.9, 0.9)
 
     def draw(self, p: QPainter) -> None:  # pragma: no cover - abstract

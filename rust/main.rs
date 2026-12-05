@@ -1,75 +1,120 @@
-//! mindz command line (crates.io): print every step of a run; `mindz gui` opens the desktop app.
-use std::process::{exit, Command};
+//! mindz command line: open the desktop window, or print every step of a lesson in the terminal.
+use mindz::{i18n, lessons};
+use std::io::Write;
+use std::process::exit;
 
-fn help() {
-    println!(
-        "mindz {}\n\n  mindz topics                                   list the topics\n  mindz run linreg [--lr 0.08] [--steps 40] [--noise 0.8] [--seed 3]\n  mindz run tokens [--text \"...\"] [--merges 10] [--lang tr|en]\n  mindz gui                                      open the desktop app (needs: pip install mindz)\n  mindz -v | -V | --version",
-        mindz::VERSION
-    );
-}
-
-fn opt<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
-    args.iter().position(|a| a == &format!("--{name}")).and_then(|i| args.get(i + 1)).map(String::as_str)
-}
-
-fn num<T: std::str::FromStr>(args: &[String], name: &str, default: T) -> T {
-    match opt(args, name) {
-        Some(v) => v.parse().unwrap_or_else(|_| {
-            eprintln!("bad value for --{name}: {v}");
-            exit(2)
-        }),
-        None => default,
+/// Print a line; a closed pipe (`mindz run … | head`) ends the program quietly.
+fn out(s: &str) {
+    if writeln!(std::io::stdout(), "{s}").is_err() {
+        exit(0);
     }
 }
 
+fn help(lang: &str) {
+    let ported = lessons::PORTED.join(", ");
+    println!(
+        "mindz {v}\n\n  mindz                                          open the desktop window\n  mindz gui                                      open the desktop window\n  mindz topics                                   the lessons\n  mindz run <lesson> [--param value …] [--lang xx]\n                                                 every step in the terminal ({ported})\n  mindz params <lesson>                          the settings of a lesson\n  mindz explain <concept> [--level simple|detail|math]\n  mindz -v | --version\n\n  --lang: {langs}   (now: {lang})\n\n  mindz run linreg --lr 0.3\n  mindz run knn --k 1 --dataset xor\n  mindz run tokens --text \"evler evlerde\" --lang tr",
+        v = mindz::VERSION,
+        langs = i18n::langs().join(" ")
+    );
+}
+
+fn system_lang() -> String {
+    let v = std::env::var("LC_ALL").or_else(|_| std::env::var("LANG")).unwrap_or_default().to_lowercase();
+    let code: String = v.chars().take(2).collect();
+    if i18n::langs().contains(&code) { code } else { "en".into() }
+}
+
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
     let version_flags = ["-v", "-V", "--version", "--Version", "-version", "--v", "--V"];
     if args.iter().any(|a| version_flags.contains(&a.as_str())) {
         println!("mindz {}", mindz::VERSION);
         return;
     }
-    match (args.first().map(String::as_str), args.get(1).map(String::as_str)) {
-        (Some("topics"), _) => {
-            for t in mindz::TOPICS {
-                let where_ = if mindz::PORTED.contains(&t) { "terminal + desktop" } else { "desktop app" };
-                println!("{t:<10} {where_}");
+    let mut lang = system_lang();
+    if let Some(i) = args.iter().position(|a| a == "--lang") {
+        if let Some(l) = args.get(i + 1) {
+            if i18n::langs().contains(l) {
+                lang = l.clone();
             }
         }
-        (Some("run"), Some("linreg")) => {
-            let r = mindz::linreg(num(&args, "lr", 0.08), num(&args, "steps", 40), num(&args, "noise", 0.8),
-                                  num(&args, "seed", 3));
-            println!("  k   loss        w         b         ∂L/∂w     ∂L/∂b");
-            for s in &r.steps {
-                println!("{:>3}  {:>10.4}  {:>8.4}  {:>8.4}  {:>8.4}  {:>8.4}", s.k, s.loss, s.w, s.b, s.dw, s.db);
-            }
-            if r.diverged {
-                println!("diverged: the learning rate is too large");
-            }
-        }
-        (Some("run"), Some("tokens")) => {
-            let lang = opt(&args, "lang").unwrap_or("en");
-            let default = if lang == "tr" { mindz::DEFAULT_TEXT_TR } else { mindz::DEFAULT_TEXT_EN };
-            let r = mindz::bpe(opt(&args, "text").unwrap_or(default), num(&args, "merges", 10), lang);
-            for (i, (a, b, c)) in r.merges.iter().enumerate() {
-                println!("{:>3}  {a} + {b} → {a}{b}   ({c}×)", i + 1);
-            }
-            println!("vocabulary ({}): {}", r.vocab.len(), r.vocab.join(" "));
-            println!("tokens ({}): {}", r.tokens.len(), r.tokens.join(" | "));
-            println!("ids: {:?}", r.ids);
-        }
-        (Some("run"), Some(t)) if mindz::TOPICS.contains(&t) => {
-            println!("\"{t}\" runs in the desktop app: pip install mindz && mindz");
-        }
-        (Some("gui"), _) => {
-            for py in ["python3", "python", "py"] {
-                if let Ok(status) = Command::new(py).args(["-m", "mindz", "gui"]).status() {
-                    exit(status.code().unwrap_or(0));
+        args.drain(i..(i + 2).min(args.len()));
+    }
+    match args.first().map(String::as_str) {
+        None | Some("gui") => open_window(&lang),
+        Some("topics") => {
+            for (ch, keys) in i18n::chapters() {
+                println!("{}", i18n::ui(&lang, &format!("ch_{ch}")));
+                for t in keys {
+                    let mark = if lessons::PORTED.contains(&t.as_str()) { "●" } else { "○" };
+                    println!("  {mark} {t:<10} {} — {}", i18n::ui(&lang, &t), i18n::ui(&lang, &format!("{t}_sub")));
                 }
             }
-            eprintln!("mindz desktop app not found: pip install mindz");
-            exit(1);
+            println!("\n● Rust (terminal + window)   ○ Python app (pip install mindz)");
         }
-        _ => help(),
+        Some("params") => {
+            let t = args.get(1).map(String::as_str).unwrap_or("linreg");
+            for (k, kind, spec, def) in i18n::params(t) {
+                println!("--{k:<12} {kind:<9} {spec}   default {def}   {}", i18n::ui(&lang, &format!("p_{k}")));
+            }
+        }
+        Some("explain") => {
+            let key = args.get(1).map(String::as_str).unwrap_or("ai");
+            let level = args.iter().position(|a| a == "--level").and_then(|i| args.get(i + 1)).map(String::as_str).unwrap_or("simple");
+            match i18n::concept(&lang, key) {
+                Some(c) => {
+                    println!("{}\n", c.title);
+                    println!("{}", match level { "detail" => c.detail, "math" => c.math, _ => c.simple });
+                }
+                None => {
+                    eprintln!("unknown concept: {key}");
+                    exit(2)
+                }
+            }
+        }
+        Some("run") => {
+            let t = args.get(1).map(String::as_str).unwrap_or("");
+            let mut p = lessons::Params::default();
+            let mut i = 2;
+            while i + 1 < args.len() {
+                if let Some(k) = args[i].strip_prefix("--") {
+                    p.set(&k.replace('-', "_"), &args[i + 1]);
+                }
+                i += 2;
+            }
+            match lessons::build(t, &lang, &p) {
+                Some(run) => {
+                    for (n, fr) in run.frames.iter().enumerate() {
+                        let (title, _) = i18n::phase(&lang, fr.phase, &fr.extra);
+                        out(&format!("{:>3}  {title}", n + 1));
+                        for line in fr.formula.lines() {
+                            out(&format!("     {line}"));
+                        }
+                    }
+                }
+                None if mindz::TOPICS.contains(&t) => {
+                    println!("\"{t}\" runs in the Python app for now: pip install mindz && mindz");
+                }
+                None => {
+                    help(&lang);
+                    exit(2)
+                }
+            }
+        }
+        _ => help(&lang),
     }
+}
+
+#[cfg(feature = "gui")]
+fn open_window(lang: &str) {
+    if let Err(e) = mindz::gui::run(lang) {
+        eprintln!("mindz: {e}");
+        exit(1);
+    }
+}
+
+#[cfg(not(feature = "gui"))]
+fn open_window(lang: &str) {
+    help(lang);
 }

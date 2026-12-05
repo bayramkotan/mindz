@@ -127,6 +127,7 @@ class MLPView(Canvas):
         pr = QRectF(reg.x() + 46, reg.y() + 46, side, side)
         lim = meta["lim"]
         pl = Plot(pr, -lim, lim, -lim, lim)
+        self.data_plot = pl
         grid = self.val("grid")
         if grid is not None:
             G = np.asarray(grid)

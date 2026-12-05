@@ -85,8 +85,8 @@ def convolve(img, K):
     return out
 
 
-def build_conv(image="smile", kernel="vertical") -> Trace:
-    img = picture(image)
+def build_conv(image="smile", kernel="vertical", data=None) -> Trace:
+    img = np.array(data, float) if data else picture(image)
     K = np.array(FILTERS.get(kernel, FILTERS["vertical"]), float)
     full = convolve(img, K)
     m = full.shape[0]
@@ -130,8 +130,13 @@ WINDOW = 2
 TOP = 14
 
 
-def sentences(lang: str):
+def sentences(lang: str, corpus: str | None = None):
     L = lang if lang in lexicon.CORPUS else "en"
+    if corpus:
+        from .userdata import corpus_sentences
+        got = corpus_sentences(corpus, L, STOP.get(L, set()))
+        if got:
+            return got
     out = []
     for s in lexicon.CORPUS[L].split(" . "):
         ws = [w for w in s.split() if w != "." and w not in STOP.get(L, set())]
@@ -161,12 +166,13 @@ def ppmi(C):
     return np.maximum(P, 0)
 
 
-def build_embed(word="", lang="en") -> Trace:
+def build_embed(word="", lang="en", data=None) -> Trace:
     L = lang if lang in lexicon.CORPUS else "en"
-    sents = sentences(L)
+    sents = sentences(L, data)
     vocab, ix, C = cooccurrence(sents)
-    word = word if word in ix else lexicon.EMBED_WORD[L]
     freq = C.sum(axis=1)
+    if word not in ix:
+        word = lexicon.EMBED_WORD[L] if lexicon.EMBED_WORD[L] in ix else vocab[int(np.argmax(freq))]
     top = [vocab[i] for i in np.argsort(-freq, kind="stable")[:TOP]]
     if word not in top:
         top = top[:-1] + [word]
