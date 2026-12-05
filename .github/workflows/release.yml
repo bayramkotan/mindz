@@ -156,8 +156,8 @@ jobs:
         run: |
           V="${VERSION#v}"
           # ask the registry anonymously, so a bad token can never make this check lie
-          if curl -sf "https://registry.npmjs.org/mindz/$V" >/dev/null; then
-            echo "mindz $V is already on npm"
+          if curl -sf "https://registry.npmjs.org/mindz-js/$V" >/dev/null; then
+            echo "mindz-js $V is already on npm"
           else
             npm install -g npm@latest
             npm --version

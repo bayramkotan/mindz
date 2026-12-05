@@ -19,7 +19,9 @@ def test_versions_match_everywhere():
 
 
 def test_package_names_are_mindz():
-    assert json.loads((ROOT / "package.json").read_text())["name"] == "mindz"
+    # npm refuses "mindz" as too similar to existing names, so npm uses mindz-js (like qubitz-js)
+    pkg = json.loads((ROOT / "package.json").read_text())
+    assert pkg["name"] == "mindz-js" and "mindz" in pkg["bin"]
     assert re.search(r'^name = "mindz"', (ROOT / "Cargo.toml").read_text(), re.M)
     assert re.search(r'^name = "mindz"', (ROOT / "pyproject.toml").read_text(), re.M)
 

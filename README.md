@@ -79,7 +79,7 @@ Python 3.10+ with PySide6 and NumPy; runs on Windows, Linux and macOS.
 Gradient descent and the BPE tokenizer also run in the terminal or in your own code, without the window:
 
 ```bash
-npm install -g mindz         # JavaScript (npm)
+npm install -g mindz-js      # JavaScript (npm); the command is still mindz
 mindz run linreg --lr 0.18
 
 cargo install mindz          # Rust (crates.io)
@@ -87,7 +87,7 @@ mindz run tokens --text "low lower lowest newer newest" --merges 5
 ```
 
 ```js
-import { linreg, bpe } from "mindz";
+import { linreg, bpe } from "mindz-js";
 const r = linreg({ lr: 0.08, steps: 40 });   // r.steps: [{ k, loss, w, b, dw, db }]
 const t = bpe("low lower lowest", 4);         // t.merges, t.vocab, t.tokens, t.ids
 ```
@@ -97,7 +97,7 @@ let r = mindz::linreg(0.08, 40, 0.8, 3);           // r.steps, r.diverged
 let t = mindz::bpe("low lower lowest", 4, "en");   // t.merges, t.vocab, t.tokens, t.ids
 ```
 
-All three packages are called `mindz`. The data come from the same small random generator,
+The packages are `mindz` on PyPI and crates.io and `mindz-js` on npm (npm refuses `mindz` as too similar to other names); every one installs a `mindz` command. The data come from the same small random generator,
 so the JavaScript and Rust results match the Python app number for number (the test suites
 check this against `tests/golden.json`). `mindz gui` in the npm and Rust versions opens the
 Python desktop app if it is installed.
