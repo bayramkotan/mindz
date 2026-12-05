@@ -1,8 +1,25 @@
-"""Interface strings and the per-step narration, in Turkish and English."""
+"""Interface strings and the per-step narration. Turkish and English live here (and in
+i18n_more.py); the other languages are JSON files in core/locales/<code>.json with the
+keys "ui", "phases" and "concepts" (concept titles). Anything missing falls back to English."""
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from importlib import resources
+
 # code → (native name, right-to-left?)
-LANGS = {"tr": ("Türkçe", False), "en": ("English", False)}
+LANGS = {"tr": ("Türkçe", False), "en": ("English", False), "az": ("Azərbaycanca", False), "de": ("Deutsch", False),
+         "fr": ("Français", False), "es": ("Español", False), "ru": ("Русский", False), "ar": ("العربية", True),
+         "fa": ("فارسی", True), "zh": ("中文", False)}
+
+
+@lru_cache(maxsize=None)
+def locale(code: str) -> dict:
+    try:
+        text = resources.files("mindz.core").joinpath("locales").joinpath(f"{code}.json").read_text(encoding="utf-8")
+        return json.loads(text)
+    except (FileNotFoundError, OSError, ValueError):
+        return {}
 
 
 def lang_name(code: str) -> str:
@@ -64,7 +81,7 @@ UI = {
         "mono_font": "Sayı ve formül yazı tipi", "ui_scale": "Arayüz boyutu", "diagram_scale": "Şemadaki yazı boyutu",
         "default_speed": "Varsayılan hız", "reset_defaults": "Varsayılanlara dön", "close": "Kapat",
         "shortcuts_text": "Boşluk — oynat / duraklat\n← / → — bir adım geri / ileri\nHome / End — başa / sona\n"
-                          "+ / − — hızlandır / yavaşlat\nL — döngü\n1 … 6 — konu seç\nF1 / F2 / F3 — Basit / Detaylı / Matematik\n"
+                          "+ / − — hızlandır / yavaşlat\nL — döngü\n1 … 9 — ilk dokuz konu\nF1 / F2 / F3 — Basit / Detaylı / Matematik\n"
                           "Ctrl+B / Ctrl+E — sol / sağ panel\nCtrl+L — ders\nCtrl+, — ayarlar\nCtrl+Q — çıkış",
         "about_text": "<b>mindz {v}</b><br><br>Yapay zekâyı düşünürken izleyerek öğren: makine öğrenmesi, sinir ağları, "
                       "tokenizasyon, attention ve dil modelleri; gerçek hesaplar, adım adım.<br><br>"
@@ -126,7 +143,7 @@ UI = {
         "mono_font": "Number and formula font", "ui_scale": "Interface size", "diagram_scale": "Diagram text size",
         "default_speed": "Default speed", "reset_defaults": "Back to defaults", "close": "Close",
         "shortcuts_text": "Space — play / pause\n← / → — step back / forward\nHome / End — start / end\n"
-                          "+ / − — faster / slower\nL — loop\n1 … 6 — choose topic\nF1 / F2 / F3 — Simple / Detailed / Math\n"
+                          "+ / − — faster / slower\nL — loop\n1 … 9 — the first nine topics\nF1 / F2 / F3 — Simple / Detailed / Math\n"
                           "Ctrl+B / Ctrl+E — left / right panel\nCtrl+L — lesson\nCtrl+, — settings\nCtrl+Q — quit",
         "about_text": "<b>mindz {v}</b><br><br>Learn AI by watching it think: machine learning, neural networks, "
                       "tokenization, attention and language models, with real arithmetic, step by step.<br><br>"
@@ -249,13 +266,27 @@ PHASES = {
 
 
 def ui(lang: str, key: str, **kw) -> str:
-    table = UI.get(lang, UI["en"])
-    text = table.get(key, UI["en"].get(key, key))
+    text = UI[lang].get(key) if lang in UI else locale(lang).get("ui", {}).get(key)
+    if text is None:
+        text = UI["en"].get(key, key)
     return text.format_map(_Blank(kw)) if kw else text
 
 
 def phase(lang: str, key: str, **kw) -> tuple[str, str]:
-    table = PHASES.get(lang, PHASES["en"])
-    title, body = table.get(key, PHASES["en"].get(key, (key, "")))
+    pair = PHASES[lang].get(key) if lang in PHASES else locale(lang).get("phases", {}).get(key)
+    title, body = pair if pair else PHASES["en"].get(key, (key, ""))
     fm = _Blank({k: v for k, v in kw.items() if not isinstance(v, (list, dict))})
     return title.format_map(fm), body.format_map(fm)
+
+
+def _merge_more() -> None:
+    from .i18n_more import PHASES_MORE, UI_MORE
+    for code in ("tr", "en"):
+        clash = set(UI[code]) & set(UI_MORE[code])
+        if clash:
+            raise ValueError(f"interface keys defined twice: {sorted(clash)}")
+        UI[code].update(UI_MORE[code])
+        PHASES[code].update(PHASES_MORE[code])
+
+
+_merge_more()

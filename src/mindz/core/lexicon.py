@@ -181,6 +181,8 @@ CORPUS = {
         "the dog brings the ball . the cat wants milk ."
     ),
 }
+BEAM_STARTS = {"tr": ["kız", "kedi", "çocuk", "köpek", "model", "öğretmen"],
+               "en": ["teacher", "child", "dog", "model", "girl", "cat"]}
 STARTS = {
     "tr": ["kedi", "köpek", "çocuk", "kız", "model", "öğretmen", "güneş", "veri"],
     "en": ["the", "a", "data"],

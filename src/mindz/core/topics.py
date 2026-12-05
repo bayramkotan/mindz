@@ -23,9 +23,11 @@ from . import lexicon
 from .rng import Rng
 from .trace import Recorder, Trace, fmt_vec, sigmoid, softmax
 
-TOPICS = ["linreg", "kmeans", "mlp", "tokens", "attention", "sampling"]
-CHAPTERS = [("ml", ["linreg", "kmeans"]), ("dl", ["mlp"]), ("nlp", ["tokens"]),
-            ("transformer", ["attention", "sampling"])]
+CHAPTERS = [("ml", ["linreg", "logreg", "overfit", "knn", "tree", "kmeans"]), ("dl", ["mlp", "conv"]),
+            ("nlp", ["tokens", "embed"]), ("transformer", ["attention", "block", "learnattn", "sampling", "beam"]),
+            ("rl", ["qlearn"]), ("gen", ["diffusion"])]
+TOPICS = [k for _, keys in CHAPTERS for k in keys]
+LANG_TOPICS = {"tokens", "attention", "sampling", "embed", "block", "beam"}
 
 # parameters shown in the sidebar for every topic: key → (kind, choices or range, default)
 PARAMS = {
@@ -37,8 +39,25 @@ PARAMS = {
             "seed": ("int", (0, 9999), 2)},
     "tokens": {"text": ("text", None, ""), "merges": ("int", (1, 40), 10)},
     "attention": {"sentence": ("text", None, ""), "causal": ("bool", None, False)},
-    "sampling": {"start": ("start", None, ""), "temperature": ("choice", [0.2, 0.5, 0.8, 1.0, 1.5, 2.5], 0.8),
-                 "top_k": ("choice", [0, 3, 5, 10], 0), "length": ("int", (3, 16), 10), "seed": ("int", (0, 9999), 7)},
+    "sampling": {"start": ("start", None, ""), "method": ("choice", ["sample", "greedy"], "sample"),
+                 "temperature": ("choice", [0.2, 0.5, 0.8, 1.0, 1.5, 2.5], 0.8),
+                 "top_k": ("choice", [0, 3, 5, 10], 0), "top_p": ("choice", [0.0, 0.5, 0.8, 0.9, 0.95], 0.0),
+                 "length": ("int", (3, 16), 10), "seed": ("int", (0, 9999), 7)},
+    "logreg": {"lr": ("choice", [0.1, 0.5, 1.0, 3.0], 1.0), "seed": ("int", (0, 9999), 4)},
+    "overfit": {"lam": ("choice", [0.0, 0.0001, 0.01, 0.1, 1.0], 0.0), "noise": ("choice", [0.1, 0.25, 0.5], 0.25),
+                "seed": ("int", (0, 9999), 5)},
+    "knn": {"k": ("choice", [1, 3, 5, 9, 15, 31], 5), "dataset": ("choice", ["blobs", "moons", "xor"], "blobs"),
+            "seed": ("int", (0, 9999), 3)},
+    "tree": {"depth": ("int", (1, 6), 3), "dataset": ("choice", ["moons", "blobs", "xor"], "moons"),
+             "seed": ("int", (0, 9999), 2)},
+    "conv": {"image": ("choice", ["smile", "house", "seven", "cross"], "smile"),
+             "kernel": ("choice", ["vertical", "horizontal", "diagonal", "blur", "sharpen"], "vertical")},
+    "embed": {"word": ("word", None, "")},
+    "block": {"sentence": ("text", None, "")},
+    "learnattn": {"lr": ("choice", [0.5, 2.0, 5.0], 2.0), "seed": ("int", (0, 9999), 3)},
+    "beam": {"start": ("beamstart", None, ""), "width": ("int", (1, 5), 3), "length": ("int", (3, 10), 8)},
+    "qlearn": {"epsilon": ("choice", [0.05, 0.2, 0.5, 1.0], 0.2), "seed": ("int", (0, 9999), 1)},
+    "diffusion": {"shape": ("choice", ["spiral", "ring", "moons", "images"], "spiral"), "seed": ("int", (0, 9999), 2)},
 }
 
 
@@ -49,10 +68,15 @@ def defaults(topic: str) -> dict:
 def build(topic: str, lang: str = "en", **params) -> Trace:
     p = defaults(topic)
     p.update({k: v for k, v in params.items() if k in p and v is not None})
+    from . import more_dl, more_gen, more_ml, more_tf
     fn = {"linreg": build_linreg, "kmeans": build_kmeans, "mlp": build_mlp, "tokens": build_tokens,
-          "attention": build_attention, "sampling": build_sampling}[topic]
-    if topic in ("tokens", "attention", "sampling"):
-        return fn(lang=lang, **p)
+          "attention": build_attention, "sampling": build_sampling, "logreg": more_ml.build_logreg,
+          "overfit": more_ml.build_overfit, "knn": more_ml.build_knn, "tree": more_ml.build_tree,
+          "conv": more_dl.build_conv, "embed": more_dl.build_embed, "block": more_tf.build_block,
+          "learnattn": more_tf.build_learnattn, "beam": more_tf.build_beam, "qlearn": more_gen.build_qlearn,
+          "diffusion": more_gen.build_diffusion}[topic]
+    if topic in LANG_TOPICS:
+        return fn(lang=lang if lang in ("tr", "en") else "en", **p)
     return fn(**p)
 
 
@@ -528,13 +552,16 @@ def bigram_model(lang: str):
     return vocab, idx, C
 
 
-def build_sampling(start="", temperature=0.8, top_k=0, length=10, seed=7, lang="en") -> Trace:
+def build_sampling(start="", method="sample", temperature=0.8, top_k=0, top_p=0.0, length=10, seed=7,
+                   lang="en") -> Trace:
     L = lang if lang in lexicon.CORPUS else "en"
     vocab, idx, C = bigram_model(L)
     start = start if start in idx else lexicon.STARTS[L][0]
     rng = np.random.default_rng(int(seed))
     T = float(temperature)
     k = int(top_k)
+    tp = float(top_p)
+    greedy = method == "greedy"
     text = [start]
     rec = Recorder()
     rec.add("sp_start", 0, ["text"], [], f"P(w_t | w_t−1) = count(w_t−1, w_t) / count(w_t−1)   |V| = {len(vocab)}",
@@ -559,23 +586,42 @@ def build_sampling(start="", temperature=0.8, top_k=0, length=10, seed=7, lang="
         rec.add("sp_softmax", t, ["bars"], [], f"p = softmax(z / T) = [{', '.join(f'{v:.2f}' for v in p[show][:5])}, …]   Σ = 1",
                 "softmax", top=lab[0], pp=f"{p[show[0]] * 100:.0f}", rest=f"{(1 - p[show].sum()) * 100:.1f}", **base)
         q = p.copy()
-        if 0 < k < len(q):
-            cut = np.zeros_like(q)
-            cut[order[:k]] = q[order[:k]]
-            q = cut / cut.sum()
+        if greedy:
             rec.set(kept=q[show], rest=float(1 - q[show].sum()))
-            rec.add("sp_topk", t, ["bars", "cut"], [], f"p' = p·[w ∈ top-{k}] / {p[order[:k]].sum():.3f}",
-                    "top_k", k=k, **base)
+            j = int(np.argmax(q))
+            w = vocab[j]
+            shown = j in show
+            rec.add("sp_greedy", t, ["bars", "pick"], ["pick"], f"argmax p = \"{w}\"   (p = {q[j]:.3f})", "greedy",
+                    w=w, pw=f"{q[j] * 100:.1f}", pick=(show.index(j) if shown else -1), **base)
         else:
-            rec.set(kept=q[show], rest=float(1 - q[show].sum()))
-        u = float(rng.uniform())
-        j = int(np.searchsorted(np.cumsum(q), u, side="right"))
-        j = min(j, len(vocab) - 1)
-        w = vocab[j]
-        rec.set(u=u)
-        shown = j in show
-        rec.add("sp_sample", t, ["bars", "needle"], ["pick"], f"u = {u:.3f}  →  \"{w}\"   (p = {q[j]:.3f})", "sampling",
-                u=f"{u:.3f}", w=w, pw=f"{q[j] * 100:.1f}", pick=(show.index(j) if shown else -1), **base)
+            if 0 < k < len(q):
+                cut = np.zeros_like(q)
+                cut[order[:k]] = q[order[:k]]
+                q = cut / cut.sum()
+                rec.set(kept=q[show], rest=float(1 - q[show].sum()))
+                rec.add("sp_topk", t, ["bars", "cut"], [], f"p' = p·[w ∈ top-{k}] / {p[order[:k]].sum():.3f}",
+                        "top_k", k=k, **base)
+            if 0 < tp < 1:
+                srt = np.argsort(-q, kind="stable")
+                cs = np.cumsum(q[srt])
+                keep = srt[: int(np.searchsorted(cs, tp) + 1)]
+                cut = np.zeros_like(q)
+                cut[keep] = q[keep]
+                mass = float(q[keep].sum())
+                q = cut / mass
+                rec.set(kept=q[show], rest=float(1 - q[show].sum()))
+                rec.add("sp_topp", t, ["bars", "cut"], [], f"min |S| : Σ_S p ≥ {tp:g}  →  |S| = {len(keep)},  Σ = {mass:.3f}",
+                        "top_p", P=f"{tp:g}", nk=len(keep), **base)
+            if not (0 < k < len(p)) and not (0 < tp < 1):
+                rec.set(kept=q[show], rest=float(1 - q[show].sum()))
+            u = float(rng.uniform())
+            j = int(np.searchsorted(np.cumsum(q), u, side="right"))
+            j = min(j, len(vocab) - 1)
+            w = vocab[j]
+            rec.set(u=u)
+            shown = j in show
+            rec.add("sp_sample", t, ["bars", "needle"], ["pick"], f"u = {u:.3f}  →  \"{w}\"   (p = {q[j]:.3f})", "sampling",
+                    u=f"{u:.3f}", w=w, pw=f"{q[j] * 100:.1f}", pick=(show.index(j) if shown else -1), **base)
         text.append(w)
         rec.add("sp_append", t, ["text"], [], " ".join(text), "autoregressive", w=w, text=list(text), labels=lab,
                 prev=prev, pick=(show.index(j) if shown else -1))
@@ -584,4 +630,4 @@ def build_sampling(start="", temperature=0.8, top_k=0, length=10, seed=7, lang="
             break
     rec.add("sp_done", int(length) + 1, ["text"], [], " ".join(text), "generation", text=list(text),
             T=f"{T:g}", k=k)
-    return Trace("sampling", rec.frames, {"T": T, "k": k, "lang": L})
+    return Trace("sampling", rec.frames, {"T": T, "k": k, "p": tp, "greedy": greedy, "lang": L})

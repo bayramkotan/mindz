@@ -25,7 +25,10 @@ from .theme import THEME_ORDER, Palette, stylesheet
 from .views.attention_view import AttentionView
 from .views.kmeans_view import KMeansView
 from .views.linreg_view import LinRegView
+from .views.ml_views import KNNView, LogRegView, OverfitView, TreeView
 from .views.mlp_view import MLPView
+from .views.more_views import (BeamView, BlockView, ConvView, DiffusionView, EmbedView, LearnAttnView,
+                               QLearnView)
 from .views.sampling_view import SamplingView
 from .views.tokens_view import TokensView
 from .widgets import Logo, Timeline, TopicCard, icon
@@ -39,8 +42,21 @@ TOPIC_CONCEPTS = {
     "tokens": ["tokenization", "corpus", "characters", "pair_count", "merge", "vocabulary", "subword", "token_id"],
     "attention": ["transformer", "embedding", "positional", "query", "key", "value", "attention_scores",
                   "attention_weights", "attention_mix", "self_attention", "causal_mask", "multi_head"],
-    "sampling": ["ai", "language_model", "logits", "temperature", "softmax", "top_k", "sampling", "autoregressive",
-                 "generation"],
+    "sampling": ["ai", "language_model", "logits", "temperature", "softmax", "top_k", "top_p", "sampling", "greedy",
+                 "autoregressive", "generation"],
+    "logreg": ["logistic_regression", "classification", "neuron", "sigmoid", "cross_entropy", "gradient", "update",
+               "epoch", "decision_boundary"],
+    "overfit": ["train_val", "model_capacity", "underfitting", "overfitting", "regularization"],
+    "knn": ["knn", "distance", "neighbours", "vote", "decision_boundary", "k_tradeoff"],
+    "tree": ["decision_tree", "gini", "split", "leaf", "tree_depth"],
+    "conv": ["image_pixels", "filter", "convolution", "feature_map", "relu", "pooling", "cnn"],
+    "embed": ["distributional", "context_window", "cooccurrence", "ppmi", "svd", "cosine", "word_vectors"],
+    "block": ["transformer", "transformer_block", "multi_head", "concat_heads", "output_projection", "residual_conn",
+              "layer_norm", "ffn"],
+    "learnattn": ["learned_attention", "query", "key", "query_key_match", "attention_mix", "backprop", "epoch"],
+    "beam": ["language_model", "greedy", "beam_search", "beam_expand", "beam_prune"],
+    "qlearn": ["reinforcement", "agent", "reward", "q_value", "epsilon_greedy", "q_update", "episode", "policy"],
+    "diffusion": ["generative", "forward_diffusion", "noise_schedule", "reverse_diffusion", "denoiser", "memorization"],
 }
 TEXT_PRESETS = {
     "tokens": {"tr": [topics.DEFAULT_TEXT["tr"], "yapay zeka yapay sinir ağları yapay öğrenme öğrenen öğrenci",
@@ -48,6 +64,7 @@ TEXT_PRESETS = {
                "en": [topics.DEFAULT_TEXT["en"], "learning learner learned teaching teacher taught",
                       "unhappy unkind unfair happy kind fair happiness kindness fairness"]},
     "attention": lexicon.PRESETS,
+    "block": lexicon.PRESETS,
 }
 
 
@@ -351,7 +368,10 @@ class MainWindow(QMainWindow):
         cl.addWidget(head)
         self.stage = QStackedWidget()
         self.views = {"linreg": LinRegView(), "kmeans": KMeansView(), "mlp": MLPView(), "tokens": TokensView(),
-                      "attention": AttentionView(), "sampling": SamplingView()}
+                      "attention": AttentionView(), "sampling": SamplingView(), "logreg": LogRegView(),
+                      "overfit": OverfitView(), "knn": KNNView(), "tree": TreeView(), "conv": ConvView(),
+                      "embed": EmbedView(), "block": BlockView(), "learnattn": LearnAttnView(), "beam": BeamView(),
+                      "qlearn": QLearnView(), "diffusion": DiffusionView()}
         for v in self.views.values():
             v.clicked.connect(self._canvas_click)
             self.stage.addWidget(v)
@@ -498,9 +518,10 @@ class MainWindow(QMainWindow):
         self.rebuild()
 
     def _choice_label(self, key: str, v) -> str:
-        if key == "dataset":
-            return ui(self.lang, "ds_" + v)
-        if key == "top_k" and v == 0:
+        prefix = {"dataset": "ds_", "image": "img_", "kernel": "k_", "shape": "shape_", "method": "m_"}
+        if key in prefix:
+            return ui(self.lang, prefix[key] + v)
+        if key in ("top_k", "top_p", "lam") and v == 0:
             return ui(self.lang, "topk_off")
         return f"{v:g}" if isinstance(v, float) else str(v)
 
@@ -530,9 +551,17 @@ class MainWindow(QMainWindow):
                 w = QCheckBox()
                 w.setChecked(bool(vals[key]))
                 w.toggled.connect(lambda on, k=key: self._set_param(k, bool(on)))
-            elif kind == "start":
+            elif kind in ("start", "beamstart", "word"):
                 w = QComboBox()
-                for v in lexicon.STARTS[L if L in lexicon.STARTS else "en"]:
+                LL = L if L in lexicon.STARTS else "en"
+                if kind == "start":
+                    items = lexicon.STARTS[LL]
+                elif kind == "beamstart":
+                    items = lexicon.BEAM_STARTS[LL]
+                else:
+                    from ..core.more_dl import cooccurrence, sentences
+                    items = cooccurrence(sentences(LL))[0]
+                for v in items:
                     w.addItem(v, v)
                 i = w.findData(vals[key])
                 w.setCurrentIndex(max(0, i))
@@ -630,9 +659,12 @@ class MainWindow(QMainWindow):
 
         m = mb.addMenu(ui(L, "menu_topic"))
         g3 = QActionGroup(self)
-        for n, k in enumerate(topics.TOPICS, 1):
-            g3.addAction(self._act(m, f"{ui(L, k)} — {ui(L, k + '_sub')}", lambda _=False, k=k: self.select_topic(k),
-                                   str(n), True, self.topic == k))
+        for ch, keys in topics.CHAPTERS:
+            sub = m.addMenu(ui(L, "mch_" + ch))
+            for k in keys:
+                n = topics.TOPICS.index(k) + 1
+                g3.addAction(self._act(sub, f"{ui(L, k)} — {ui(L, k + '_sub')}", lambda _=False, k=k: self.select_topic(k),
+                                       str(n) if n <= 9 else None, True, self.topic == k))
         m.addSeparator()
         self._act(m, ui(L, "reset_params"), self.reset_params)
 

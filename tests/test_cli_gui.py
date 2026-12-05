@@ -24,6 +24,8 @@ def test_cli_run_every_topic(capsys):
     assert main(["run", "linreg", "--lr", "0.18", "--steps", "5"]) == 0
     assert main(["run", "tokens", "--text", "low lower lowest", "--merges", "3"]) == 0
     assert main(["run", "attention", "--causal", "true"]) == 0
+    assert main(["run", "beam", "--width", "2", "--lang", "tr"]) == 0
+    assert main(["run", "sampling", "--method", "greedy", "--top-p", "0.9"]) == 0
     assert main(["explain", "temperature", "--level", "math"]) == 0
     assert main(["explain", "nope"]) == 2
     out = capsys.readouterr().out
@@ -44,7 +46,7 @@ def test_window_walks_every_topic(tmp_path):
     w = MainWindow(s)
     w.resize(1400, 900)
     w.show()
-    for lang in ("tr", "en"):
+    for lang in ("tr", "en", "ar"):
         w.set_lang(lang)
         for t in topics.TOPICS:
             w.select_topic(t)

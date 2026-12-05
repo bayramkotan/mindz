@@ -12,26 +12,46 @@ It belongs with [qubitz](https://github.com/bayramkotan/qubitz) (quantum computi
 
 ## What you can watch
 
+Seventeen lessons in six chapters. Each runs a real algorithm and records every step.
+
 | Chapter | Lesson | What is animated |
 |---|---|---|
-| **Machine learning** | **Linear regression** | the line, the errors and their squares, the loss, the gradient as an arrow on the loss surface, every gradient-descent step; pick a learning rate that is too large and watch it diverge |
-| | **K-means** | random centres, every point joining its nearest centre, the centres walking to their group's mean, the regions of the plane, J falling until nothing changes |
-| **Deep learning** | **Neural network** | one sample through the network (weighted sum, tanh, sigmoid), the loss, backpropagation flowing back through the weights, then hundreds of epochs bending the decision boundary; at the end, the straight line each hidden neuron draws |
-| **Language (NLP)** | **Tokenization (BPE)** | text split into characters, pair counts, merge after merge growing the vocabulary until stems and endings appear, the final token ids; type your own text |
-| **Transformer · LLM** | **Self-attention** | embeddings with readable dimensions and a positional encoding, Q, K and V, scores, softmax and the weighted sum row by row, the attention map and arcs between words; switch on the causal mask to see how GPT looks |
-| | **Next word** | a small language model: logits, temperature, softmax, top-k, the dice on the cumulative bar, the text growing word by word |
+| **Machine learning** | **Linear regression** | the line, the errors and their squares, the loss, the gradient on the loss surface, every gradient-descent step; a learning rate that is too large diverges |
+| | **Logistic regression** | one neuron: its line and the weight vector w, every point placed on the sigmoid by its z, cross-entropy, the line settling into the gap |
+| | **Overfitting** | polynomials of degree 1 to 12 against training and validation data, the U-shaped validation error, ridge regularisation λ |
+| | **k nearest neighbours** | distances from a new point, the k nearest inside a circle, the vote, the whole decision map, leave-one-out accuracy |
+| | **Decision tree** | the Gini scan over every threshold, split after split, the regions and the tree drawn as it grows |
+| | **K-means** | random centres, assignment and update rounds, the regions of the centres, J falling until nothing changes |
+| **Deep learning** | **Neural network** | one sample forward and backward, then hundreds of epochs bending the boundary; the straight line of every hidden neuron |
+| | **Convolution** | a 3×3 filter sliding over a picture, the feature map filling cell by cell, ReLU and 2×2 max pooling |
+| **Language (NLP)** | **Tokenization (BPE)** | characters, pair counts, merge after merge, the vocabulary and the token ids |
+| | **Word vectors** | context windows, co-occurrence counts, PPMI, SVD down to a word map, nearest words by cosine |
+| **Transformer · LLM** | **Self-attention** | readable embeddings with positions, Q, K, V, scores, softmax and the weighted sum row by row, causal mask |
+| | **Transformer block** | three heads side by side, concat and W_O, residual, layer norm, feed-forward, residual, layer norm |
+| | **Attention learns** | a head that starts random and learns W_Q and W_K by gradient descent; the query–key table grows its diagonal |
+| | **Next word** | logits, temperature, softmax, top-k, top-p, the dice on the cumulative bar, or greedy argmax |
+| | **Beam search** | the search tree expanding and pruning, beam against greedy with their log probabilities |
+| **Reinforcement learning** | **Q-learning** | an agent on a grid: ε-greedy moves, the update rule with its numbers, values spreading back from the goal, the policy |
+| **Generative models** | **Diffusion** | noise added step by step, then removed from fresh noise with DDIM and the ideal denoiser, for 2-D points or tiny pictures |
 
 ![Linear regression](docs/linreg.png)
 
 - **Playback:** play / pause, step forward and back, jump to start or end, loop, speed 0.25×–8×, a timeline grouped by step that you can click or drag.
 - **Click to learn:** every element opens a short bubble; the right panel explains it at three levels (Simple · Detailed · Math) with links to related concepts; hovering shows the exact numbers.
 - **Lessons:** a guided lesson per topic, each step jumping to the moment it talks about, with a question at the end.
-- **Change everything:** learning rate, steps, noise, number of clusters, dataset, hidden neurons, your own text and sentences, temperature, top-k, seeds. The run is recomputed at once.
-- **Turkish and English**, **9 themes**, your own interface and number fonts and text sizes.
+- **Change everything:** learning rates, steps, noise, k, datasets, depth, hidden neurons, filters and pictures, your own text and sentences, temperature, top-k, top-p, beam width, exploration ε, seeds. The run is recomputed at once.
+- **Ten languages:** Türkçe, English, Azərbaycanca, Deutsch, Français, Español, Русский, العربية, فارسی, 中文 (right-to-left for Arabic and Persian). Interface and step narration are translated everywhere; the long concept texts are in Turkish and English, other languages show translated titles and the English text.
+- **9 themes**, your own interface and number fonts and text sizes.
 
-![Neural network](docs/network.png)
+![Attention learns](docs/learned-attention.png)
 
-![Self-attention](docs/attention.png)
+![Transformer block](docs/transformer-block.png)
+
+![Decision tree](docs/decision-tree.png)
+
+![Q-learning](docs/q-learning.png)
+
+![Diffusion](docs/diffusion.png)
 
 ![Next word](docs/sampling.png)
 
@@ -85,13 +105,18 @@ Python desktop app if it is installed.
 ## Command line
 
 ```bash
-mz topics                                  # the six lessons
+mz topics                                  # the seventeen lessons
 mz run linreg --lr 0.3                     # every step with its numbers (this one diverges)
 mz run kmeans --k 4 --seed 9
 mz run mlp --dataset spiral --hidden 8 --lr 3
 mz run tokens --text "evler evlerde kitaplar kitaplarda" --lang tr
 mz run attention --sentence "the small dog brought the big ball" --causal true
-mz run sampling --temperature 1.5 --top-k 5
+mz run sampling --temperature 1.5 --top-k 5 --top-p 0.9
+mz run sampling --method greedy
+mz run beam --start teacher --width 3
+mz run tree --depth 4 --dataset xor
+mz run qlearn --epsilon 0.2
+mz run diffusion --shape images
 mz concepts                                # every concept key
 mz explain temperature --level math        # simple | detail | math
 mz update                                  # upgrade with this Python's pip
@@ -109,7 +134,7 @@ mz -v
 | Home / End | start / end |
 | + / − | faster / slower |
 | L | loop |
-| 1 … 6 | choose a topic |
+| 1 … 9 | the first nine topics |
 | F1 / F2 / F3 | Simple / Detailed / Math explanations |
 | Ctrl+B / Ctrl+E | left / right panel |
 | Ctrl+L | lesson |
@@ -123,7 +148,10 @@ moves through these frames, so pausing, stepping back and scrubbing never recomp
 The attention lesson uses a hand-made embedding whose six dimensions have a meaning (noun,
 living, verb, pronoun, adjective, function word) plus two for position, and hand-written
 W_Q, W_K, W_V, so the attention pattern can be explained; real Transformers learn all of these.
-The next-word lesson is a bigram model counted from a small built-in text.
+The next-word and beam-search lessons use a bigram model counted from a small built-in text.
+The diffusion lesson uses the exact ("ideal") denoiser of its training set instead of a trained
+network, so it shows the mechanics of the reverse process honestly, including that a perfect
+denoiser can only give the training examples back.
 
 ## Development
 

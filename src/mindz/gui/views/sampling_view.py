@@ -10,7 +10,9 @@ from ...core.i18n import ui
 from .base import Canvas, F, MF, ease
 
 STAGES = [("sp_logits", "z", "logits"), ("sp_temp", "z / T", "temperature"), ("sp_softmax", "p", "softmax"),
-          ("sp_topk", "top-k", "top_k"), ("sp_sample", "u ~ U(0,1)", "sampling")]
+          ("sp_topk", "top-k", "top_k"), ("sp_topp", "top-p", "top_p"), ("sp_sample", "u ~ U(0,1)", "sampling"),
+          ("sp_greedy", "argmax", "greedy")]
+PICK = ("sp_topk", "sp_topp", "sp_sample", "sp_greedy", "sp_append")
 
 
 class SamplingView(Canvas):
@@ -49,10 +51,11 @@ class SamplingView(Canvas):
         br = QRectF(20, 166, 760, 498)
         self.panel(p, br, "")
         sx = br.x() + 16
-        have_topk = any(f.phase == "sp_topk" for f in self.trace.frames)
-        stages = [s for s in STAGES if have_topk or s[0] != "sp_topk"]
+        present = {f.phase for f in self.trace.frames}
+        stages = [s for s in STAGES if s[0] in present]
         sw = (br.width() - 32 - 8 * (len(stages) - 1)) / len(stages)
-        cur_stage = {"sp_append": "sp_sample", "sp_start": None, "sp_done": None}.get(ph, ph)
+        cur_stage = {"sp_append": "sp_greedy" if meta.get("greedy") else "sp_sample", "sp_start": None,
+                     "sp_done": None}.get(ph, ph)
         for k, (key, label, concept) in enumerate(stages):
             r = QRectF(sx + k * (sw + 8), br.y() + 14, sw, 30)
             on = key == cur_stage
@@ -78,7 +81,7 @@ class SamplingView(Canvas):
             probs, kept = self.val("probs"), self.val("kept")
             mode = "logit" if ph in ("sp_logits", "sp_temp") else "prob"
             vals = (scaled if (ph == "sp_temp" and scaled is not None) else logits) if mode == "logit" else \
-                (kept if (ph in ("sp_topk", "sp_sample", "sp_append") and kept is not None and np.isfinite(kept).all()) else probs)
+                (kept if (ph in PICK and kept is not None and np.isfinite(kept).all()) else probs)
             rows = len(labels)
             rh = (br.height() - 120) / (rows + 1)
             lx = br.x() + 130
@@ -88,7 +91,7 @@ class SamplingView(Canvas):
             for k in range(rows):
                 yy = br.y() + 86 + k * rh
                 w = labels[k]
-                chosen = k == pick and ph in ("sp_sample", "sp_append")
+                chosen = k == pick and ph in ("sp_sample", "sp_greedy", "sp_append")
                 p.setPen(pal.text if chosen else pal.muted)
                 p.setFont(MF(14, QFont.Weight.DemiBold if chosen else QFont.Weight.Normal))
                 p.drawText(QRectF(br.x() + 10, yy, 112, rh - 4), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, w)
@@ -106,7 +109,7 @@ class SamplingView(Canvas):
                             col.setAlphaF(0.45)
                         txt = f"{v:+.2f}"
                     else:
-                        removed = ph in ("sp_topk", "sp_sample", "sp_append") and kept is not None and v == 0 and probs[k] > 0
+                        removed = ph in PICK and kept is not None and v == 0 and probs[k] > 0
                         if removed:
                             pv = float(probs[k])
                             bar = QRectF(lx, track.y(), lw * pv, track.height())
@@ -144,9 +147,13 @@ class SamplingView(Canvas):
         # ---------------- dice
         dr = QRectF(796, 166, 384, 498)
         self.panel(p, dr, ui(L, "cum"), "dice", "sampling")
-        chips = [("T", f"{meta['T']:g}", "temperature"), ("top-k", str(meta["k"]) if meta["k"] else "—", "top_k")]
+        chips = [("T", f"{meta['T']:g}", "temperature"), ("k", str(meta["k"]) if meta["k"] else "—", "top_k"),
+                 ("p", f"{meta.get('p', 0):g}" if meta.get("p") else "—", "top_p")]
+        if meta.get("greedy"):
+            chips = [("T", f"{meta['T']:g}", "temperature"), ("argmax", "✓", "greedy")]
+        cw = (dr.width() - 32 - 8 * (len(chips) - 1)) / len(chips)
         for k, (name, val, concept) in enumerate(chips):
-            r = QRectF(dr.x() + 16 + k * 180, dr.y() + 40, 168, 54)
+            r = QRectF(dr.x() + 16 + k * (cw + 8), dr.y() + 40, cw, 54)
             p.setPen(QPen(pal.line, 1))
             p.setBrush(pal.surface2)
             p.drawRoundedRect(r, 10, 10)
@@ -173,13 +180,13 @@ class SamplingView(Canvas):
                 h = bar.height() * v
                 is_rest = k == len(q)
                 col = QColor(pal.faint if is_rest else pal.cat(k))
-                if not is_rest and k == pick and ph in ("sp_sample", "sp_append"):
+                if not is_rest and k == pick and ph in ("sp_sample", "sp_greedy", "sp_append"):
                     col = QColor(pal.accent)
                 p.setPen(QPen(pal.bg, 1))
                 p.setBrush(col)
                 p.drawRect(QRectF(bar.x(), y0, bar.width(), h))
                 if h > 15:
-                    p.setPen(pal.muted if not (k == pick and ph in ("sp_sample", "sp_append")) else pal.text)
+                    p.setPen(pal.muted if not (k == pick and ph in ("sp_sample", "sp_greedy", "sp_append")) else pal.text)
                     p.setFont(MF(11, QFont.Weight.DemiBold))
                     p.drawText(QRectF(bar.right() + 10, y0, 200, h), Qt.AlignmentFlag.AlignVCenter,
                                (ui(L, "others") if is_rest else labels[k]) + f"  {acc:.2f}–{acc + v:.2f}")

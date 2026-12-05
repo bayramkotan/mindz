@@ -14,6 +14,8 @@ G: dict[str, dict] = {}
 
 
 def _c(key, tr, en, related=()):
+    if key in G:
+        raise ValueError(f"concept defined twice: {key}")
     G[key] = {"tr": dict(zip(("title", "simple", "detail", "math"), tr)),
               "en": dict(zip(("title", "simple", "detail", "math"), en)), "related": list(related)}
 
@@ -644,10 +646,20 @@ _c("generation",
 
 
 def get(key: str, lang: str = "tr") -> dict:
+    """Concept text in ``lang``. Languages other than Turkish and English take what their
+    locale file translates (at least the title) and English for the rest."""
     entry = G.get(key)
     if entry is None:
         raise KeyError(key)
-    return dict(entry.get(lang) or entry["en"])
+    if lang in entry:
+        return dict(entry[lang])
+    from .i18n import locale
+    loc = locale(lang).get("concepts", {}).get(key, {})
+    out = dict(entry["en"])
+    for f in ("title", "simple", "detail"):
+        if loc.get(f):
+            out[f] = loc[f]
+    return out
 
 
 def related(key: str) -> list[str]:
@@ -656,3 +668,6 @@ def related(key: str) -> list[str]:
 
 def keys() -> list[str]:
     return list(G)
+
+
+from . import glossary_more  # noqa: E402,F401  (registers the v0.0.2 concepts)

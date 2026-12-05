@@ -178,6 +178,112 @@ def draw_glyph(p: QPainter, key: str, r: QRectF, fg: QColor, accent: QColor) -> 
             p.setPen(QPen(accent, s * wgt, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
             p.setBrush(Qt.BrushStyle.NoBrush)
             p.drawPath(path)
+    elif key == "logreg":
+        path = QPainterPath(P(0.12, 0.78))
+        path.cubicTo(P(0.5, 0.78), P(0.5, 0.22), P(0.88, 0.22))
+        p.setPen(QPen(accent, s * 0.07, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        p.drawPath(path)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(fg)
+        for u, v in ((0.2, 0.78), (0.32, 0.78), (0.68, 0.22), (0.8, 0.22)):
+            p.drawEllipse(P(u, v), s * 0.045, s * 0.045)
+    elif key == "overfit":
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(fg)
+        pts = ((0.15, 0.6), (0.3, 0.4), (0.45, 0.55), (0.6, 0.35), (0.75, 0.5), (0.88, 0.3))
+        for u, v in pts:
+            p.drawEllipse(P(u, v), s * 0.04, s * 0.04)
+        path = QPainterPath(P(*pts[0]))
+        for a, b in zip(pts, pts[1:]):
+            mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + (0.2 if b[1] < a[1] else -0.2))
+            path.quadTo(P(*mid), P(*b))
+        p.setPen(QPen(accent, s * 0.05, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawPath(path)
+    elif key == "knn":
+        p.setPen(QPen(accent, s * 0.04, Qt.PenStyle.DashLine))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawEllipse(P(0.5, 0.5), s * 0.26, s * 0.26)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(fg)
+        for u, v in ((0.35, 0.4), (0.62, 0.36), (0.58, 0.66), (0.15, 0.2), (0.85, 0.82)):
+            p.drawEllipse(P(u, v), s * 0.045, s * 0.045)
+        p.setBrush(accent)
+        p.drawEllipse(P(0.5, 0.5), s * 0.06, s * 0.06)
+    elif key == "tree":
+        p.setPen(QPen(fg, s * 0.04))
+        for a, b in (((0.5, 0.22), (0.28, 0.52)), ((0.5, 0.22), (0.72, 0.52)), ((0.72, 0.52), (0.58, 0.8)),
+                     ((0.72, 0.52), (0.86, 0.8))):
+            p.drawLine(P(*a), P(*b))
+        p.setPen(Qt.PenStyle.NoPen)
+        for (u, v), col in (((0.5, 0.22), fg), ((0.28, 0.52), accent), ((0.72, 0.52), fg), ((0.58, 0.8), accent),
+                            ((0.86, 0.8), accent)):
+            p.setBrush(col)
+            p.drawEllipse(P(u, v), s * 0.07, s * 0.07)
+    elif key == "conv":
+        p.setPen(Qt.PenStyle.NoPen)
+        for r in range(4):
+            for c in range(4):
+                col = QColor(fg)
+                col.setAlphaF(0.35 if (r + c) % 2 else 0.6)
+                p.setBrush(col)
+                p.drawRect(QRectF(x0 + (0.14 + c * 0.18) * s, y0 + (0.14 + r * 0.18) * s, 0.15 * s, 0.15 * s))
+        p.setPen(QPen(accent, s * 0.05))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(QRectF(x0 + 0.3 * s, y0 + 0.3 * s, 0.52 * s, 0.52 * s), s * 0.05, s * 0.05)
+    elif key == "embed":
+        p.setPen(QPen(fg, s * 0.03))
+        p.drawLine(P(0.18, 0.82), P(0.82, 0.82))
+        p.drawLine(P(0.18, 0.82), P(0.18, 0.18))
+        p.setPen(Qt.PenStyle.NoPen)
+        for (u, v), col in (((0.35, 0.35), accent), ((0.45, 0.28), accent), ((0.7, 0.65), fg), ((0.62, 0.72), fg)):
+            p.setBrush(col)
+            p.drawEllipse(P(u, v), s * 0.055, s * 0.055)
+    elif key == "block":
+        p.setPen(Qt.PenStyle.NoPen)
+        for k, col in enumerate((fg, accent, fg)):
+            p.setBrush(col)
+            p.drawRoundedRect(QRectF(x0 + 0.18 * s, y0 + (0.16 + k * 0.24) * s, 0.64 * s, 0.17 * s), s * 0.05, s * 0.05)
+    elif key == "learnattn":
+        p.setPen(Qt.PenStyle.NoPen)
+        for r in range(3):
+            for c in range(3):
+                col = QColor(accent if r == c else fg)
+                col.setAlphaF(1.0 if r == c else 0.3)
+                p.setBrush(col)
+                p.drawRoundedRect(QRectF(x0 + (0.17 + c * 0.23) * s, y0 + (0.17 + r * 0.23) * s, 0.19 * s, 0.19 * s),
+                                  s * 0.04, s * 0.04)
+    elif key == "beam":
+        p.setPen(QPen(fg, s * 0.035))
+        for a, b in (((0.18, 0.5), (0.48, 0.3)), ((0.18, 0.5), (0.48, 0.7)), ((0.48, 0.3), (0.8, 0.2)),
+                     ((0.48, 0.3), (0.8, 0.42)), ((0.48, 0.7), (0.8, 0.8))):
+            p.drawLine(P(*a), P(*b))
+        p.setPen(QPen(accent, s * 0.06, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
+        p.drawLine(P(0.18, 0.5), P(0.48, 0.3))
+        p.drawLine(P(0.48, 0.3), P(0.8, 0.42))
+    elif key == "qlearn":
+        p.setPen(Qt.PenStyle.NoPen)
+        for r in range(3):
+            for c in range(3):
+                col = QColor(fg)
+                col.setAlphaF(0.25)
+                if (r, c) == (0, 2):
+                    col = QColor(accent)
+                p.setBrush(col)
+                p.drawRoundedRect(QRectF(x0 + (0.14 + c * 0.25) * s, y0 + (0.14 + r * 0.25) * s, 0.21 * s, 0.21 * s),
+                                  s * 0.04, s * 0.04)
+        p.setBrush(fg)
+        p.drawEllipse(P(0.245, 0.745), s * 0.06, s * 0.06)
+    elif key == "diffusion":
+        p.setPen(Qt.PenStyle.NoPen)
+        for k in range(14):
+            ang = k / 14 * 6.283
+            r = 0.26
+            jit = (0.12 if k % 3 else 0.0)
+            u = 0.5 + (r + jit * ((k * 7) % 5 - 2) / 4) * math.cos(ang)
+            v = 0.5 + (r + jit * ((k * 3) % 5 - 2) / 4) * math.sin(ang)
+            p.setBrush(accent if k % 2 else fg)
+            p.drawEllipse(P(u, v), s * 0.035, s * 0.035)
     elif key == "sampling":
         p.setPen(Qt.PenStyle.NoPen)
         for k, h in enumerate((0.56, 0.36, 0.22, 0.12)):

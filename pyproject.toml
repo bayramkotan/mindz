@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mindz"
-version = "0.0.1"
-description = "Learn AI by watching it think: machine learning, neural networks, tokenization, attention and language models, step by step with play, pause and scrub."
+version = "0.0.2"
+description = "Learn AI by watching it think: 17 step-by-step lessons from linear regression to Transformers, Q-learning and diffusion, with play, pause and scrub, in ten languages."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -37,6 +37,7 @@ mz = "mindz.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
+"mindz.core" = ["locales/*.json"]
 "mindz.assets" = ["icon.png", "fonts/*.ttf", "fonts/*.txt"]
 
 [tool.pytest.ini_options]
