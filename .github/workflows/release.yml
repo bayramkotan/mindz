@@ -150,23 +150,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
-      - name: Publish to npm
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish to npm (Trusted Publishing, no token)
         run: |
           V="${VERSION#v}"
-          # ask the registry anonymously, so a bad token can never make this check lie
+          # ask the registry anonymously, so the check never depends on credentials
           if curl -sf "https://registry.npmjs.org/mindz-js/$V" >/dev/null; then
             echo "mindz-js $V is already on npm"
           else
+            # OIDC needs npm >= 11.5.1; the trust relationship (bayramkotan/mindz, release.yml)
+            # was created once with: npm trust github mindz-js --repo bayramkotan/mindz --file release.yml --allow-publish
             npm install -g npm@latest
             npm --version
-            # first release: the package does not exist yet, so Trusted Publishing cannot be set up;
-            # an NPM_TOKEN secret publishes it once. Later releases use OIDC (Trusted Publisher)
-            # and the secret can be deleted.
-            if [ -n "$NPM_TOKEN" ]; then
-              echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$HOME/.npmrc"
-            fi
             npm publish --access public
           fi
 

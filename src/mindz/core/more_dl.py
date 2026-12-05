@@ -125,6 +125,7 @@ def build_conv(image="smile", kernel="vertical") -> Trace:
 
 # ====================================================================== word embeddings
 STOP = {"en": set("the a an with to of from is very lot".split()), "tr": set("ile çok bir".split())}
+STOP.update({k: set(v.split()) for k, v in lexicon.STOP_MORE.items()})
 WINDOW = 2
 TOP = 14
 
@@ -164,7 +165,7 @@ def build_embed(word="", lang="en") -> Trace:
     L = lang if lang in lexicon.CORPUS else "en"
     sents = sentences(L)
     vocab, ix, C = cooccurrence(sents)
-    word = word if word in ix else ("kedi" if L == "tr" else "cat")
+    word = word if word in ix else lexicon.EMBED_WORD[L]
     freq = C.sum(axis=1)
     top = [vocab[i] for i in np.argsort(-freq, kind="stable")[:TOP]]
     if word not in top:

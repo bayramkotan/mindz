@@ -208,3 +208,55 @@ def test_sampling_greedy_and_top_p():
     tp = topics.build("sampling", lang="en", top_p=0.5, temperature=2.5)
     kept = [f for f in tp.frames if f.phase == "sp_topp"]
     assert kept and all(abs(f.values["kept"].sum() + f.values["rest"] - 1) < 1e-9 for f in kept)
+
+
+def _locale(code):
+    from importlib import resources
+    return json.loads(resources.files("mindz.core").joinpath("locales", f"{code}.json").read_text(encoding="utf-8"))
+
+
+def test_every_locale_explains_every_concept_and_teaches_every_lesson():
+    import re
+    tags = lambda s: sorted(re.findall(r"</?\w+>", s))  # noqa: E731
+    for code in LANGS:
+        if code in ("tr", "en"):
+            continue
+        d = _locale(code)
+        for key, entry in glossary.G.items():
+            loc = d["concepts"][key]
+            for level in ("title", "simple", "detail"):
+                assert loc.get(level), (code, key, level)
+            for level in ("simple", "detail", "math"):
+                if level in loc:
+                    assert tags(loc[level]) == tags(entry["en"][level]), (code, key, level)
+            got = glossary.get(key, code)
+            assert got["simple"] != entry["en"]["simple"], (code, key)
+        assert set(d["lessons"]) == set(topics.TOPICS), code
+        for t in topics.TOPICS:
+            en_steps, en_quiz = lessons.lesson(t, "en")
+            steps, quiz = lessons.lesson(t, code)
+            assert [s["phase"] for s in steps] == [s["phase"] for s in en_steps], (code, t)
+            assert quiz["answer"] == en_quiz["answer"] and len(quiz["options"]) == len(en_quiz["options"])
+            assert quiz["q"] != en_quiz["q"], (code, t)
+            assert all(s["title"] and s["text"] for s in steps), (code, t)
+
+
+@pytest.mark.parametrize("lang", list(LANGS))
+def test_every_language_has_its_own_word_data(lang):
+    assert lang in lexicon.CORPUS and lang in lexicon.PRESETS and lang in lexicon.FEATURES
+    assert len(lexicon.FEATURES[lang]) == 8 and len(lexicon.QK_CHANNELS[lang]) == 6 and len(lexicon.V_CHANNELS[lang]) == 4
+    for s in lexicon.PRESETS[lang]:
+        words, _, guessed = lexicon.embed(s, lang)
+        assert words and not any(guessed), (lang, s, [w for w, g in zip(words, guessed) if g])
+    vocab, idx, _ = topics.bigram_model(lang)
+    assert all(w in idx for w in lexicon.STARTS[lang]) and all(w in idx for w in lexicon.BEAM_STARTS[lang])
+    f = topics.build("beam", lang=lang).frames[-1].extra
+    assert float(f["bs"]) > float(f["gsc"]), lang          # the default start shows beam beating greedy
+    assert topics.build("embed", lang=lang).meta["word"] == lexicon.EMBED_WORD[lang]
+    assert topics.build("tokens", lang=lang).meta is not None
+    tr = topics.build("attention", lang=lang)
+    assert tr.meta["lang"] == lang
+
+
+def test_azerbaijani_keeps_dotless_i():
+    assert topics.lower("QIZ İT", "az") == "qız it"

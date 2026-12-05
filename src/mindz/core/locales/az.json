@@ -1,248 +1,1836 @@
-{"ui": {
-"app_tagline": "Süni intellekt, addım-addım",
-"ch_ml": "MAŞIN ÖYRƏNMƏSİ", "ch_dl": "DƏRİN ÖYRƏNMƏ", "ch_nlp": "TƏBİİ DİL EMALI", "ch_transformer": "TRANSFORMER · LLM",
-"ch_rl": "MÖHKƏMLƏNDİRİCİ ÖYRƏNMƏ", "ch_gen": "GENERATİV MODELLƏR",
-"mch_ml": "Maşın öyrənməsi", "mch_dl": "Dərin öyrənmə", "mch_nlp": "Təbii dil emalı", "mch_transformer": "Transformer · LLM",
-"mch_rl": "Möhkəmləndirici öyrənmə", "mch_gen": "Generativ modellər",
-"linreg": "Xətti reqressiya", "linreg_sub": "Qradiyent enişi ilə öyrənmə",
-"kmeans": "K-orta", "kmeans_sub": "Etiketsiz verilənləri qruplaşdırmaq",
-"mlp": "Neyron şəbəkə", "mlp_sub": "Gizli qat sərhəd çəkir",
-"tokens": "Tokenləşdirmə", "tokens_sub": "BPE · mətni hissələrə bölmək",
-"attention": "Self-attention", "attention_sub": "Sözlər bir-birinə baxır",
-"sampling": "Növbəti söz", "sampling_sub": "Temperatur · top-k · seçmə",
-"logreg": "Logistik reqressiya", "logreg_sub": "Bir neyron, düz xətt və siqmoid",
-"overfit": "Həddən artıq uyğunlaşma", "overfit_sub": "Təlim və yoxlama xətası",
-"knn": "k ən yaxın qonşu", "knn_sub": "Qonşular səs verir",
-"tree": "Qərar ağacı", "tree_sub": "Gini ilə bölmə-bölmə",
-"conv": "Konvolyusiya", "conv_sub": "Filtr şəkil üzərində sürüşür",
-"embed": "Söz vektorları", "embed_sub": "Birlikdə işlənən sözlər",
-"block": "Transformer bloku", "block_sub": "Çoxbaşlı attention + FFN",
-"learnattn": "Attention öyrənir", "learnattn_sub": "W_Q və W_K təlimlə",
-"beam": "Beam search", "beam_sub": "Acgöz seçimə qarşı",
-"qlearn": "Q-learning", "qlearn_sub": "Agent yolunu tapır",
-"diffusion": "Diffuziya", "diffusion_sub": "Küydən verilən yaratmaq",
-"params": "AYARLAR",
-"p_lr": "Öyrənmə sürəti η", "p_steps": "Addım sayı", "p_noise": "Küy", "p_seed": "Toxum", "p_k": "Klaster sayı k",
-"p_blobs": "Həqiqi qruplar", "p_dataset": "Verilənlər", "p_hidden": "Gizli neyronlar", "p_text": "Mətn", "p_merges": "Birləşmə sayı",
-"p_sentence": "Cümlə", "p_causal": "Səbəbiyyət maskası (GPT kimi)", "p_start": "İlk söz", "p_temperature": "Temperatur T",
-"p_top_k": "Top-k", "p_length": "Uzunluq", "p_lam": "Nizamlama λ", "p_image": "Şəkil", "p_kernel": "Filtr",
-"p_word": "Söz", "p_width": "Şüa eni B", "p_epsilon": "Kəşf ε", "p_shape": "Verilənlər", "p_method": "Üsul",
-"p_top_p": "Top-p", "p_depth": "Maksimal dərinlik",
-"topk_off": "sönülü",
-"ds_xor": "XOR · dörd künc", "ds_circle": "Dairə", "ds_moons": "İki aypara", "ds_spiral": "Spiral", "ds_blobs": "Üç qrup",
-"img_smile": "Gülən üz", "img_house": "Ev", "img_seven": "Yeddi rəqəmi", "img_cross": "Çarpaz",
-"k_vertical": "Şaquli kənar", "k_horizontal": "Üfüqi kənar", "k_diagonal": "Diaqonal kənar", "k_blur": "Bulanıqlaşdır",
-"k_sharpen": "Kəskinləşdir", "shape_spiral": "Spiral", "shape_ring": "Halqa", "shape_moons": "İki aypara", "shape_images": "Kiçik şəkillər",
-"m_sample": "Seçmə", "m_greedy": "Acgöz (argmax)",
-"text_hint": "Öz mətnini yaz, Enter bas", "sentence_hint": "Öz cümləni yaz, Enter bas",
-"presets": "Nümunələr", "apply": "Tətbiq et", "concepts": "ANLAYIŞLAR", "now": "İNDİ", "formula": "ƏMƏLİYYAT",
-"explain": "İZAH", "level_simple": "Sadə", "level_detail": "Ətraflı", "level_math": "Riyaziyyat",
-"tab_explain": "İzah", "tab_lesson": "Dərs", "related": "Əlaqəli anlayışlar", "more": "Daha çox →",
-"follow": "Addımı izlə", "click_hint": "Sxemdə hər şeyə klikləyə bilərsən", "step": "Addım", "speed": "Sürət",
-"lesson_go": "Sxemdə göstər", "next": "İrəli", "prev": "Geri", "quiz": "SUAL", "check": "Yoxla",
-"right": "Düzdür!", "try_again": "Yenidən cəhd et",
-"menu_file": "&Fayl", "menu_view": "&Görünüş", "menu_play": "&Oynatma", "menu_topic": "&Mövzu", "menu_learn": "Ö&yrən",
-"menu_help": "&Kömək", "settings": "Ayarlar…", "quit": "Çıxış", "theme": "Tema", "language": "Dil",
-"show_left": "Sol paneli göstər", "show_right": "Sağ paneli göstər", "play_pause": "Oynat / Dayandır",
-"step_fwd": "Bir addım irəli", "step_back": "Bir addım geri", "to_start": "Başa qayıt", "to_end": "Sona get",
-"faster": "Sürətləndir", "slower": "Yavaşlat", "loop": "Dövr", "lesson": "Bu mövzunun dərsi",
-"reset_params": "Ayarları sıfırla", "shortcuts": "Klaviatura qısayolları", "check_updates": "Yeniləmələri yoxla…",
-"about": "mindz haqqında", "theme_mint": "Nanə", "theme_night": "Gecə", "theme_paper": "Kağız", "theme_dusk": "Alaqaranlıq",
-"theme_fjord": "Fyord", "theme_oled": "Qapqara", "theme_sepia": "Sepiya", "theme_forest": "Meşə",
-"theme_contrast": "Yüksək kontrast", "appearance": "Görünüş", "playback": "Oynatma", "ui_font": "İnterfeys şrifti",
-"mono_font": "Rəqəm və düstur şrifti", "ui_scale": "İnterfeys ölçüsü", "diagram_scale": "Sxemdə yazı ölçüsü",
-"default_speed": "Standart sürət", "reset_defaults": "Standarta qayıt", "close": "Bağla",
-"shortcuts_text": "Boşluq — oynat / dayandır\n← / → — bir addım geri / irəli\nHome / End — başa / sona\n+ / − — sürətləndir / yavaşlat\nL — dövr\n1 … 9 — ilk doqquz mövzu\nF1 / F2 / F3 — Sadə / Ətraflı / Riyaziyyat\nCtrl+B / Ctrl+E — sol / sağ panel\nCtrl+L — dərs\nCtrl+, — ayarlar\nCtrl+Q — çıxış",
-"about_text": "<b>mindz {v}</b><br><br>Süni intellekti düşünərkən izləyərək öyrən: maşın öyrənməsi, neyron şəbəkələr, tokenləşdirmə, attention və dil modelləri, real hesablamalarla, addım-addım.<br><br>© 2026 Bayram Kotan · MIT lisenziyası<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
-"upd_checking": "Yeniləmələr yoxlanılır…", "upd_fail": "Yoxlamaq mümkün olmadı: {err}",
-"upd_new": "Yeni versiya var: {new} (qurulu: {cur}).<br><br>Yeniləmək üçün: <code>pip install -U mindz</code>",
-"upd_latest": "Ən son versiyadan istifadə edirsən ({v}).",
-"guessed": "təxmin", "loss": "itki", "accuracy": "dəqiqlik", "epoch": "dövr", "iteration": "iterasiya",
-"class0": "sinif 0", "class1": "sinif 1", "vocab": "LÜĞƏT", "pairs": "ƏN TEZ CÜTLƏR", "words": "SÖZLƏR",
-"text_so_far": "YARADILAN MƏTN", "others": "digər", "cum": "yığılmış ehtimal", "gd_path": "qradiyent enişinin yolu",
-"best": "ən yaxşı", "loss_surface": "İTKİ SƏTHİ  L(w, b)", "data_line": "VERİLƏNLƏR VƏ XƏTT", "loss_curve": "İTKİ",
-"network": "ŞƏBƏKƏ", "region": "QƏRAR SAHƏSİ", "embedding": "VEKTOR X", "matrix_q": "Q", "matrix_k": "K", "matrix_v": "V",
-"scores": "XALLAR", "weights_a": "ATTENTION ÇƏKİLƏRİ", "output_o": "ÇIXIŞ O", "tokens_n": "token", "chars_n": "simvol",
-"diverged": "dağıldı",
-"train": "təlim", "validation": "yoxlama", "truth": "həqiqi əyri", "error_vs_degree": "XƏTA · ÇOXHƏDLİ DƏRƏCƏSİ",
-"degree": "dərəcə", "nearest": "ƏN YAXINLAR", "votes": "səslər", "gini_scan": "GİNİ TARAMASI", "tree_panel": "AĞAC",
-"input_image": "GİRİŞ ŞƏKLİ X", "filter": "FİLTR", "feature_map": "XÜSUSİYYƏT XƏRİTƏSİ",
-"conv_note": "Eyni 3×3 filtr şəklin hər yerində istifadə olunur; şəbəkə bu filtrləri öyrənir. CNN bu qatları üst-üstə qoyur: kənarlar → formalar → obyektlər. Ətraflı CNN üçün neurz tətbiqinə bax.",
-"corpus_title": "MƏTN", "cooc": "BİRGƏ İŞLƏNMƏ SAYLARI", "word_map": "SÖZ XƏRİTƏSİ (2-Ö)",
-"heads": "ÜÇ ATTENTION BAŞI", "head_who": "kim / nəyi", "head_belongs": "aiddir", "head_pos": "mövqe",
-"block_flow": "BLOKUN İÇİ", "one_example": "BİR NÜMUNƏ",
-"qk_note": "Sətir: sorğu növü · sütun: açar növü. Diaqonal parlayırsa, model \"eyni növü tap\" qaydasını özü öyrənib.",
-"learnattn_note": "Heç bir qayda yazılmadı: W_Q və W_K təsadüfi başladı və yalnız düzgün cavablardan qradiyent enişi ilə öyrənildi. Böyük dil modellərindəki hər attention başı belə öyrədilir.",
-"beam_tree": "AXTARIŞ AĞACI", "beam_vs_greedy": "NƏTİCƏ", "greedy_label": "acgöz",
-"agent_step": "AGENTİN ADDIMI", "state": "vəziyyət s", "action": "hərəkət a", "reward": "mükafat r",
-"next_state": "yeni vəziyyət s'", "explore": "kəşf", "exploit": "bildiyini istifadə",
-"ql_note": "Xanadakı dörd ədəd hər istiqamətin dəyəri Q(s, a)-dır; rəng ən yaxşısını göstərir. Agent ε = {eps} ehtimalla təsadüfi gedir, əks halda bildiyi ən yaxşı yolu seçir. Mükafatlar hədəfdə və tələlərdədir; dəyər geriyə yayılır.",
-"returns": "BÖLÜM GƏLİRİ", "episode_axis": "bölüm (10-luq orta)", "samples": "YARADILAN NÜMUNƏLƏR",
-"training_data": "TƏLİM VERİLƏNLƏRİ", "noise_schedule": "KÜY PLANI", "signal": "siqnal", "noise_word": "küy",
-"diff_note_fwd": "İrəli proses öyrənilmir: verilənlərə addım-addım Qauss küyü əlavə olunur və sonda yalnız küy qalır. Modelin işi bunu tərsinə çevirməyi öyrənməkdir.",
-"diff_note_rev": "Geri proses təmiz küydən başlayır. Hər addımda küy təmizləyici x̂₀-ı təxmin edir (narıncı) və bir az təmiz x_(t−1) hesablanır. Burada təlim çoxluğunun ideal küy təmizləyicisi istifadə olunur; real modellər bunun üçün neyron şəbəkə öyrədir."
-},
-"phases": {
-"lr_data": ["Verilənlər", "{n} nöqtəmiz var: hər biri bir x və onun y-i. Məqsəd onlara ən yaxşı uyğun <b>düz xətti</b> tapmaqdır."],
-"lr_init": ["Təsadüfi başlanğıc", "Model düz xətdir: ŷ = w·x + b. İki ədəd öyrənilir: meyl <b>w</b> və kəsişmə <b>b</b>. Qəsdən pis başlayırıq: w = {w}, b = {b}."],
-"lr_predict": ["Təxmin", "Model hər nöqtə üçün təxmin verir: ŷ = w·x + b."],
-"lr_error": ["Xəta", "Hər nöqtədə təxminlə həqiqət arasındakı fərq: <b>e = ŷ − y</b>. Şaquli xətlər bu xətalardır."],
-"lr_loss": ["İtki (MSE)", "Bütün xətaların kvadratlarının ortası bir ədədə çevrilir: <b>L = {loss}</b>. Öyrənmək bu ədədi kiçiltməkdir."],
-"lr_grad": ["Qradiyent", "w və b bir az dəyişəndə itki nə qədər dəyişir? <b>∂L/∂w = {dw}</b>, <b>∂L/∂b = {db}</b>. Qradiyent yoxuşu göstərir."],
-"lr_update": ["Yeniləmə", "Qradiyentin <b>əksinə</b> kiçik addım: w ← w − η·∂L/∂w. η = {lr}. Yeni: w = {w}, b = {b}."],
-"lr_step": ["{k}. addım", "Eyni dövr: təxmin, xəta, qradiyent, yeniləmə. İtki <b>{loss}</b>; w = {w}, b = {b}."],
-"lr_diverged": ["Dağıldı!", "η = {lr} çox böyükdür: hər addım vadinin dibini aşır və itki partlayır. Öyrənmə sürətini kiçilt."],
-"lr_done": ["Nəticə", "Qradiyent enişi w = {w}, b = {b} tapdı. Birbaşa hesablanan ən yaxşı həll: w = {wo}, b = {bo}."],
-"km_data": ["Etiketsiz verilənlər", "{n} nöqtə, heç birinin etiketi yoxdur. K-orta onları özü <b>k = {k}</b> qrupa bölür."],
-"km_init": ["Başlanğıc mərkəzlər", "{k} təsadüfi nöqtə mərkəz (μ) seçildi. Başqa toxum yoxla."],
-"km_assign": ["{it}. tur · təyin", "Hər nöqtə ən <b>yaxın</b> mərkəzin rəngini alır. {changed} nöqtə qrup dəyişdi."],
-"km_update": ["{it}. tur · mərkəzləri köçür", "Hər mərkəz qrupunun <b>ortasına</b> köçür. J = {J}."],
-"km_done": ["Yığıldı", "{it}. turda heç bir nöqtə qrup dəyişmədi. Son J = {J}."],
-"nn_data": ["İki sinif", "{n} nöqtə, iki rəng. Heç bir <b>tək düz xətt</b> onları ayıra bilməz; gizli qatlı şəbəkə lazımdır."],
-"nn_init": ["Təsadüfi çəkilər", "Şəbəkənin {h} gizli neyronu var. Bütün çəkilər təsadüfidir."],
-"nn_input": ["Bir nümunə: giriş", "Bir nöqtəni izləyək: x = ({x1}, {x2}), düzgün cavab y = {yv}."],
-"nn_hidden": ["Gizli qat: çəkili cəm", "Hər gizli neyron girişləri öz çəkiləri ilə vurub toplayır və bias əlavə edir: z = W₁·x + b₁."],
-"nn_act": ["Aktivasiya: tanh", "Hər z tanh-dan keçib −1 ilə 1 arasına sıxılır. Bu <b>qeyri-xətti</b> addım olmasa, şəbəkə yalnız düz xətt çəkərdi."],
-"nn_out": ["Çıxış neyronu", "Gizli çıxışlar çəkili toplanır, siqmoid ehtimala çevirir: ŷ = {o}."],
-"nn_loss": ["İtki: çarpaz entropiya", "Cavabların nə qədər səhv olduğu: L = {loss}."],
-"nn_backward": ["Geri yayılma", "Xəta çıxışdan girişə <b>geriyə</b> axır; zəncir qaydası hər çəkinin payını tapır."],
-"nn_update": ["Bir öyrənmə addımı", "Hər çəki öz qradiyentinin əksinə kiçik addım atdı (η = {lr})."],
-"nn_epoch": ["{ep}. dövr", "Şəbəkə verilənləri {ep} dəfə gördü. İtki <b>{loss}</b>, dəqiqlik <b>%{acc}</b>."],
-"nn_done": ["Öyrəndi", "Dəqiqlik %{acc}. İncə xətlər {h} gizli neyronun düz xətləridir; çıxış onları əyri sərhədə birləşdirir."],
-"tk_text": ["Xam mətn", "Mətndə {n} söz var. Dil modeli əvvəlcə mətni nömrələnmiş <b>tokenlərə</b> bölür."],
-"tk_split": ["Simvollara böl", "Hər söz simvollara bölündü; ▁ sözün başlanğıcıdır. Başlanğıc lüğət: {nv} token."],
-"tk_count": ["{m}. birləşmə · say", "Hər qonşu cüt sayılır. Ən tez olan qalib gəlir: <b>{a}{b}</b> ({bc} dəfə)."],
-"tk_merge": ["{m}. birləşmə · {ab}", "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>. Cüt bir token oldu və lüğətə əlavə edildi."],
-"tk_done": ["Token nömrələri", "{chars} simvol əvəzinə {ntok} token. Real modellərdə 30 000–200 000 token olur."],
-"at_embed": ["Vektorlaşdırma", "{n} sözün hər biri vektor oldu. Son iki ölçü sözün <b>mövqeyini</b> daşıyır."],
-"at_q": ["Sorğu (Q)", "Hər söz W_Q ilə <b>sual</b> olur: \"Nə axtarıram?\""],
-"at_k": ["Açar (K)", "Hər söz W_K ilə <b>etiket</b> olur: \"Mən nəyəm?\""],
-"at_v": ["Dəyər (V)", "Hər söz W_V ilə <b>məzmununa</b> çevrilir."],
-"at_score": ["\"{w}\" üçün xallar", "\"{w}\" sözünün sualı hər sözün açarı ilə vurulur."],
-"at_softmax": ["\"{w}\" · softmax", "Softmax cəmi 1 olan çəkilər verir. \"{w}\" ən çox <b>\"{top}\"</b> sözünə baxır (%{p})."],
-"at_mix": ["\"{w}\" · yeni məna", "\"{w}\" üçün çıxış dəyər vektorlarının çəkili cəmidir, ən çox \"{top}\"-dan."],
-"at_done": ["Attention xəritəsi", "Hər sətir bir sözün hara baxdığını göstərir."],
-"sp_start": ["Dil modeli", "Bu kiçik model hansı sözün hansından sonra gəldiyini saydı ({nv} söz). \"{w}\" ilə başlayır."],
-"sp_logits": ["{n}. söz · logit", "\"{prev}\"-dan sonra gələ biləcək hər sözün xalı var (logit)."],
-"sp_temp": ["Temperatur T = {T}", "Logitlər T-yə bölünür. Kiçik T: model əmin; böyük T: gözlənilməz sözlər."],
-"sp_softmax": ["Ehtimallar", "Ən ehtimallı söz \"{top}\" (%{pp}); siyahıdan kənar: %{rest}."],
-"sp_topk": ["Top-{k}", "Yalnız ən ehtimallı {k} söz qalır və yenidən miqyaslanır."],
-"sp_sample": ["Zər atılır", "0 ilə 1 arasında təsadüfi ədəd: u = {u}. Seçilən söz: <b>\"{w}\"</b> (%{pw})."],
-"sp_append": ["Əlavə et", "\"{w}\" mətnə əlavə olundu. Dil modelləri <b>bir token</b> yazır."],
-"sp_done": ["Yaradılan mətn", "T = {T} ilə yaradılan mətn."],
-"sp_topp": ["Top-p = {P}", "Ehtimallar böyükdən kiçiyə toplanır; cəmi {P}-yə çatan ən kiçik çoxluq ({nk} söz) qalır."],
-"sp_greedy": ["Acgöz seçim", "Zər yoxdur: ən ehtimallı söz \"{w}\" seçildi (%{pw})."],
-"lg_data": ["İki sinif", "{n} nöqtə, iki sinif. Bu dəfə bir düz xətt kifayət edə bilər: <b>logistik reqressiya</b> bunu edir."],
-"lg_init": ["Bir neyron, bir xətt", "Model: z = w₁x₁ + w₂x₂ + b, sonra p = σ(z). z = 0 düz xətdir; w ona perpendikulyardır."],
-"lg_z": ["Bir nöqtə: z", "Nöqtənin xəttə işarəli məsafəsi kimi: z = {z}."],
-"lg_sigmoid": ["Siqmoid", "σ(z) hər ədədi 0…1 arasına sıxır: p = {p}. Düzgün cavab y = {yv}."],
-"lg_loss": ["İtki", "Çarpaz entropiya L = {loss}."],
-"lg_grad": ["Qradiyent", "Qradiyent sadədir: (p − y)·x-in ortası."],
-"lg_update": ["Yeniləmə", "w və b qradiyentin əksinə addım atdı (η = {lr})."],
-"lg_epoch": ["{ep}. dövr", "İtki {loss}, dəqiqlik %{acc}."],
-"lg_done": ["Nəticə", "Dəqiqlik %{acc}. Bir neyron bir xətt çəkir; dairə üçün gizli qat lazımdır."],
-"of_data": ["Təlim və yoxlama", "Göy nöqtələrlə öyrədirik; narıncı kvadratlar <b>yoxlama</b> verilənləridir."],
-"of_fit": ["{d}. dərəcə çoxhədli", "Təlim xətası {et}, yoxlama xətası {ev}. Əsas olan yoxlama xətasıdır."],
-"of_done": ["Ən yaxşı dərəcə: {best}", "Yoxlama xətası {best}. dərəcədə ən kiçikdir (MSE {ev}). λ = {lam}."],
-"kn_data": ["Etiketli nöqtələr", "{n} nöqtə və sinifləri. k-NN yalnız verilənləri saxlayır. k = {k}."],
-"kn_query": ["{qn}. yeni nöqtə", "Ulduz sinfi bilinməyən yeni nöqtədir."],
-"kn_dist": ["Məsafələr", "Hər təlim nöqtəsinə Evklid məsafəsi hesablanır."],
-"kn_nearest": ["Ən yaxın {k}", "Ən yaxın {k} nöqtə seçildi; dairə onları əhatə edir (radius {r})."],
-"kn_vote": ["Səsvermə", "Qonşular səs verir ({votes}). Çoxluq qalib gəlir: sinif {c}."],
-"kn_map": ["Bütün müstəvi", "Eyni qayda hər yerə tətbiq olundu, k = {k}."],
-"kn_done": ["k-nın təsiri", "Təlim dəqiqliyi %{tr}, leave-one-out %{lo}."],
-"tr_data": ["Qarışıq qutu", "Bütün nöqtələr bir qutudadır. Gini qarışıqlığı {g}."],
-"tr_scan": ["{nid}. düyün · tarama", "Hər hədd yoxlandı. Ən yaxşısı: <b>{feat} ≤ {thr}</b> (Gini {g0} → {g})."],
-"tr_split": ["Böl: {feat} ≤ {thr}", "Qutu ikiyə bölündü; Gini {gain} azaldı."],
-"tr_done": ["Ağac", "{leaves} yarpaq, ən çox {depth} dərinlik, dəqiqlik %{acc}."],
-"cv_image": ["Şəkil", "Şəkil ədədlər şəbəkəsidir: burada 10×10 piksel."],
-"cv_kernel": ["Filtr", "3×3 filtr: {kernel}."],
-"cv_slide": ["Sürüşdür · y[0,{c}]", "Üst-üstə düşən ədədlər vurulub toplanır: y = {v}."],
-"cv_row": ["{row}. sətir", "Bütün sətir boyunca eyni."],
-"cv_relu": ["ReLU", "Mənfi qiymətlər sıfırlanır ({neg} xana)."],
-"cv_pool": ["Max-pooling", "Hər 2×2 blokdan ən böyüyü qalır."],
-"cv_done": ["Bir CNN qatı", "{a} piksel → {b} ədəd."],
-"em_corpus": ["Mətn", "{n} cümlə, {nv} fərqli söz. Sözü yanındakı sözlərdən tanıyırıq."],
-"em_window": ["Pəncərə: \"{w}\"", "\"{w}\" sözünün ±2 qonşusu sayılır: {ctx}."],
-"em_counts": ["Say cədvəli", "Hər söz cütü neçə dəfə yaxın işləndi."],
-"em_ppmi": ["PPMI", "\"Təsadüfdən nə qədər çox?\""],
-"em_svd": ["Xəritəyə", "SVD cədvəli sıxır: hər söz qısa vektor olur."],
-"em_near": ["\"{word}\" kimə yaxındır?", "Kosinus oxşarlığı: ən yaxınlar {n1}, {n2}, {n3}."],
-"em_done": ["Söz vektorları", "Böyük mətnlərlə \"kral − kişi + qadın ≈ kraliça\" kimi əlaqələr görünür."],
-"bl_input": ["Giriş", "{n} söz, hər biri 8 ədədlik vektor."],
-"bl_head": ["{h}. baş", "Bu başın öz W_Q, W_K-sı var. Nümunə: {ex}."],
-"bl_concat": ["Başları birləşdir", "Üç başın çıxışı yan-yana: hər söz üçün 12 ədəd."],
-"bl_proj": ["W_O", "Matris 12 ədədi yenidən 8-ə endirir."],
-"bl_res1": ["Qalıq bağlantı", "Attention çıxışı girişə <b>əlavə edilir</b>: X + MHA(X)."],
-"bl_norm1": ["Qat normallaşdırması", "Hər sətir ortası 0, yayılması 1 olacaq şəkildə miqyaslanır."],
-"bl_ffn1": ["İrəli şəbəkə (1)", "Hər söz ayrıca: 8 → 16 və ReLU (%{alive} aktiv)."],
-"bl_ffn2": ["İrəli şəbəkə (2)", "Yenidən 16 → 8."],
-"bl_res2": ["Yenə qalıq", "FFN çıxışı da əlavə edilir."],
-"bl_norm2": ["Normallaşdır", "Son qat normallaşdırması."],
-"bl_done": ["Bir blok hazır", "Attention + FFN, qalıqlar və normallaşdırma ilə."],
-"la_task": ["Tapşırıq", "Sorğu ilə <b>eyni formanın</b> dəyəri istənir. {n} nümunə."],
-"la_init": ["Təsadüfi başlanğıc", "W_Q və W_K təsadüfidir."],
-"la_forward": ["İrəli keçid", "Təxmin ŷ = {pred}, düzgün cavab {yv}."],
-"la_backward": ["Geri yayılma", "Xəta (L = {loss}) softmax-dan keçib W_Q və W_K-ya çatır."],
-"la_epoch": ["{ep}. dövr", "İtki {loss}, dəqiqlik %{acc}."],
-"la_done": ["Öyrəndi", "Dəqiqlik %{acc}. Diaqonal ilə qalanların fərqi: {diag}."],
-"bm_start": ["İki yol", "Acgöz üsul ən ehtimallı sözü götürür; beam search ən yaxşı B yolu daşıyır (B = {B})."],
-"bm_expand": ["{step}. addım · genişlət", "Hər yolun davamları əlavə olundu ({n} namizəd)."],
-"bm_prune": ["{step}. addım · kəs", "Ən yaxşı B yol qaldı. Ən yaxşısı: \"{best}\" ({bs})."],
-"bm_done": ["Müqayisə", "Beam: \"{best}\" ({bs}). Acgöz: \"{gtext}\" ({gsc})."],
-"ql_world": ["Şəbəkə dünyası", "Agent sol aşağıdan başlayır. Hədəf +1, tələlər −1, hər addım −0,04."],
-"ql_step": ["Bir addım: {a}", "{s} vəziyyətində agent {a} getdi ({kind}), {r} aldı və {s2}-yə keçdi. Q(s, a) = {q}."],
-"ql_episode": ["{ep}. bölüm", "Bu bölümün gəliri: {ret}."],
-"ql_done": ["Siyasət", "Hər xanada ən böyük Q siyasət verir: hədəfə {steps} addım."],
-"df_data": ["Təlim verilənləri", "{n} nümunə."],
-"df_forward": ["İrəli · t = {tt}", "Küy əlavə olunur: x_t = {s}·x₀ + {nz}·ε."],
-"df_noise": ["Təmiz küy", "t = {tt}-də yalnız küy qaldı. {m} yeni təsadüfi nöqtədən başlayırıq."],
-"df_reverse": ["Geri · t = {a} → {b}", "Küy təmizləyici təmiz verilənləri təxmin edir; nümunələr aydınlaşır."],
-"df_done": ["Yaradıldı", "Küydən forma çıxdı. İdeal təmizləyici təlim nümunələrini olduğu kimi qaytarır (əzbərləmə)."]
-},
-"concepts": {
-"ai": {"title": "Süni intellekt"}, "machine_learning": {"title": "Maşın öyrənməsi"}, "dataset": {"title": "Verilənlər çoxluğu"},
-"model_line": {"title": "Model: düz xətt"}, "parameters": {"title": "Parametrlər"}, "prediction": {"title": "Təxmin (ŷ)"},
-"residual": {"title": "Xəta (qalıq)"}, "mse": {"title": "İtki: orta kvadratik xəta"},
-"loss_surface": {"title": "İtki səthi"}, "gradient": {"title": "Qradiyent"}, "gradient_descent": {"title": "Qradiyent enişi"},
-"learning_rate": {"title": "Öyrənmə sürəti (η)"}, "update": {"title": "Yeniləmə"}, "convergence": {"title": "Yığılma"},
-"clustering": {"title": "Klasterləşdirmə"}, "centroid": {"title": "Klaster mərkəzi (μ)"}, "assignment": {"title": "Təyin addımı"},
-"centroid_update": {"title": "Yeniləmə addımı"}, "inertia": {"title": "Kvadratik məsafələrin cəmi (J)"},
-"convergence_km": {"title": "Yığılma"}, "k_choice": {"title": "k-nı seçmək"}, "deep_learning": {"title": "Dərin öyrənmə"},
-"classification": {"title": "Təsnifat"}, "weights": {"title": "Çəkilər"}, "input_layer": {"title": "Giriş qatı"},
-"neuron": {"title": "Neyron"}, "activation": {"title": "Aktivasiya funksiyası"}, "output_neuron": {"title": "Çıxış neyronu"},
-"cross_entropy": {"title": "Çarpaz entropiya"}, "backprop": {"title": "Geri yayılma"}, "epoch": {"title": "Dövr (epoch)"},
-"decision_boundary": {"title": "Qərar sərhədi"}, "hidden_lines": {"title": "Hər neyron bir xətdir"},
-"corpus": {"title": "Mətn (korpus)"}, "tokenization": {"title": "Tokenləşdirmə"}, "characters": {"title": "Simvollar və ▁"},
-"pair_count": {"title": "Cütləri saymaq"}, "merge": {"title": "Birləşmə"}, "vocabulary": {"title": "Lüğət"},
-"subword": {"title": "Alt-söz"}, "token_id": {"title": "Token nömrəsi"}, "transformer": {"title": "Transformer"},
-"embedding": {"title": "Vektorlaşdırma (embedding)"}, "positional": {"title": "Mövqe kodlaşdırması"}, "query": {"title": "Sorğu (Q)"},
-"key": {"title": "Açar (K)"}, "value": {"title": "Dəyər (V)"}, "attention_scores": {"title": "Attention xalları"},
-"attention_weights": {"title": "Attention çəkiləri"}, "attention_mix": {"title": "Çəkili cəm"},
-"self_attention": {"title": "Self-attention"}, "causal_mask": {"title": "Səbəbiyyət maskası"}, "multi_head": {"title": "Çoxbaşlı attention"},
-"language_model": {"title": "Dil modeli"}, "logits": {"title": "Logitlər"}, "temperature": {"title": "Temperatur (T)"},
-"softmax": {"title": "Softmax"}, "top_k": {"title": "Top-k"}, "sampling": {"title": "Seçmə (sampling)"},
-"autoregressive": {"title": "Avtoreqressiv yaratma"}, "generation": {"title": "Yaradılan mətn"},
-"logistic_regression": {"title": "Logistik reqressiya"}, "sigmoid": {"title": "Siqmoid"},
-"train_val": {"title": "Təlim və yoxlama verilənləri"}, "model_capacity": {"title": "Model tutumu"},
-"underfitting": {"title": "Az uyğunlaşma"}, "overfitting": {"title": "Həddən artıq uyğunlaşma"}, "regularization": {"title": "Nizamlama (λ)"},
-"knn": {"title": "k ən yaxın qonşu"}, "distance": {"title": "Məsafə"}, "neighbours": {"title": "Ən yaxın k qonşu"},
-"vote": {"title": "Səsvermə"}, "k_tradeoff": {"title": "k-nı seçmək"}, "decision_tree": {"title": "Qərar ağacı"},
-"gini": {"title": "Gini qarışıqlığı"}, "split": {"title": "Bölmə"}, "leaf": {"title": "Yarpaq"}, "tree_depth": {"title": "Ağac dərinliyi"},
-"image_pixels": {"title": "Şəkil = ədədlər"}, "filter": {"title": "Filtr (nüvə)"}, "convolution": {"title": "Konvolyusiya"},
-"feature_map": {"title": "Xüsusiyyət xəritəsi"}, "relu": {"title": "ReLU"}, "pooling": {"title": "Pooling"},
-"cnn": {"title": "Konvolyusion şəbəkə (CNN)"}, "distributional": {"title": "Paylanma mənası"},
-"context_window": {"title": "Kontekst pəncərəsi"}, "cooccurrence": {"title": "Birgə işlənmə sayları"}, "ppmi": {"title": "PPMI"},
-"svd": {"title": "SVD ilə sıxma"}, "cosine": {"title": "Kosinus oxşarlığı"}, "word_vectors": {"title": "Söz vektorları"},
-"transformer_block": {"title": "Transformer bloku"}, "concat_heads": {"title": "Başları birləşdirmək"},
-"output_projection": {"title": "Çıxış proyeksiyası W_O"}, "residual_conn": {"title": "Qalıq bağlantı"},
-"layer_norm": {"title": "Qat normallaşdırması"}, "ffn": {"title": "İrəli şəbəkə (FFN)"},
-"learned_attention": {"title": "Öyrənilən attention"}, "query_key_match": {"title": "Sorğu–açar cədvəli"},
-"greedy": {"title": "Acgöz dekodlama"}, "beam_search": {"title": "Beam search"}, "beam_expand": {"title": "Genişləndirmə"},
-"beam_prune": {"title": "Kəsmə"}, "top_p": {"title": "Top-p (nüvə)"}, "reinforcement": {"title": "Möhkəmləndirici öyrənmə"},
-"agent": {"title": "Agent"}, "reward": {"title": "Mükafat"}, "q_value": {"title": "Q dəyəri"},
-"epsilon_greedy": {"title": "ε-acgöz seçim"}, "q_update": {"title": "Q-learning yeniləməsi"}, "episode": {"title": "Bölüm"},
-"policy": {"title": "Siyasət"}, "generative": {"title": "Generativ model"}, "forward_diffusion": {"title": "İrəli proses"},
-"noise_schedule": {"title": "Küy planı"}, "reverse_diffusion": {"title": "Geri proses"}, "denoiser": {"title": "Küy təmizləyici"},
-"memorization": {"title": "Əzbərləmə və ümumiləşdirmə"}
-}}
+{
+ "ui": {
+  "app_tagline": "Süni intellekt, addım-addım",
+  "ch_ml": "MAŞIN ÖYRƏNMƏSİ",
+  "ch_dl": "DƏRİN ÖYRƏNMƏ",
+  "ch_nlp": "TƏBİİ DİL EMALI",
+  "ch_transformer": "TRANSFORMER · LLM",
+  "ch_rl": "MÖHKƏMLƏNDİRİCİ ÖYRƏNMƏ",
+  "ch_gen": "GENERATİV MODELLƏR",
+  "mch_ml": "Maşın öyrənməsi",
+  "mch_dl": "Dərin öyrənmə",
+  "mch_nlp": "Təbii dil emalı",
+  "mch_transformer": "Transformer · LLM",
+  "mch_rl": "Möhkəmləndirici öyrənmə",
+  "mch_gen": "Generativ modellər",
+  "linreg": "Xətti reqressiya",
+  "linreg_sub": "Qradiyent enişi ilə öyrənmə",
+  "kmeans": "K-orta",
+  "kmeans_sub": "Etiketsiz verilənləri qruplaşdırmaq",
+  "mlp": "Neyron şəbəkə",
+  "mlp_sub": "Gizli qat sərhəd çəkir",
+  "tokens": "Tokenləşdirmə",
+  "tokens_sub": "BPE · mətni hissələrə bölmək",
+  "attention": "Self-attention",
+  "attention_sub": "Sözlər bir-birinə baxır",
+  "sampling": "Növbəti söz",
+  "sampling_sub": "Temperatur · top-k · seçmə",
+  "logreg": "Logistik reqressiya",
+  "logreg_sub": "Bir neyron, düz xətt və siqmoid",
+  "overfit": "Həddən artıq uyğunlaşma",
+  "overfit_sub": "Təlim və yoxlama xətası",
+  "knn": "k ən yaxın qonşu",
+  "knn_sub": "Qonşular səs verir",
+  "tree": "Qərar ağacı",
+  "tree_sub": "Gini ilə bölmə-bölmə",
+  "conv": "Konvolyusiya",
+  "conv_sub": "Filtr şəkil üzərində sürüşür",
+  "embed": "Söz vektorları",
+  "embed_sub": "Birlikdə işlənən sözlər",
+  "block": "Transformer bloku",
+  "block_sub": "Çoxbaşlı attention + FFN",
+  "learnattn": "Attention öyrənir",
+  "learnattn_sub": "W_Q və W_K təlimlə",
+  "beam": "Beam search",
+  "beam_sub": "Acgöz seçimə qarşı",
+  "qlearn": "Q-learning",
+  "qlearn_sub": "Agent yolunu tapır",
+  "diffusion": "Diffuziya",
+  "diffusion_sub": "Küydən verilən yaratmaq",
+  "params": "AYARLAR",
+  "p_lr": "Öyrənmə sürəti η",
+  "p_steps": "Addım sayı",
+  "p_noise": "Küy",
+  "p_seed": "Toxum",
+  "p_k": "Klaster sayı k",
+  "p_blobs": "Həqiqi qruplar",
+  "p_dataset": "Verilənlər",
+  "p_hidden": "Gizli neyronlar",
+  "p_text": "Mətn",
+  "p_merges": "Birləşmə sayı",
+  "p_sentence": "Cümlə",
+  "p_causal": "Səbəbiyyət maskası (GPT kimi)",
+  "p_start": "İlk söz",
+  "p_temperature": "Temperatur T",
+  "p_top_k": "Top-k",
+  "p_length": "Uzunluq",
+  "p_lam": "Nizamlama λ",
+  "p_image": "Şəkil",
+  "p_kernel": "Filtr",
+  "p_word": "Söz",
+  "p_width": "Şüa eni B",
+  "p_epsilon": "Kəşf ε",
+  "p_shape": "Verilənlər",
+  "p_method": "Üsul",
+  "p_top_p": "Top-p",
+  "p_depth": "Maksimal dərinlik",
+  "topk_off": "sönülü",
+  "ds_xor": "XOR · dörd künc",
+  "ds_circle": "Dairə",
+  "ds_moons": "İki aypara",
+  "ds_spiral": "Spiral",
+  "ds_blobs": "Üç qrup",
+  "img_smile": "Gülən üz",
+  "img_house": "Ev",
+  "img_seven": "Yeddi rəqəmi",
+  "img_cross": "Çarpaz",
+  "k_vertical": "Şaquli kənar",
+  "k_horizontal": "Üfüqi kənar",
+  "k_diagonal": "Diaqonal kənar",
+  "k_blur": "Bulanıqlaşdır",
+  "k_sharpen": "Kəskinləşdir",
+  "shape_spiral": "Spiral",
+  "shape_ring": "Halqa",
+  "shape_moons": "İki aypara",
+  "shape_images": "Kiçik şəkillər",
+  "m_sample": "Seçmə",
+  "m_greedy": "Acgöz (argmax)",
+  "text_hint": "Öz mətnini yaz, Enter bas",
+  "sentence_hint": "Öz cümləni yaz, Enter bas",
+  "presets": "Nümunələr",
+  "apply": "Tətbiq et",
+  "concepts": "ANLAYIŞLAR",
+  "now": "İNDİ",
+  "formula": "ƏMƏLİYYAT",
+  "explain": "İZAH",
+  "level_simple": "Sadə",
+  "level_detail": "Ətraflı",
+  "level_math": "Riyaziyyat",
+  "tab_explain": "İzah",
+  "tab_lesson": "Dərs",
+  "related": "Əlaqəli anlayışlar",
+  "more": "Daha çox →",
+  "follow": "Addımı izlə",
+  "click_hint": "Sxemdə hər şeyə klikləyə bilərsən",
+  "step": "Addım",
+  "speed": "Sürət",
+  "lesson_go": "Sxemdə göstər",
+  "next": "İrəli",
+  "prev": "Geri",
+  "quiz": "SUAL",
+  "check": "Yoxla",
+  "right": "Düzdür!",
+  "try_again": "Yenidən cəhd et",
+  "menu_file": "&Fayl",
+  "menu_view": "&Görünüş",
+  "menu_play": "&Oynatma",
+  "menu_topic": "&Mövzu",
+  "menu_learn": "Ö&yrən",
+  "menu_help": "&Kömək",
+  "settings": "Ayarlar…",
+  "quit": "Çıxış",
+  "theme": "Tema",
+  "language": "Dil",
+  "show_left": "Sol paneli göstər",
+  "show_right": "Sağ paneli göstər",
+  "play_pause": "Oynat / Dayandır",
+  "step_fwd": "Bir addım irəli",
+  "step_back": "Bir addım geri",
+  "to_start": "Başa qayıt",
+  "to_end": "Sona get",
+  "faster": "Sürətləndir",
+  "slower": "Yavaşlat",
+  "loop": "Dövr",
+  "lesson": "Bu mövzunun dərsi",
+  "reset_params": "Ayarları sıfırla",
+  "shortcuts": "Klaviatura qısayolları",
+  "check_updates": "Yeniləmələri yoxla…",
+  "about": "mindz haqqında",
+  "theme_mint": "Nanə",
+  "theme_night": "Gecə",
+  "theme_paper": "Kağız",
+  "theme_dusk": "Alaqaranlıq",
+  "theme_fjord": "Fyord",
+  "theme_oled": "Qapqara",
+  "theme_sepia": "Sepiya",
+  "theme_forest": "Meşə",
+  "theme_contrast": "Yüksək kontrast",
+  "appearance": "Görünüş",
+  "playback": "Oynatma",
+  "ui_font": "İnterfeys şrifti",
+  "mono_font": "Rəqəm və düstur şrifti",
+  "ui_scale": "İnterfeys ölçüsü",
+  "diagram_scale": "Sxemdə yazı ölçüsü",
+  "default_speed": "Standart sürət",
+  "reset_defaults": "Standarta qayıt",
+  "close": "Bağla",
+  "shortcuts_text": "Boşluq — oynat / dayandır\n← / → — bir addım geri / irəli\nHome / End — başa / sona\n+ / − — sürətləndir / yavaşlat\nL — dövr\n1 … 9 — ilk doqquz mövzu\nF1 / F2 / F3 — Sadə / Ətraflı / Riyaziyyat\nCtrl+B / Ctrl+E — sol / sağ panel\nCtrl+L — dərs\nCtrl+, — ayarlar\nCtrl+Q — çıxış",
+  "about_text": "<b>mindz {v}</b><br><br>Süni intellekti düşünərkən izləyərək öyrən: maşın öyrənməsi, neyron şəbəkələr, tokenləşdirmə, attention və dil modelləri, real hesablamalarla, addım-addım.<br><br>© 2026 Bayram Kotan · MIT lisenziyası<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
+  "upd_checking": "Yeniləmələr yoxlanılır…",
+  "upd_fail": "Yoxlamaq mümkün olmadı: {err}",
+  "upd_new": "Yeni versiya var: {new} (qurulu: {cur}).<br><br>Yeniləmək üçün: <code>pip install -U mindz</code>",
+  "upd_latest": "Ən son versiyadan istifadə edirsən ({v}).",
+  "guessed": "təxmin",
+  "loss": "itki",
+  "accuracy": "dəqiqlik",
+  "epoch": "dövr",
+  "iteration": "iterasiya",
+  "class0": "sinif 0",
+  "class1": "sinif 1",
+  "vocab": "LÜĞƏT",
+  "pairs": "ƏN TEZ CÜTLƏR",
+  "words": "SÖZLƏR",
+  "text_so_far": "YARADILAN MƏTN",
+  "others": "digər",
+  "cum": "yığılmış ehtimal",
+  "gd_path": "qradiyent enişinin yolu",
+  "best": "ən yaxşı",
+  "loss_surface": "İTKİ SƏTHİ  L(w, b)",
+  "data_line": "VERİLƏNLƏR VƏ XƏTT",
+  "loss_curve": "İTKİ",
+  "network": "ŞƏBƏKƏ",
+  "region": "QƏRAR SAHƏSİ",
+  "embedding": "VEKTOR X",
+  "matrix_q": "Q",
+  "matrix_k": "K",
+  "matrix_v": "V",
+  "scores": "XALLAR",
+  "weights_a": "ATTENTION ÇƏKİLƏRİ",
+  "output_o": "ÇIXIŞ O",
+  "tokens_n": "token",
+  "chars_n": "simvol",
+  "diverged": "dağıldı",
+  "train": "təlim",
+  "validation": "yoxlama",
+  "truth": "həqiqi əyri",
+  "error_vs_degree": "XƏTA · ÇOXHƏDLİ DƏRƏCƏSİ",
+  "degree": "dərəcə",
+  "nearest": "ƏN YAXINLAR",
+  "votes": "səslər",
+  "gini_scan": "GİNİ TARAMASI",
+  "tree_panel": "AĞAC",
+  "input_image": "GİRİŞ ŞƏKLİ X",
+  "filter": "FİLTR",
+  "feature_map": "XÜSUSİYYƏT XƏRİTƏSİ",
+  "conv_note": "Eyni 3×3 filtr şəklin hər yerində istifadə olunur; şəbəkə bu filtrləri öyrənir. CNN bu qatları üst-üstə qoyur: kənarlar → formalar → obyektlər. Ətraflı CNN üçün neurz tətbiqinə bax.",
+  "corpus_title": "MƏTN",
+  "cooc": "BİRGƏ İŞLƏNMƏ SAYLARI",
+  "word_map": "SÖZ XƏRİTƏSİ (2-Ö)",
+  "heads": "ÜÇ ATTENTION BAŞI",
+  "head_who": "kim / nəyi",
+  "head_belongs": "aiddir",
+  "head_pos": "mövqe",
+  "block_flow": "BLOKUN İÇİ",
+  "one_example": "BİR NÜMUNƏ",
+  "qk_note": "Sətir: sorğu növü · sütun: açar növü. Diaqonal parlayırsa, model \"eyni növü tap\" qaydasını özü öyrənib.",
+  "learnattn_note": "Heç bir qayda yazılmadı: W_Q və W_K təsadüfi başladı və yalnız düzgün cavablardan qradiyent enişi ilə öyrənildi. Böyük dil modellərindəki hər attention başı belə öyrədilir.",
+  "beam_tree": "AXTARIŞ AĞACI",
+  "beam_vs_greedy": "NƏTİCƏ",
+  "greedy_label": "acgöz",
+  "agent_step": "AGENTİN ADDIMI",
+  "state": "vəziyyət s",
+  "action": "hərəkət a",
+  "reward": "mükafat r",
+  "next_state": "yeni vəziyyət s'",
+  "explore": "kəşf",
+  "exploit": "bildiyini istifadə",
+  "ql_note": "Xanadakı dörd ədəd hər istiqamətin dəyəri Q(s, a)-dır; rəng ən yaxşısını göstərir. Agent ε = {eps} ehtimalla təsadüfi gedir, əks halda bildiyi ən yaxşı yolu seçir. Mükafatlar hədəfdə və tələlərdədir; dəyər geriyə yayılır.",
+  "returns": "BÖLÜM GƏLİRİ",
+  "episode_axis": "bölüm (10-luq orta)",
+  "samples": "YARADILAN NÜMUNƏLƏR",
+  "training_data": "TƏLİM VERİLƏNLƏRİ",
+  "noise_schedule": "KÜY PLANI",
+  "signal": "siqnal",
+  "noise_word": "küy",
+  "diff_note_fwd": "İrəli proses öyrənilmir: verilənlərə addım-addım Qauss küyü əlavə olunur və sonda yalnız küy qalır. Modelin işi bunu tərsinə çevirməyi öyrənməkdir.",
+  "diff_note_rev": "Geri proses təmiz küydən başlayır. Hər addımda küy təmizləyici x̂₀-ı təxmin edir (narıncı) və bir az təmiz x_(t−1) hesablanır. Burada təlim çoxluğunun ideal küy təmizləyicisi istifadə olunur; real modellər bunun üçün neyron şəbəkə öyrədir."
+ },
+ "phases": {
+  "lr_data": [
+   "Verilənlər",
+   "{n} nöqtəmiz var: hər biri bir x və onun y-i. Məqsəd onlara ən yaxşı uyğun <b>düz xətti</b> tapmaqdır."
+  ],
+  "lr_init": [
+   "Təsadüfi başlanğıc",
+   "Model düz xətdir: ŷ = w·x + b. İki ədəd öyrənilir: meyl <b>w</b> və kəsişmə <b>b</b>. Qəsdən pis başlayırıq: w = {w}, b = {b}."
+  ],
+  "lr_predict": [
+   "Təxmin",
+   "Model hər nöqtə üçün təxmin verir: ŷ = w·x + b."
+  ],
+  "lr_error": [
+   "Xəta",
+   "Hər nöqtədə təxminlə həqiqət arasındakı fərq: <b>e = ŷ − y</b>. Şaquli xətlər bu xətalardır."
+  ],
+  "lr_loss": [
+   "İtki (MSE)",
+   "Bütün xətaların kvadratlarının ortası bir ədədə çevrilir: <b>L = {loss}</b>. Öyrənmək bu ədədi kiçiltməkdir."
+  ],
+  "lr_grad": [
+   "Qradiyent",
+   "w və b bir az dəyişəndə itki nə qədər dəyişir? <b>∂L/∂w = {dw}</b>, <b>∂L/∂b = {db}</b>. Qradiyent yoxuşu göstərir."
+  ],
+  "lr_update": [
+   "Yeniləmə",
+   "Qradiyentin <b>əksinə</b> kiçik addım: w ← w − η·∂L/∂w. η = {lr}. Yeni: w = {w}, b = {b}."
+  ],
+  "lr_step": [
+   "{k}. addım",
+   "Eyni dövr: təxmin, xəta, qradiyent, yeniləmə. İtki <b>{loss}</b>; w = {w}, b = {b}."
+  ],
+  "lr_diverged": [
+   "Dağıldı!",
+   "η = {lr} çox böyükdür: hər addım vadinin dibini aşır və itki partlayır. Öyrənmə sürətini kiçilt."
+  ],
+  "lr_done": [
+   "Nəticə",
+   "Qradiyent enişi w = {w}, b = {b} tapdı. Birbaşa hesablanan ən yaxşı həll: w = {wo}, b = {bo}."
+  ],
+  "km_data": [
+   "Etiketsiz verilənlər",
+   "{n} nöqtə, heç birinin etiketi yoxdur. K-orta onları özü <b>k = {k}</b> qrupa bölür."
+  ],
+  "km_init": [
+   "Başlanğıc mərkəzlər",
+   "{k} təsadüfi nöqtə mərkəz (μ) seçildi. Başqa toxum yoxla."
+  ],
+  "km_assign": [
+   "{it}. tur · təyin",
+   "Hər nöqtə ən <b>yaxın</b> mərkəzin rəngini alır. {changed} nöqtə qrup dəyişdi."
+  ],
+  "km_update": [
+   "{it}. tur · mərkəzləri köçür",
+   "Hər mərkəz qrupunun <b>ortasına</b> köçür. J = {J}."
+  ],
+  "km_done": [
+   "Yığıldı",
+   "{it}. turda heç bir nöqtə qrup dəyişmədi. Son J = {J}."
+  ],
+  "nn_data": [
+   "İki sinif",
+   "{n} nöqtə, iki rəng. Heç bir <b>tək düz xətt</b> onları ayıra bilməz; gizli qatlı şəbəkə lazımdır."
+  ],
+  "nn_init": [
+   "Təsadüfi çəkilər",
+   "Şəbəkənin {h} gizli neyronu var. Bütün çəkilər təsadüfidir."
+  ],
+  "nn_input": [
+   "Bir nümunə: giriş",
+   "Bir nöqtəni izləyək: x = ({x1}, {x2}), düzgün cavab y = {yv}."
+  ],
+  "nn_hidden": [
+   "Gizli qat: çəkili cəm",
+   "Hər gizli neyron girişləri öz çəkiləri ilə vurub toplayır və bias əlavə edir: z = W₁·x + b₁."
+  ],
+  "nn_act": [
+   "Aktivasiya: tanh",
+   "Hər z tanh-dan keçib −1 ilə 1 arasına sıxılır. Bu <b>qeyri-xətti</b> addım olmasa, şəbəkə yalnız düz xətt çəkərdi."
+  ],
+  "nn_out": [
+   "Çıxış neyronu",
+   "Gizli çıxışlar çəkili toplanır, siqmoid ehtimala çevirir: ŷ = {o}."
+  ],
+  "nn_loss": [
+   "İtki: çarpaz entropiya",
+   "Cavabların nə qədər səhv olduğu: L = {loss}."
+  ],
+  "nn_backward": [
+   "Geri yayılma",
+   "Xəta çıxışdan girişə <b>geriyə</b> axır; zəncir qaydası hər çəkinin payını tapır."
+  ],
+  "nn_update": [
+   "Bir öyrənmə addımı",
+   "Hər çəki öz qradiyentinin əksinə kiçik addım atdı (η = {lr})."
+  ],
+  "nn_epoch": [
+   "{ep}. dövr",
+   "Şəbəkə verilənləri {ep} dəfə gördü. İtki <b>{loss}</b>, dəqiqlik <b>%{acc}</b>."
+  ],
+  "nn_done": [
+   "Öyrəndi",
+   "Dəqiqlik %{acc}. İncə xətlər {h} gizli neyronun düz xətləridir; çıxış onları əyri sərhədə birləşdirir."
+  ],
+  "tk_text": [
+   "Xam mətn",
+   "Mətndə {n} söz var. Dil modeli əvvəlcə mətni nömrələnmiş <b>tokenlərə</b> bölür."
+  ],
+  "tk_split": [
+   "Simvollara böl",
+   "Hər söz simvollara bölündü; ▁ sözün başlanğıcıdır. Başlanğıc lüğət: {nv} token."
+  ],
+  "tk_count": [
+   "{m}. birləşmə · say",
+   "Hər qonşu cüt sayılır. Ən tez olan qalib gəlir: <b>{a}{b}</b> ({bc} dəfə)."
+  ],
+  "tk_merge": [
+   "{m}. birləşmə · {ab}",
+   "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>. Cüt bir token oldu və lüğətə əlavə edildi."
+  ],
+  "tk_done": [
+   "Token nömrələri",
+   "{chars} simvol əvəzinə {ntok} token. Real modellərdə 30 000–200 000 token olur."
+  ],
+  "at_embed": [
+   "Vektorlaşdırma",
+   "{n} sözün hər biri vektor oldu. Son iki ölçü sözün <b>mövqeyini</b> daşıyır."
+  ],
+  "at_q": [
+   "Sorğu (Q)",
+   "Hər söz W_Q ilə <b>sual</b> olur: \"Nə axtarıram?\""
+  ],
+  "at_k": [
+   "Açar (K)",
+   "Hər söz W_K ilə <b>etiket</b> olur: \"Mən nəyəm?\""
+  ],
+  "at_v": [
+   "Dəyər (V)",
+   "Hər söz W_V ilə <b>məzmununa</b> çevrilir."
+  ],
+  "at_score": [
+   "\"{w}\" üçün xallar",
+   "\"{w}\" sözünün sualı hər sözün açarı ilə vurulur."
+  ],
+  "at_softmax": [
+   "\"{w}\" · softmax",
+   "Softmax cəmi 1 olan çəkilər verir. \"{w}\" ən çox <b>\"{top}\"</b> sözünə baxır (%{p})."
+  ],
+  "at_mix": [
+   "\"{w}\" · yeni məna",
+   "\"{w}\" üçün çıxış dəyər vektorlarının çəkili cəmidir, ən çox \"{top}\"-dan."
+  ],
+  "at_done": [
+   "Attention xəritəsi",
+   "Hər sətir bir sözün hara baxdığını göstərir."
+  ],
+  "sp_start": [
+   "Dil modeli",
+   "Bu kiçik model hansı sözün hansından sonra gəldiyini saydı ({nv} söz). \"{w}\" ilə başlayır."
+  ],
+  "sp_logits": [
+   "{n}. söz · logit",
+   "\"{prev}\"-dan sonra gələ biləcək hər sözün xalı var (logit)."
+  ],
+  "sp_temp": [
+   "Temperatur T = {T}",
+   "Logitlər T-yə bölünür. Kiçik T: model əmin; böyük T: gözlənilməz sözlər."
+  ],
+  "sp_softmax": [
+   "Ehtimallar",
+   "Ən ehtimallı söz \"{top}\" (%{pp}); siyahıdan kənar: %{rest}."
+  ],
+  "sp_topk": [
+   "Top-{k}",
+   "Yalnız ən ehtimallı {k} söz qalır və yenidən miqyaslanır."
+  ],
+  "sp_sample": [
+   "Zər atılır",
+   "0 ilə 1 arasında təsadüfi ədəd: u = {u}. Seçilən söz: <b>\"{w}\"</b> (%{pw})."
+  ],
+  "sp_append": [
+   "Əlavə et",
+   "\"{w}\" mətnə əlavə olundu. Dil modelləri <b>bir token</b> yazır."
+  ],
+  "sp_done": [
+   "Yaradılan mətn",
+   "T = {T} ilə yaradılan mətn."
+  ],
+  "sp_topp": [
+   "Top-p = {P}",
+   "Ehtimallar böyükdən kiçiyə toplanır; cəmi {P}-yə çatan ən kiçik çoxluq ({nk} söz) qalır."
+  ],
+  "sp_greedy": [
+   "Acgöz seçim",
+   "Zər yoxdur: ən ehtimallı söz \"{w}\" seçildi (%{pw})."
+  ],
+  "lg_data": [
+   "İki sinif",
+   "{n} nöqtə, iki sinif. Bu dəfə bir düz xətt kifayət edə bilər: <b>logistik reqressiya</b> bunu edir."
+  ],
+  "lg_init": [
+   "Bir neyron, bir xətt",
+   "Model: z = w₁x₁ + w₂x₂ + b, sonra p = σ(z). z = 0 düz xətdir; w ona perpendikulyardır."
+  ],
+  "lg_z": [
+   "Bir nöqtə: z",
+   "Nöqtənin xəttə işarəli məsafəsi kimi: z = {z}."
+  ],
+  "lg_sigmoid": [
+   "Siqmoid",
+   "σ(z) hər ədədi 0…1 arasına sıxır: p = {p}. Düzgün cavab y = {yv}."
+  ],
+  "lg_loss": [
+   "İtki",
+   "Çarpaz entropiya L = {loss}."
+  ],
+  "lg_grad": [
+   "Qradiyent",
+   "Qradiyent sadədir: (p − y)·x-in ortası."
+  ],
+  "lg_update": [
+   "Yeniləmə",
+   "w və b qradiyentin əksinə addım atdı (η = {lr})."
+  ],
+  "lg_epoch": [
+   "{ep}. dövr",
+   "İtki {loss}, dəqiqlik %{acc}."
+  ],
+  "lg_done": [
+   "Nəticə",
+   "Dəqiqlik %{acc}. Bir neyron bir xətt çəkir; dairə üçün gizli qat lazımdır."
+  ],
+  "of_data": [
+   "Təlim və yoxlama",
+   "Göy nöqtələrlə öyrədirik; narıncı kvadratlar <b>yoxlama</b> verilənləridir."
+  ],
+  "of_fit": [
+   "{d}. dərəcə çoxhədli",
+   "Təlim xətası {et}, yoxlama xətası {ev}. Əsas olan yoxlama xətasıdır."
+  ],
+  "of_done": [
+   "Ən yaxşı dərəcə: {best}",
+   "Yoxlama xətası {best}. dərəcədə ən kiçikdir (MSE {ev}). λ = {lam}."
+  ],
+  "kn_data": [
+   "Etiketli nöqtələr",
+   "{n} nöqtə və sinifləri. k-NN yalnız verilənləri saxlayır. k = {k}."
+  ],
+  "kn_query": [
+   "{qn}. yeni nöqtə",
+   "Ulduz sinfi bilinməyən yeni nöqtədir."
+  ],
+  "kn_dist": [
+   "Məsafələr",
+   "Hər təlim nöqtəsinə Evklid məsafəsi hesablanır."
+  ],
+  "kn_nearest": [
+   "Ən yaxın {k}",
+   "Ən yaxın {k} nöqtə seçildi; dairə onları əhatə edir (radius {r})."
+  ],
+  "kn_vote": [
+   "Səsvermə",
+   "Qonşular səs verir ({votes}). Çoxluq qalib gəlir: sinif {c}."
+  ],
+  "kn_map": [
+   "Bütün müstəvi",
+   "Eyni qayda hər yerə tətbiq olundu, k = {k}."
+  ],
+  "kn_done": [
+   "k-nın təsiri",
+   "Təlim dəqiqliyi %{tr}, leave-one-out %{lo}."
+  ],
+  "tr_data": [
+   "Qarışıq qutu",
+   "Bütün nöqtələr bir qutudadır. Gini qarışıqlığı {g}."
+  ],
+  "tr_scan": [
+   "{nid}. düyün · tarama",
+   "Hər hədd yoxlandı. Ən yaxşısı: <b>{feat} ≤ {thr}</b> (Gini {g0} → {g})."
+  ],
+  "tr_split": [
+   "Böl: {feat} ≤ {thr}",
+   "Qutu ikiyə bölündü; Gini {gain} azaldı."
+  ],
+  "tr_done": [
+   "Ağac",
+   "{leaves} yarpaq, ən çox {depth} dərinlik, dəqiqlik %{acc}."
+  ],
+  "cv_image": [
+   "Şəkil",
+   "Şəkil ədədlər şəbəkəsidir: burada 10×10 piksel."
+  ],
+  "cv_kernel": [
+   "Filtr",
+   "3×3 filtr: {kernel}."
+  ],
+  "cv_slide": [
+   "Sürüşdür · y[0,{c}]",
+   "Üst-üstə düşən ədədlər vurulub toplanır: y = {v}."
+  ],
+  "cv_row": [
+   "{row}. sətir",
+   "Bütün sətir boyunca eyni."
+  ],
+  "cv_relu": [
+   "ReLU",
+   "Mənfi qiymətlər sıfırlanır ({neg} xana)."
+  ],
+  "cv_pool": [
+   "Max-pooling",
+   "Hər 2×2 blokdan ən böyüyü qalır."
+  ],
+  "cv_done": [
+   "Bir CNN qatı",
+   "{a} piksel → {b} ədəd."
+  ],
+  "em_corpus": [
+   "Mətn",
+   "{n} cümlə, {nv} fərqli söz. Sözü yanındakı sözlərdən tanıyırıq."
+  ],
+  "em_window": [
+   "Pəncərə: \"{w}\"",
+   "\"{w}\" sözünün ±2 qonşusu sayılır: {ctx}."
+  ],
+  "em_counts": [
+   "Say cədvəli",
+   "Hər söz cütü neçə dəfə yaxın işləndi."
+  ],
+  "em_ppmi": [
+   "PPMI",
+   "\"Təsadüfdən nə qədər çox?\""
+  ],
+  "em_svd": [
+   "Xəritəyə",
+   "SVD cədvəli sıxır: hər söz qısa vektor olur."
+  ],
+  "em_near": [
+   "\"{word}\" kimə yaxındır?",
+   "Kosinus oxşarlığı: ən yaxınlar {n1}, {n2}, {n3}."
+  ],
+  "em_done": [
+   "Söz vektorları",
+   "Böyük mətnlərlə \"kral − kişi + qadın ≈ kraliça\" kimi əlaqələr görünür."
+  ],
+  "bl_input": [
+   "Giriş",
+   "{n} söz, hər biri 8 ədədlik vektor."
+  ],
+  "bl_head": [
+   "{h}. baş",
+   "Bu başın öz W_Q, W_K-sı var. Nümunə: {ex}."
+  ],
+  "bl_concat": [
+   "Başları birləşdir",
+   "Üç başın çıxışı yan-yana: hər söz üçün 12 ədəd."
+  ],
+  "bl_proj": [
+   "W_O",
+   "Matris 12 ədədi yenidən 8-ə endirir."
+  ],
+  "bl_res1": [
+   "Qalıq bağlantı",
+   "Attention çıxışı girişə <b>əlavə edilir</b>: X + MHA(X)."
+  ],
+  "bl_norm1": [
+   "Qat normallaşdırması",
+   "Hər sətir ortası 0, yayılması 1 olacaq şəkildə miqyaslanır."
+  ],
+  "bl_ffn1": [
+   "İrəli şəbəkə (1)",
+   "Hər söz ayrıca: 8 → 16 və ReLU (%{alive} aktiv)."
+  ],
+  "bl_ffn2": [
+   "İrəli şəbəkə (2)",
+   "Yenidən 16 → 8."
+  ],
+  "bl_res2": [
+   "Yenə qalıq",
+   "FFN çıxışı da əlavə edilir."
+  ],
+  "bl_norm2": [
+   "Normallaşdır",
+   "Son qat normallaşdırması."
+  ],
+  "bl_done": [
+   "Bir blok hazır",
+   "Attention + FFN, qalıqlar və normallaşdırma ilə."
+  ],
+  "la_task": [
+   "Tapşırıq",
+   "Sorğu ilə <b>eyni formanın</b> dəyəri istənir. {n} nümunə."
+  ],
+  "la_init": [
+   "Təsadüfi başlanğıc",
+   "W_Q və W_K təsadüfidir."
+  ],
+  "la_forward": [
+   "İrəli keçid",
+   "Təxmin ŷ = {pred}, düzgün cavab {yv}."
+  ],
+  "la_backward": [
+   "Geri yayılma",
+   "Xəta (L = {loss}) softmax-dan keçib W_Q və W_K-ya çatır."
+  ],
+  "la_epoch": [
+   "{ep}. dövr",
+   "İtki {loss}, dəqiqlik %{acc}."
+  ],
+  "la_done": [
+   "Öyrəndi",
+   "Dəqiqlik %{acc}. Diaqonal ilə qalanların fərqi: {diag}."
+  ],
+  "bm_start": [
+   "İki yol",
+   "Acgöz üsul ən ehtimallı sözü götürür; beam search ən yaxşı B yolu daşıyır (B = {B})."
+  ],
+  "bm_expand": [
+   "{step}. addım · genişlət",
+   "Hər yolun davamları əlavə olundu ({n} namizəd)."
+  ],
+  "bm_prune": [
+   "{step}. addım · kəs",
+   "Ən yaxşı B yol qaldı. Ən yaxşısı: \"{best}\" ({bs})."
+  ],
+  "bm_done": [
+   "Müqayisə",
+   "Beam: \"{best}\" ({bs}). Acgöz: \"{gtext}\" ({gsc})."
+  ],
+  "ql_world": [
+   "Şəbəkə dünyası",
+   "Agent sol aşağıdan başlayır. Hədəf +1, tələlər −1, hər addım −0,04."
+  ],
+  "ql_step": [
+   "Bir addım: {a}",
+   "{s} vəziyyətində agent {a} getdi ({kind}), {r} aldı və {s2}-yə keçdi. Q(s, a) = {q}."
+  ],
+  "ql_episode": [
+   "{ep}. bölüm",
+   "Bu bölümün gəliri: {ret}."
+  ],
+  "ql_done": [
+   "Siyasət",
+   "Hər xanada ən böyük Q siyasət verir: hədəfə {steps} addım."
+  ],
+  "df_data": [
+   "Təlim verilənləri",
+   "{n} nümunə."
+  ],
+  "df_forward": [
+   "İrəli · t = {tt}",
+   "Küy əlavə olunur: x_t = {s}·x₀ + {nz}·ε."
+  ],
+  "df_noise": [
+   "Təmiz küy",
+   "t = {tt}-də yalnız küy qaldı. {m} yeni təsadüfi nöqtədən başlayırıq."
+  ],
+  "df_reverse": [
+   "Geri · t = {a} → {b}",
+   "Küy təmizləyici təmiz verilənləri təxmin edir; nümunələr aydınlaşır."
+  ],
+  "df_done": [
+   "Yaradıldı",
+   "Küydən forma çıxdı. İdeal təmizləyici təlim nümunələrini olduğu kimi qaytarır (əzbərləmə)."
+  ]
+ },
+ "concepts": {
+  "ai": {
+   "title": "Süni intellekt",
+   "simple": "Kompüterin adətən insan zəkası tələb edən işləri görməsi: görmək, danışmaq, qərar vermək, öyrənmək.",
+   "detail": "Bugünkü süni intellektin demək olar ki, hamısı <b>maşın öyrənməsidir</b>: qaydaları heç kim əllə yazmır, sistem onları nümunələrdən özü çıxarır. Dərin öyrənmə bunun neyron şəbəkələri ilə edilən qoludur, böyük dil modelləri isə dərin öyrənmənin mətnə ən böyük tətbiqidir.",
+   "math": "Süni intellekt ⊃ maşın öyrənməsi ⊃ dərin öyrənmə ⊃ Transformer / LLM"
+  },
+  "machine_learning": {
+   "title": "Maşın öyrənməsi",
+   "simple": "Kompüterə qaydaları demək əvəzinə ona nümunələr göstərib qaydanı özünün tapmasına imkan vermək.",
+   "detail": "Model içində tənzimlənə bilən ədədlər (<b>parametrlər</b>) olan bir düsturdur. Öyrənmə bu ədədləri modelin nümunələrə ən yaxşı uyğun gəlməsi üçün qurmaqdır. Düzgün cavabları biliriksə, bu <b>nəzarətli</b> öyrənmədir (reqressiya, təsnifat); bilmiriksə, <b>nəzarətsiz</b> öyrənmədir (klasterləşdirmə).",
+   "math": "θ* = argmin<sub>θ</sub> L(θ; məlumat)"
+  },
+  "dataset": {
+   "title": "Verilənlər çoxluğu",
+   "simple": "Modelin öyrənəcəyi nümunələr. Burada hər nümunə bir (x, y) cütüdür: məsələn, evin sahəsi və qiyməti.",
+   "detail": "Nöqtələr y = 0,8·x + 1 düz xəttinin ətrafına təsadüfi <b>küy</b> əlavə edilərək yaradılıb. Real həyatda arxadakı qaydanı bilmirik; model onu yalnız nümunələrdən təxmin etməlidir. Küy nə qədər çoxdursa, ən yaxşı xətt belə nöqtələrdən o qədər uzaq qalır.",
+   "math": "D = {(x<sub>i</sub>, y<sub>i</sub>)}<sub>i=1..n</sub>,  y<sub>i</sub> = 0,8·x<sub>i</sub> + 1 + ε<sub>i</sub>"
+  },
+  "model_line": {
+   "title": "Model: düz xətt",
+   "simple": "Ən sadə model: düz xətt. Mailliyi və hündürlüyü dəyişdirilə bilən bir xətkeş təsəvvür et.",
+   "detail": "Xətti reqressiya giriş və çıxış arasında düz xətt əlaqəsi fərz edir. Onun iki parametri var: <b>w</b> (maillik: x bir artanda y nə qədər artır) və <b>b</b> (kəsişmə: x = 0 olanda y). Neyron şəbəkəsindəki hər neyron bunun çoxölçülü variantıdır."
+  },
+  "parameters": {
+   "title": "Parametrlər",
+   "simple": "Modelin içindəki tənzimləmə düymələri. Öyrənmə bu düymələri düzgün vəziyyətə çevirməkdir.",
+   "detail": "Xətti reqressiyanın 2 parametri var (w, b). Buradakı kiçik neyron şəbəkəsinin bir neçə onlarla, GPT-4 miqyaslı modellərin isə yüz milyardlarla parametri var. Sayı nə olursa olsun, üsul eynidir: itkini azaldan istiqamətdə kiçik addımlar."
+  },
+  "prediction": {
+   "title": "Təxmin (ŷ)",
+   "simple": "Modelin verilmiş x üçün «məncə y budur» dediyi dəyər.",
+   "detail": "Proqnoz x-i modelin düsturuna qoymaqla tapılır. Onu həqiqi y-dən ayırmaq üçün ŷ («y papaq») kimi yazırlar. Təlim zamanı proqnoz həqiqi dəyərlə müqayisə olunur; istifadə zamanı həqiqi dəyər bilinmir, əlimizdə olan yalnız proqnozdur."
+  },
+  "residual": {
+   "title": "Xəta (qalıq)",
+   "simple": "Proqnozla həqiqət arasındakı fərq. Qrafikdəki şaquli xətlər.",
+   "detail": "Müsbət xəta modelin çox, mənfi xəta isə az təxmin etdiyini göstərir. Xətaları sadəcə toplamaq işə yaramır, çünki müsbətlərlə mənfilər bir-birini silir; buna görə itki onların kvadratını alır."
+  },
+  "mse": {
+   "title": "İtki: orta kvadratik xəta",
+   "simple": "Modelin nə qədər səhv olduğunu bir ədədlə deyən qiymət. Sıfır mükəmməl deməkdir.",
+   "detail": "Bütün xətaların kvadratı alınır və ortalaması tapılır. Kvadrat iki iş görür: işarəni aradan qaldırır və böyük xətanı kiçikdən qat-qat çox cəzalandırır (iki qat xəta – dörd qat cəza). İtki öyrənmənin <b>hədəfidir</b>: bütün təlim bu ədədi kiçiltməkdən ibarətdir."
+  },
+  "loss_surface": {
+   "title": "İtki səthi",
+   "simple": "Hər (w, b) cütü üçün itkini göstərən xəritə. Tünd yerlər vadilərdir, yəni yaxşı modellər.",
+   "detail": "Sağdakı rəngli xəritə w və b-nin bütün dəyərləri üçün itkini göstərir; nazik xətlər eyni hündürlük xətləridir. Xətti reqressiyada səth tək dibli kasadır, buna görə qradiyent enişi həmişə eyni yerə çatır. Neyron şəbəkələrində səth dağlıqdır və milyonlarla ölçüsü var, amma üsul dəyişmir."
+  },
+  "gradient": {
+   "title": "Qradiyent",
+   "simple": "Durduğun yerdə yoxuşun hansı tərəfə və nə qədər dik olduğunu göstərən ox.",
+   "detail": "Qradiyent itkinin hər parametrə görə törəmələrindən ibarət vektordur. Hər komponent «bu parametri bir az artırsam, itki nə qədər artar?» sualına cavabdır. Ox yoxuş yuxarı göstərir, buna görə öyrənmə onun <b>əksinə</b> gedir."
+  },
+  "gradient_descent": {
+   "title": "Qradiyent enişi",
+   "simple": "Dumanlı dağdan gözüyumulu enməyə bənzəyir: ayağınla ən dik eniş istiqamətini yoxla, kiçik addım at, təkrarla.",
+   "detail": "Hər addımda qradiyent hesablanır və parametrlər onun əksinə, öyrənmə sürəti ilə müəyyən olunan qədər sürüşdürülür. Kifayət qədər addımla itki səthinin dibinə (ya da bir çuxura) çatılır. ChatGPT daxil, demək olar ki, bütün neyron şəbəkələri bunun variantları ilə (SGD, Adam) öyrədilir."
+  },
+  "learning_rate": {
+   "title": "Öyrənmə sürəti (η)",
+   "simple": "Addımlarının uzunluğu. Çox kiçikdirsə, heç vaxt çatmazsan; çox böyükdürsə, vadinin dibindən atlayarsan.",
+   "detail": "Bəlkə də süni intellektdə ən vacib ayar. η kiçikdirsə, itki yavaş, amma əminliklə düşür; ortadırsa, sürətlə, amma ziqzaqla enir; müəyyən həddən yuxarıda hər addım əvvəlkindən daha yuxarı düşür və öyrənmə <b>dağılır</b>. Soldakı ayarlardan η = 0,3-ü sına.",
+   "math": "η ∈ ℝ<sup>+</sup>; dağılma həddi ≈ 2 / λ<sub>maks</sub>(∇²L)"
+  },
+  "update": {
+   "title": "Yeniləmə",
+   "simple": "Öyrənmənin özü: hər parametr qradiyentin göstərdiyi istiqamətin əksinə bir az hərəkət edir.",
+   "detail": "Qradiyent «hara getməmək», öyrənmə sürəti isə «nə qədər» sualına cavab verir. Yeniləmə ikisini birləşdirir. Neyron şəbəkəsində eyni qayda bütün çəkilərə eyni anda tətbiq olunur."
+  },
+  "convergence": {
+   "title": "Yığılma",
+   "simple": "Addımlar artıq demək olar ki, heç nəyi dəyişmirsə, model öyrənə biləcəyini öyrənib.",
+   "detail": "İtki səthinin dibində qradiyent sıfıra yaxınlaşır, buna görə addımlar da kiçilir. Xətti reqressiyanın ən yaxşı həllini düsturla da (ən kiçik kvadratlar) tapmaq olar; nəticə ekranı ikisini müqayisə edir. Neyron şəbəkələrində belə düstur yoxdur."
+  },
+  "clustering": {
+   "title": "Klasterləşdirmə",
+   "simple": "Etiketsiz şeyləri oxşarlığa görə qruplara ayırmaq: müştərilər, xəbərlər, mahnılar…",
+   "detail": "Klasterləşdirmə <b>nəzarətsiz</b> öyrənmədir: düzgün cavab verilmir, alqoritm verilənlərdəki quruluşu özü tapır. K-orta (k-means) ən məşhur klasterləşdirmə alqoritmidir; qrup sayını, k-nı, sən seçirsən."
+  },
+  "centroid": {
+   "title": "Klaster mərkəzi (μ)",
+   "simple": "Hər qrupun nümayəndəsi: onun kütlə mərkəzi. Ekrandakı halqalı böyük nöqtələr.",
+   "detail": "Başlanğıcda mərkəzlər təsadüfi verilən nöqtələridir. Hər turda öz qruplarının ortasına köçürlər. Getdikləri yol nazik xətlərlə çəkilir."
+  },
+  "assignment": {
+   "title": "Təyin addımı",
+   "simple": "Hər kəs ən yaxın mərkəzə qoşulur.",
+   "detail": "Hər nöqtə üçün hər mərkəzə məsafə hesablanır və ən kiçiyi qalib gəlir. Bu, müstəvini k bölgəyə ayırır; eyni bölgədəki nöqtələr eyni rəngdədir."
+  },
+  "centroid_update": {
+   "title": "Yeniləmə addımı",
+   "simple": "Hər mərkəz öz qrupunun tam ortasına gedir.",
+   "detail": "Mərkəz qrupundakı nöqtələrin orta koordinatlarına köçür. Bu addım J-ni (kvadrat məsafələrin cəmi) heç vaxt artırmır, təyinat addımı da artırmır. Buna görə alqoritm sonsuza qədər dövr edə bilməz: həmişə dayanır."
+  },
+  "inertia": {
+   "title": "Kvadratik məsafələrin cəmi (J)",
+   "simple": "Nöqtələrin öz mərkəzlərindən uzaqlıqlarının cəmi. Kiçikdirsə, qruplar sıxdır.",
+   "detail": "J k-ortanın azaltmağa çalışdığı itkidir. k-nı artırmaq J-ni həmişə azaldır (k = n olanda sıfırdır), buna görə J tək başına k-nı seçə bilməz; «dirsək» üsulu J-nin sürətlə düşməyi dayandırdığı k-nı axtarır."
+  },
+  "convergence_km": {
+   "title": "Yığılma",
+   "simple": "Heç bir nöqtə qrupunu dəyişmirsə, iş bitib.",
+   "detail": "Təyinatlar dəyişmirsə, mərkəzlər də dəyişmir və alqoritm dayanır. Amma nəticə həmişə ən yaxşısı olmur: başlanğıc mərkəzlərdən asılıdır. Praktikada k-orta müxtəlif başlanğıclardan bir neçə dəfə işlədilir və ən kiçik J saxlanır (ya da k-means++ ilə ağıllı başlanır).",
+   "math": "c<sup>(t)</sup> = c<sup>(t−1)</sup>  ⇒  dayan"
+  },
+  "k_choice": {
+   "title": "k-nı seçmək",
+   "simple": "Neçə qrup olduğunu alqoritmə sən deyirsən. Səhv k səhv qruplar verir.",
+   "detail": "Solda «əsl qruplar»la k-nı fərqli qur: k çox kiçikdirsə, ayrı qruplar birləşir; çox böyükdürsə, bir qrup ikiyə bölünür. Alqoritm həmişə cavab verir; onun mənalı olub-olmadığına insan qərar verir."
+  },
+  "deep_learning": {
+   "title": "Dərin öyrənmə",
+   "simple": "Bir-birinin üstünə qoyulmuş çoxlu sadə «neyron» qatı ilə öyrənmə.",
+   "detail": "Hər qat əvvəlki qatın çıxışını alıb onu bir az daha mücərrəd təsvirə çevirir. Şəkillərdə ilk qatlar kənarları, sonrakılar formaları, sonuncular obyektləri tapır. Burada bir gizli qat var; eyni ideya yüzlərlə qata qədər genişlənir."
+  },
+  "classification": {
+   "title": "Təsnifat",
+   "simple": "Bir şeyin hansı qrupa aid olduğunu demək: spam yoxsa yox, pişik yoxsa it.",
+   "detail": "Bu, <b>nəzarətli</b> öyrənmədir: hər nöqtənin düzgün sinfi məlumdur və şəbəkə bu cavabları verməyi öyrənir. Şəbəkənin çıxışı ehtimaldır; 0,5 həddi iki sinif arasındakı <b>qərar sərhədini</b> müəyyən edir.",
+   "math": "f : ℝ² → [0, 1],  sinif = [f(x) > 0,5]"
+  },
+  "weights": {
+   "title": "Çəkilər",
+   "simple": "Neyronlar arasındakı əlaqələrin gücü. Şəbəkənin bildiyi hər şey bu ədədlərdə saxlanır.",
+   "detail": "Müsbət çəki siqnalı ötürür, mənfi çəki onu tərsinə çevirir, sıfıra yaxın çəki onu nəzərə almır. Diaqramda xəttin qalınlığı böyüklüyü, rəngi işarəni göstərir (kəhrəba +, mavi −). Təlimdən əvvəl çəkilər təsadüfidir; təsadüfilik bütün neyronların eyni şeyi öyrənməsinin qarşısını alır."
+  },
+  "input_layer": {
+   "title": "Giriş qatı",
+   "simple": "Şəbəkəyə verilən ədədlər. Burada nöqtənin iki koordinatı: x₁ və x₂.",
+   "detail": "Giriş qatı heç nə hesablamır, yalnız dəyərləri ötürür. Şəkildə hər piksel bir girişdir, cümlədə hər tokenin embeddinqi; burada hər şeyi görə bilək deyə cəmi iki giriş var."
+  },
+  "neuron": {
+   "title": "Neyron",
+   "simple": "Gələn ədədləri əhəmiyyətinə görə toplayıb qərar verən kiçik vahid.",
+   "detail": "Neyron girişlərini çəkilərinə vurur, toplayır, bir sürüşmə (bias) əlavə edir və nəticəni aktivasiya funksiyasından keçirir. İki girişli neyronda z = 0 olan nöqtələr çoxluğu müstəvidə bir <b>düz xətdir</b>: neyron müstəvini ikiyə bölür. Son kadrdakı nazik xətlər məhz bunlardır."
+  },
+  "activation": {
+   "title": "Aktivasiya funksiyası",
+   "simple": "Neyronun nə qədər «həyəcanlanacağını» təyin edən əyilmə. Şəbəkənin əyri formalar çəkməsinə imkan verən odur.",
+   "detail": "İstədiyin qədər xətti əməliyyatı üst-üstə qoy, nəticə yenə xətti qalır: tək bir düz xətt. Aralarına tanh, ReLU və ya siqmoid kimi <b>qeyri-xətti</b> funksiya qoymaq şəbəkəyə əyilmə qabiliyyəti verir. Burada gizli qat tanh (−1…1), çıxış isə siqmoid (0…1) istifadə edir; böyük modellər adətən ReLU və ya GELU işlədir."
+  },
+  "output_neuron": {
+   "title": "Çıxış neyronu",
+   "simple": "Gizli neyronların fikirlərini son qərarda birləşdirən neyron.",
+   "detail": "Gizli qatın çıxışları bir daha çəkilərlə toplanır və siqmoid onları 0 ilə 1 arasında ehtimala çevirir: şəbəkənin «bu nöqtə 1-ci sinifdir» deməyə nə qədər əmin olduğu. Sağdakı bölgənin rəngi hər nöqtədə bu ehtimaldır."
+  },
+  "cross_entropy": {
+   "title": "Çarpaz entropiya",
+   "simple": "Təsnifatın qiyməti: düzgün cavaba verdiyin ehtimal nə qədər kiçikdirsə, cəza o qədər böyükdür.",
+   "detail": "Düzgün sinfə 0,9 vermək az, 0,01 vermək çox baha başa gəlir (−log 0,01 ≈ 4,6). Siqmoidlə birlikdə qradiyenti çox sadədir: ŷ − y. Dil modelləri növbəti tokeni proqnozlaşdıraraq məhz bu itkini minimallaşdırır."
+  },
+  "backprop": {
+   "title": "Geri yayılma",
+   "simple": "Xətanın günahını çıxışdan geriyə, hər çəkiyə öz payına görə paylamaq.",
+   "detail": "Çıxışdakı xəta zəncir qaydası ilə qat-qat geriyə daşınır: əvvəl çıxış çəkilərinin qradiyenti, sonra gizli neyronlara çatan xəta, oradan da birinci qatın çəkilərinin qradiyenti. Bir geri keçid bütün çəkilərin qradiyentini birdən verir; böyük şəbəkələrin təlimini mümkün edən budur."
+  },
+  "epoch": {
+   "title": "Dövr (epoch)",
+   "simple": "Şəbəkənin bütün təlim verilənləri üzərindən bir dəfə keçməsi.",
+   "detail": "Burada hər epoxada bütün nöqtələr birlikdə istifadə olunur (tam paket). Böyük verilənlərdə verilənlər kiçik hissələrə (<b>mini-paketlərə</b>) bölünür və hər hissə bir yeniləmə alır. İtki əyrisi itkinin epoxalar boyu necə düşdüyünü göstərir.",
+   "math": "1 epoxa = n nümunə / paket ölçüsü yeniləmə"
+  },
+  "decision_boundary": {
+   "title": "Qərar sərhədi",
+   "simple": "Şəbəkənin «burada 0, orada 1» dediyi yerləri ayıran xətt.",
+   "detail": "Rəng şəbəkənin ehtimalıdır: tünd kəhrəba 1-ci sinifdən, tünd mavi 0-cı sinifdən əmindir, aradakı solğun rənglər əmin deyil. Təlim getdikcə sərhəd verilənlərin formasına uyğunlaşmaq üçün əyilir. Gizli neyronların sayını dəyişərək onun nə qədər çevik ola biləcəyinə bax.",
+   "math": "{x : f(x) = 0,5}"
+  },
+  "hidden_lines": {
+   "title": "Hər neyron bir xətdir",
+   "simple": "Hər gizli neyron müstəvidə bir düz xətt çəkir; şəbəkə bu xətləri yamaqlayaraq əyri sərhəd düzəldir.",
+   "detail": "Son kadrda nazik xətlər hər gizli neyronun z = 0 xəttidir. XOR üçün iki xətt kifayətdir; dairəyə ən azı üç lazımdır (onu üçbucaq kimi əhatə etmək üçün); spirala daha çox. Gizli neyronların sayı şəbəkənin <b>tutumudur</b>: azdırsa, verilənləri öyrənə bilmir, çoxdursa, küyü də əzbərləyə bilər (həddindən artıq uyğunlaşma)."
+  },
+  "corpus": {
+   "title": "Mətn (korpus)",
+   "simple": "Tokenizatorun öyrədildiyi mətn. Mətn nə qədər çox və müxtəlif olsa, parçalar o qədər yaxşı olur.",
+   "detail": "BPE-nin öyrəndiyi parçalar verilmiş mətndə tez-tez rast gəlinən nümunələrdir. Əsasən Azərbaycan dilində öyrədilmiş tokenizator «lər» və ya «də» kimi şəkilçiləri tək token edir; ingiliscə öyrədilmiş tokenizator isə Azərbaycan sözlərini qat-qat çox parçaya bölür və eyni cümlə daha çox tokenə başa gəlir.",
+   "math": "tezlik(söz) = mətndə rast gəlinmə sayı"
+  },
+  "tokenization": {
+   "title": "Tokenləşdirmə",
+   "simple": "Mətni modelin anladığı kiçik parçalara (tokenlərə) bölmək və hər parçaya nömrə vermək.",
+   "detail": "Hər sözü lüğətə salmaq mümkün deyil (yeni sözlər, yazı səhvləri, şəkilçilər); tək hərflər isə ardıcıllıqları çox uzadır. Alt-söz tokenizasiyası ortadadır: tez-tez işlənən sözlər tək token, nadir sözlər bir neçə parça olur. GPT, Llama və Claude kimi modellər BPE və ya ona bənzər üsul işlədir.",
+   "math": "mətn → [t<sub>1</sub>, t<sub>2</sub>, …] → [id<sub>1</sub>, id<sub>2</sub>, …]"
+  },
+  "characters": {
+   "title": "Simvollar və ▁",
+   "simple": "BPE hər sözü hərflərinə bölməklə başlayır. ▁ sözün əvvəlini göstərir.",
+   "detail": "Başlanğıc lüğət mətndəki simvollardan ibarətdir, buna görə heç bir mətn «naməlum» olmur: ən pis halda hərf-hərf yazılır. ▁ işarəsi (SentencePiece qaydası) sözün əvvəlindəki «▁ev» ilə sözün ortasındakı «ev»i fərqli token edir. Real tokenizatorlar çox vaxt hərflərdən yox, <b>baytlardan</b> başlayır.",
+   "math": "\"evlər\" → [▁, e, v, l, ə, r]"
+  },
+  "pair_count": {
+   "title": "Cütləri saymaq",
+   "simple": "Hansı iki parça ən çox yan-yana durur? Onları birləşdirmək ən çox qənaət edir.",
+   "detail": "Hər sözdə hər qonşu token cütü söz neçə dəfə keçirsə, o qədər sayılır. Ən çox rast gəlinən cüt birləşdirilir. Bərabərlikdə mətndə ilk görünən cüt qalib gəlir (mindz-in üç versiyasında da eyni qayda)."
+  },
+  "merge": {
+   "title": "Birləşmə",
+   "simple": "Ən çox rast gəlinən cüt yeni bir parça olur və lüğətə qoşulur.",
+   "detail": "Hər birləşmə lüğəti bir artırır və mətndəki ümumi token sayını azaldır. Birləşmə qaydaları sıra ilə yazılır; yeni mətn eyni qaydaları eyni sırada tətbiq etməklə tokenlərə bölünür. Birləşmələrin sayı lüğətin ölçüsünü təyin edir."
+  },
+  "vocabulary": {
+   "title": "Lüğət",
+   "simple": "Modelin bildiyi bütün tokenlərin siyahısı. Hər birinin nömrəsi var.",
+   "detail": "Böyük lüğət mətn başına daha az token deməkdir (daha sürətli, daha uzun kontekst), amma öyrənilməli daha böyük embeddinq cədvəli tələb edir. Müasir modellərdə 32 000 ilə 200 000 arasında token olur."
+  },
+  "subword": {
+   "title": "Alt-söz",
+   "simple": "Sözlərdən kiçik, hərflərdən böyük parçalar: kök və şəkilçilər kimi.",
+   "detail": "BPE qrammatika bilmir, amma tez-tez rast gəlinən parçalar çox vaxt köklərə və şəkilçilərə uyğun gəlir: «ev|lər|də», «kitab|lar». Bu, modelə heç görmədiyi sözü də tanış parçalardan anlamağa imkan verir.",
+   "math": "\"evlərdə\" → [▁ev, lər, də]"
+  },
+  "token_id": {
+   "title": "Token nömrəsi",
+   "simple": "Model sözləri yox, bu ədədləri görür.",
+   "detail": "Hər token tam ədəd alır: lüğətdəki yerini. Modelin ilk işi bu ədədi <b>embeddinq</b> vektoruna çevirməkdir. «Model 4096 token görür» ifadəsindəki tokenlər sözlər deyil, bunlardır."
+  },
+  "transformer": {
+   "title": "Transformer",
+   "simple": "Bütün böyük dil modellərinin arxitekturası. Ürəyində diqqət mexanizmi var.",
+   "detail": "2017-ci ildə «Attention Is All You Need» məqaləsində təqdim olunub. Sözləri bir-bir yox, hamısını birdən emal edir; hər qat əvvəlcə öz-özünə diqqət (sözlər bir-birinə baxır), sonra hər sözə ayrıca kiçik neyron şəbəkəsi tətbiq edir. GPT, Claude, Llama və Gemini onun variantlarıdır.",
+   "math": "qat(X) = X' + FFN(X'),   X' = X + Attention(X)"
+  },
+  "embedding": {
+   "title": "Vektorlaşdırma (embedding)",
+   "simple": "Hər sözü ədədlər siyahısına çevirmək. Mənaca yaxın sözlər yaxın ədədlər alır.",
+   "detail": "Real modellərdə embeddinqlər öyrənilir və mənası tək-tək oxuna bilməyən yüzlərlə, minlərlə ölçüsü olur. Burada diqqətin niyə belə davrandığını görə biləsən deyə hər ölçünün mənasını yazmışıq (isim, canlı, fel, əvəzlik, sifət, köməkçi söz). Kiçik lüğətdə olmayan sözlər təxmini xüsusiyyətlər alır («?» ilə işarələnir)."
+  },
+  "positional": {
+   "title": "Mövqe kodlaşdırması",
+   "simple": "Diqqət söz sırasını özü bilmir; mövqeyi embeddinqə əlavə etməklə ona bildiririk.",
+   "detail": "Son iki ölçü sözün mövqeyinin kosinusu və sinusudur. Sorğu bu bucağı yarım addım irəli çevirir, buna görə eyni dərəcədə yaxşı iki namizəddən söz <b>yaxın</b> olanı, bərabərlikdə isə <b>sonrakını</b> seçir («kiçik» → «it», «topu» yox). Mövqelər olmasaydı, «it pişiyi qovdu» ilə «pişik iti qovdu» eyni görünərdi."
+  },
+  "query": {
+   "title": "Sorğu (Q)",
+   "simple": "Hər sözün verdiyi sual: «mən nə axtarıram?»",
+   "detail": "Sorğu (query) embeddinqin W_Q-yə hasilidir. W_Q-ni burada əllə yazmışıq: əvəzlik «canlı bir şey haradadır?», fel «kim edir, nəyə?», sifət «hansı isimə aidəm?» soruşur. Real modellərdə W_Q təlimdə öyrənilir və belə nümunələri özü kəşf edir."
+  },
+  "key": {
+   "title": "Açar (K)",
+   "simple": "Hər sözün daşıdığı etiket: «mən buyam».",
+   "detail": "Açar (key) embeddinqin W_K-ya hasilidir. Sorğu və açar eyni kanalda böyükdürsə (sual «canlı?», etiket «mən canlıyam»), skalyar hasilləri böyük olur. Sorğuları və açarları ayrı matrislərdə saxlamaq vacibdir: «axtardığım» və «olduğum» fərqlidir."
+  },
+  "value": {
+   "title": "Dəyər (V)",
+   "simple": "Bir sözə diqqət yetirildikdə onun ötürdüyü məlumat.",
+   "detail": "Dəyər vektorları çəkili cəmə daxil olur. Burada dəyər kanalları «şey», «canlı», «hərəkət», «keyfiyyət»dir: «o» «pişik»ə baxanda onun çıxışına «canlı bir şey» axır. Əvəzlik indi nəyə işarə etdiyini «bilir»."
+  },
+  "attention_scores": {
+   "title": "Attention xalları",
+   "simple": "Hər sualın hər etiketə nə qədər uyğun gəldiyi. Böyük ədəd yaxşı uyğunluqdur.",
+   "detail": "i sözünün sorğusu ilə j sözünün açarının skalyar hasili, ölçünün kvadrat kökünə bölünmüş halda. Bölmə ölçülər artdıqca qiymətlərin partlamasının qarşısını alır; yoxsa softmax tək bir sözə kilidlənərdi."
+  },
+  "attention_weights": {
+   "title": "Attention çəkiləri",
+   "simple": "Sözün diqqətini digər sözlər arasında necə payladığı. Həmişə cəmi 100 %-dir.",
+   "detail": "Qiymətlər sətri softmaxdan keçir: böyüklər böyüyür, kiçiklər əriyir, cəm 1 olur. Xəritənin hər sətri bir sözün diqqət paylanmasıdır. Sözlər arasındakı qövslər eyni çəkiləri göstərir; qalınlıq böyüklükdür."
+  },
+  "attention_mix": {
+   "title": "Çəkili cəm",
+   "simple": "Hər söz baxdığı sözlərin məlumatını diqqəti nisbətində toplayır.",
+   "detail": "Çıxış bütün dəyər vektorlarının diqqətlə çəkilənmiş cəmidir. Hər sözün vektoru kontekstlə zənginləşir: eyni «o» sözü müxtəlif cümlələrdə müxtəlif vektorlar daşıyır. Transformer bu yeni vektorları növbəti qata ötürür."
+  },
+  "self_attention": {
+   "title": "Self-attention",
+   "simple": "Cümlədəki hər sözün mənasını dəqiqləşdirmək üçün bütün digər sözlərə baxması.",
+   "detail": "«Öz-özünə», çünki suallar, etiketlər və dəyərlər hamısı eyni cümlədən gəlir. Hamısı tək bir matris düsturudur: GPU-lar onu bütün sözlər üçün birdən hesablayır. Bu paralellik Transformerlərin köhnə RNN-lərdən qat-qat sürətli öyrənməsinin səbəbidir."
+  },
+  "causal_mask": {
+   "title": "Səbəbiyyət maskası",
+   "simple": "GPT kimi mətn yazan modellərdə söz yalnız özündən əvvəlki sözlərə baxa bilər.",
+   "detail": "Mətn soldan sağa yazılanda gələcək sözlər hələ yoxdur və təlimdə model «baxıb köçürməməlidir». Buna görə j > i olan qiymətlər −∞ edilir və softmaxdan sonra sıfır olur: xəritənin yuxarı üçbucağı boşalır. BERT kimi anlayan modellər maskasız hər iki tərəfə baxır."
+  },
+  "multi_head": {
+   "title": "Çoxbaşlı attention",
+   "simple": "Eyni anda bir neçə «baxış bucağı»: biri qrammatikaya, biri mənaya, biri mövqeyə baxır.",
+   "detail": "Burada bütün suallarını bir qiymətdə toplayan tək bir baş var, buna görə iki istək bəzən toqquşur. Real modellərdə qat başına 8–128 baş olur, hər birinin öz W_Q, W_K, W_V-si var və çıxışları birləşdirilir."
+  },
+  "language_model": {
+   "title": "Dil modeli",
+   "simple": "Mətndə növbəti sözün nə olacağını proqnozlaşdıran model.",
+   "detail": "Bütün iş bir suala gəlib çıxır: «bu mətndən sonra hansı token gəlir?». Buradakı model yalnız <b>bir</b> əvvəlki sözə baxır və nümunə mətndən sayımlardan (biqram) istifadə edir. ChatGPT kimi modellər Transformer ilə minlərlə əvvəlki tokenə baxır, amma çıxışın son addımı buradakı kimidir: ehtimal paylanması və ondan seçim."
+  },
+  "logits": {
+   "title": "Logitlər",
+   "simple": "Hər mümkün sözün xam balı. Hələ ehtimal deyil.",
+   "detail": "Dil modelinin son qatı lüğətdəki hər token üçün bir ədəd çıxarır. Burada logit sayın loqarifmidir: log(say + α). Heç görülməmiş sözlər kiçik α sayəsində çox aşağı, amma sıfır olmayan bal alır. Qrafik ən yaxşı 8 sözü göstərir.",
+   "math": "z<sub>w</sub> = log(say(w<sub>t−1</sub>, w) + α),  α = 0,005"
+  },
+  "temperature": {
+   "title": "Temperatur (T)",
+   "simple": "Modelin cəsarət ayarı. Aşağı darıxdırıcı, amma təhlükəsiz; yüksək yaradıcı, amma cəfəngiyata meyilli.",
+   "detail": "Logitlər T-yə bölünür. T &lt; 1 fərqləri böyüdür: model demək olar ki, həmişə ən ehtimallı sözü seçir. T = 1 modelin öyrəndiyi paylanmadır. T &gt; 1 onu yastılaşdırır: nadir sözlər şans qazanır. Bir neçə dəfə T = 2,5 sına və cümlələrin dağılmasına bax."
+  },
+  "softmax": {
+   "title": "Softmax",
+   "simple": "Ədədlər siyahısını cəmi 1 olan ehtimallara çevirən funksiya.",
+   "detail": "Hər ədədin eksponenti (e<sup>z</sup>) alınır və onların cəminə bölünür. Eksponent hər şeyi müsbət edir və fərqləri böyüdür; bölmə cəmi 1 edir. Diqqət çəkiləri də, dil modelinin çıxışı da eyni funksiyadan gəlir."
+  },
+  "top_k": {
+   "title": "Top-k",
+   "simple": "Yalnız ən ehtimallı k söz arasından seç; qalanını nəzərə alma.",
+   "detail": "Uzun quyruqdakı minlərlə az ehtimallı söz tək-tək əhəmiyyətsizdir, amma birlikdə ciddi pay təşkil edir; yüksək temperaturda onlardan biri seçilib cümləni korlaya bilər. Top-k quyruğu kəsir. Oxşar üsul top-p-dir (nüvə): cəmi p-yə çatan ən kiçik söz çoxluğunu saxlamaq.",
+   "math": "p'<sub>w</sub> = p<sub>w</sub> / Σ<sub>v∈top-k</sub> p<sub>v</sub>  (w ∈ top-k),  əks halda 0"
+  },
+  "sampling": {
+   "title": "Seçmə (sampling)",
+   "simple": "Ehtimallara görə çəkilənmiş zər ataraq söz seçmək.",
+   "detail": "0 ilə 1 arasında təsadüfi u götürülür; ehtimalların ucbatan düzüldüyü zolaqda u-nun düşdüyü hissə seçilir. Ehtimallı sözün hissəsi geniş olduğundan daha tez-tez seçilir, amma həmişə yox. Həmişə ən ehtimallı sözü seçməyə <b>acgöz</b> (greedy) dekodlaşdırma deyilir; təkrara düşməyə meyillidir.",
+   "math": "w ~ Kateqorial(p');  w = min{j : Σ<sub>k≤j</sub> p'<sub>k</sub> &gt; u},  u ~ U(0, 1)"
+  },
+  "autoregressive": {
+   "title": "Avtoreqressiv yaratma",
+   "simple": "Model bir söz yazır, sonra yazdığına baxıb növbətini yazır.",
+   "detail": "Hər seçilmiş token girişə əlavə olunur və növbəti proqnoz uzanmış mətndən verilir. Buna görə dil modelləri cavablarını token-token, ekrana axıdaraq yazır. Erkən pis seçim sonrakı bütün addımlara təsir edir."
+  },
+  "generation": {
+   "title": "Yaradılan mətn",
+   "simple": "Model «.» seçənə və ya uzunluq həddinə çatana qədər yazır.",
+   "detail": "Eyni model, eyni başlanğıc: temperaturu, top-k-nı və ya toxumu dəyiş, çox fərqli cümlələr alarsan. Bu kiçik model yalnız əvvəlki sözə baxdığı üçün cümlələri tez cəfəngiyata sürüşür; böyük modellərin uzun konteksti və Transformeri bunu düzəldir."
+  },
+  "logistic_regression": {
+   "title": "Logistik reqressiya",
+   "simple": "Ən sadə təsnifatçı: iki sinfi bir düz xətlə ayırır. Əslində tək bir neyron.",
+   "detail": "Xətti bal (z = w·x + b) hesablanır və siqmoid onu 0 ilə 1 arasında ehtimala çevirir. Təlim çarpaz entropiyanı qradiyent enişi ilə azaldır. Adında «reqressiya» olsa da, təsnifat üsuludur; spam filtrlərindən kredit qiymətləndirməsinə qədər hələ də geniş işlədilir."
+  },
+  "sigmoid": {
+   "title": "Siqmoid",
+   "simple": "Hər ədədi yumşaqca 0…1 arasına sıxışdıran S şəkilli əyri.",
+   "detail": "Böyük müsbət ədədlər 1-ə, böyük mənfilər 0-a yaxınlaşır, z = 0-da isə tam 0,5-dir, buna görə ehtimal kimi oxunur. Çəkilər böyüdükcə əyri dikləşir və model daha «əmin» danışır."
+  },
+  "train_val": {
+   "title": "Təlim və yoxlama verilənləri",
+   "simple": "Model bir çoxluqdan öyrənir, başqa çoxluqla yoxlanılır. Dərsliyin öz sualları ilə imtahan heç nəyi ölçmür.",
+   "detail": "Təlim xətası modelin gördüyü verilənlərdə nə qədər yaxşı olduğunu, yoxlama xətası görmədiyi verilənlərdə nə qədər yaxşı olduğunu deyir. Əsl hədəf ikincisidir: <b>ümumiləşdirmə</b>. Model seçimi (burada çoxhədlinin dərəcəsi və λ) yoxlama xətasına görə edilir; ən sonda model toxunulmamış test verilənləri ilə bir dəfə ölçülür."
+  },
+  "model_capacity": {
+   "title": "Model tutumu",
+   "simple": "Modelin nə qədər mürəkkəb formalar çəkə bildiyi. Burada çoxhədlinin dərəcəsi.",
+   "detail": "1-ci dərəcə düz xətdir; 12-ci dərəcə demək olar ki, hər nöqtədən keçə bilən çevik əyridir. Tutum artdıqca təlim xətası həmişə azalır; yoxlama xətası əvvəl azalır, sonra artır (U forması). Düzgün tutum verilənlərin miqdarından və nə qədər küylü olmasından asılıdır."
+  },
+  "underfitting": {
+   "title": "Az uyğunlaşma",
+   "simple": "Model verilənləri tutmaq üçün çox sadədir: həm təlimdə, həm yoxlamada xəta yüksəkdir.",
+   "detail": "Düz xətt dalğanı izləyə bilməz. Çarəsi daha çox tutum (yüksək dərəcə, çox neyron) və ya daha yaxşı xüsusiyyətlərdir.",
+   "math": "L<sub>təlim</sub> böyük, L<sub>yox</sub> ≈ L<sub>təlim</sub>"
+  },
+  "overfitting": {
+   "title": "Həddən artıq uyğunlaşma",
+   "simple": "Model təlim verilənlərini küyü ilə birlikdə əzbərləyir. Gördüyündə mükəmməl, görmədiyində zəif.",
+   "detail": "Yüksək dərəcəli çoxhədli hər təlim nöqtəsindən keçmək üçün çılğınca əyilir və aralarında cəfəng danışır. Əlaməti: çox kiçik təlim xətası, böyük yoxlama xətası. Çarəsi: daha çox verilən, sadə model, requlyarizasiya (λ), erkən dayandırma, dropout."
+  },
+  "regularization": {
+   "title": "Nizamlama (λ)",
+   "simple": "Böyük çəkiləri cəzalandıraraq modeli sakit durmağa məcbur etmək.",
+   "detail": "Çəkilərin kvadratları cəmi itkiyə əlavə olunur (ridge, L2). λ artdıqca əyri hamarlanır və yüksək dərəcələr belə həddindən artıq uyğunlaşa bilmir; çox böyük λ zəif uyğunlaşmaya itələyir. ‖w‖ qutusunda çəkilərin böyüklüyünü izlə. Neyron şəbəkələrində eyni ideyaya «weight decay» deyilir."
+  },
+  "knn": {
+   "title": "k ən yaxın qonşu",
+   "simple": "«Dostunu de, deyim kimsən.» Yeni nöqtənin sinfinə ən yaxın qonşuları qərar verir.",
+   "detail": "k-NN təlimdə heç nə hesablamır, yalnız verilənləri saxlayır («tənbəl öyrənmə»). Bütün iş proqnoz zamanı görülür: məsafələr, sıralama, səsvermə. Sadədir və təəccüblü dərəcədə yaxşı işləyir, amma böyük verilənlərdə yavaşdır və xüsusiyyətlərin miqyası önəmlidir.",
+   "math": "ŷ(q) = çoxluq{ y<sub>i</sub> : x<sub>i</sub> ∈ N<sub>k</sub>(q) }"
+  },
+  "distance": {
+   "title": "Məsafə",
+   "simple": "İki nöqtənin bir-birindən nə qədər uzaq olduğu. Burada xətkeşlə ölçəcəyin düz xətt məsafəsi.",
+   "detail": "Ən çox işlənən Evklid məsafəsidir. Bir xüsusiyyət metrlə, digəri kilometrlə olsa, böyük ədədli olan üstünlük təşkil edir; buna görə k-NN-dən əvvəl xüsusiyyətlər adətən miqyaslanır."
+  },
+  "neighbours": {
+   "title": "Ən yaxın k qonşu",
+   "simple": "Yeni nöqtəyə ən yaxın k təlim nöqtəsi. Dairə onları əhatə edir.",
+   "detail": "Məsafələr sıralanır və ilk k-sı götürülür. Dairənin radiusu k-cı qonşunun məsafəsidir: sıx bölgələrdə kiçik, seyrəklərdə böyük.",
+   "math": "N<sub>k</sub>(q) = k ədəd argmin<sub>i</sub> d(x<sub>i</sub>, q)"
+  },
+  "vote": {
+   "title": "Səsvermə",
+   "simple": "Hər qonşu öz sinfinə səs verir; ən çox səs alan qalib gəlir.",
+   "detail": "Bərabərlikdə burada ən yaxın qonşunun sinfi seçilir. Bir variant səsləri məsafəyə görə çəkiləndirir: yaxın qonşu daha çox sayılır. Səs payları ehtimal kimi də oxuna bilər."
+  },
+  "k_tradeoff": {
+   "title": "k-nı seçmək",
+   "simple": "Kiçik k titrək, böyük k bulanıq sərhədlər verir.",
+   "detail": "k = 1-də hər nöqtə öz qonşusudur, təlim dəqiqliyi 100 %-dir, amma küy də əzbərlənir (həddindən artıq uyğunlaşma). Çox böyük k-da kiçik qruplar yox olur (zəif uyğunlaşma). k yoxlama ilə seçilir, məsələn leave-one-out: hər nöqtəni qalan hamısından proqnozlaşdırmaq."
+  },
+  "decision_tree": {
+   "title": "Qərar ağacı",
+   "simple": "Hə/yox suallarından ibarət axın sxemi: «x₁ 0,3-dən kiçikdirmi?» … Yarpaqlar cavabı verir.",
+   "detail": "Ağac müstəvini oxlara paralel xətlərlə qutulara kəsir. Hər bölünmə qutunu ən «təmiz» iki hissəyə ayıran sualı seçir (CART alqoritmi). Ağacları oxumaq asandır və miqyaslama tələb etmir; təsadüfi meşələr və qradiyent bustinq (XGBoost) onların çoxunu birləşdirir.",
+   "math": "f(x) = yarpaq(x)-dakı çoxluq sinfi"
+  },
+  "gini": {
+   "title": "Gini qarışıqlığı",
+   "simple": "Qutunun nə qədər qarışıq olduğu. 0: hamısı bir sinif; böyük: qarışıq.",
+   "detail": "Qutudan təsadüfi seçilmiş iki nöqtənin müxtəlif siniflərdən olma ehtimalına bərabərdir. Bölünmənin dəyəri iki uşağın ölçüsünə görə çəkilənmiş Gini-nin azalmasıdır. Axtarış qrafiki hər hədd üçün bu çəkili Gini-ni göstərir; ən aşağı nöqtə seçilir.",
+   "math": "G = 1 − Σ<sub>k</sub> p<sub>k</sub>²,  G<sub>bölmə</sub> = (n<sub>S</sub>G<sub>S</sub> + n<sub>Sağ</sub>G<sub>Sağ</sub>) / n"
+  },
+  "split": {
+   "title": "Bölmə",
+   "simple": "Qutunu tək sualla ikiyə kəsmək: «x₂ ≤ 0,15?»",
+   "detail": "Hər xüsusiyyət və hər mümkün hədd sınanır (həddlər sıralanmış dəyərlər arasındakı orta nöqtələrdir). Gini-ni ən çox azaldan sual qalib gəlir. Bu, acgöz seçimdir: hər addımda ən yaxşısı, amma bütün ağac üçün ən yaxşısı olacağına zəmanət yoxdur.",
+   "math": "(j*, θ*) = argmin<sub>j,θ</sub> G<sub>bölmə</sub>(x<sub>j</sub> ≤ θ)"
+  },
+  "leaf": {
+   "title": "Yarpaq",
+   "simple": "Ağacın daha bölünməyən qutusu. İçindəki çoxluq sinfi cavabdır.",
+   "detail": "Yarpaq təmizdir (Gini 0), ya maksimum dərinliyə çatılıb, ya da çox az nöqtə qalıb. Qutudakı ədədlər sinif üzrə nöqtə saylarıdır.",
+   "math": "ŷ<sub>yarpaq</sub> = argmax<sub>k</sub> n<sub>k</sub>"
+  },
+  "tree_depth": {
+   "title": "Ağac dərinliyi",
+   "simple": "Kökdən yarpağa qədər verilə biləcək ən çox sual sayı.",
+   "detail": "Dərinlik ağacın tutumudur. Dayaz ağac kobud sərhədlər çəkir, dərin ağac təlim verilənlərini incə doğrayır və həddindən artıq uyğunlaşır. Dərinliyi 1-dən 6-ya dəyiş və bölgələrin incəlməsinə bax.",
+   "math": "yarpaqlar ≤ 2<sup>dərinlik</sup>"
+  },
+  "image_pixels": {
+   "title": "Şəkil = ədədlər",
+   "simple": "Kompüter üçün şəkil ədədlər şəbəkəsidir, hər biri bir parlaqlıq.",
+   "detail": "Boz şəkil bir matrisdir; rəngli şəkildə üç matris var (qırmızı, yaşıl, mavi kanallar). 1000×1000 foto 3 milyon ədəddir; hər pikseli öz çəkisi ilə birləşdirmək mümkün deyil, buna görə bükmə (konvolyusiya) işlədilir."
+  },
+  "filter": {
+   "title": "Filtr (nüvə)",
+   "simple": "Kiçik çəkilər şəbəkəsi; şəkildə bir nümunə axtaran «böyüdücü şüşə».",
+   "detail": "Şaquli kənar filtri sağ tərəfi müsbət, sol tərəfi mənfi çəkiləndirir: parlaqlığın soldan sağa artdığı yerdə böyük ədədlər verir. Bulanıqlaşdırma qonşuların ortalamasını alır. CNN-lərdə filtrlər əllə yazılmır, öyrənilir; ilk qatlar kənar filtrlərini özləri tapır."
+  },
+  "convolution": {
+   "title": "Konvolyusiya",
+   "simple": "Filtri şəklin hər yerinə qoymaq, üst-üstə düşən ədədləri vurub toplamaq.",
+   "detail": "Eyni filtr hər mövqedə işlədilir (çəki paylaşımı): pişik şəklin solunda da, sağında da eyni filtrlə tapılır. 10×10 şəkil üzərində 3×3 filtr 8×8 nəticə verir (doldurmasız). Neyron şəbəkələri əslində çarpaz korrelyasiya hesablayır, amma ona konvolyusiya deyir."
+  },
+  "feature_map": {
+   "title": "Xüsusiyyət xəritəsi",
+   "simple": "Filtrin hər yerdə nə qədər güclü «işə düşdüyünü» göstərən yeni şəkil.",
+   "detail": "Böyük müsbət dəyərlər nümunənin olduğu yeri, mənfilər əksini göstərir. Bir qat onlarla filtr işlədir, hər biri öz xəritəsini çıxarır; növbəti qat bu xəritələr üzərində işləyib daha mürəkkəb nümunələr axtarır."
+  },
+  "relu": {
+   "title": "ReLU",
+   "simple": "Ən sadə aktivasiya: mənfilər sıfır olur, müsbətlər olduğu kimi qalır.",
+   "detail": "Hesablaması çox ucuzdur və müsbət tərəfdə qradiyenti 1-dir, buna görə dərin şəbəkələrdə siqnal sönmür. Buna görə müasir şəbəkələrin çoxu ReLU və ya qohumlarını (GELU) işlədir."
+  },
+  "pooling": {
+   "title": "Pooling",
+   "simple": "Xəritəni kiçiltmək: hər 2×2 blokun ən böyük dəyərini saxlamaq.",
+   "detail": "Maks-pulinq nümunənin dəqiq yerini yox, «nümunə buralarda varmı?» məlumatını saxlayır; şəbəkəni kiçik sürüşmələrə davamlı edir və hesablamanı dörddə birə endirir."
+  },
+  "cnn": {
+   "title": "Konvolyusion şəbəkə (CNN)",
+   "simple": "Konvolyusiya, ReLU və pulinq qatlarını üst-üstə qoyan şəbəkə. Şəkil tanımanın əsas iş atı.",
+   "detail": "İlk qatlar kənarları və küncləri, orta qatlar toxumaları və hissələri, son qatlar obyektləri tanıyır. Sondakı tam əlaqəli qat sinif ehtimallarını verir. CNN-lər səs və zaman sıraları üçün də işlədilir."
+  },
+  "distributional": {
+   "title": "Paylanma mənası",
+   "simple": "Sözün mənası onun ətrafında işlənən sözlərdən bilinir.",
+   "detail": "«Süd» və «içir» tez-tez birlikdə, «süd» və «qaçır» isə nadir hallarda işlənir. Qonşuları oxşar olan sözlərin mənaları da oxşardır. Bütün söz vektoru üsulları (sayma əsaslı, word2vec, Transformer embeddinqləri) bu ideyaya söykənir.",
+   "math": "məna(w) ≈ P(kontekst | w)"
+  },
+  "context_window": {
+   "title": "Kontekst pəncərəsi",
+   "simple": "Sözün solunda və sağında bir neçə söz. Burada ±2.",
+   "detail": "Kiçik pəncərə daha çox qrammatik oxşarlığı (eyni növ sözlər), böyük pəncərə daha çox mövzu oxşarlığını tutur. Pəncərə cümlə sərhədində dayanır.",
+   "math": "kontekst(w<sub>i</sub>) = {w<sub>i−2</sub>, w<sub>i−1</sub>, w<sub>i+1</sub>, w<sub>i+2</sub>}"
+  },
+  "cooccurrence": {
+   "title": "Birgə işlənmə sayları",
+   "simple": "Hər söz cütünün mətndə nə qədər tez-tez yaxın işləndiyinin cədvəli.",
+   "detail": "Cədvəl simmetrikdir və böyük mətndə nəhəng və seyrəkdir (yüz minlərlə söz). Xam saylarda tez-tez işlənən sözlər hər şeylə güclü bağlı görünür, buna görə növbəti addım onları PPMI ilə düzəldir.",
+   "math": "C[w, c] = #{eyni pəncərədəki (w, c)}"
+  },
+  "ppmi": {
+   "title": "PPMI",
+   "simple": "«Bu iki söz təsadüfdən neçə dəfə çox birlikdə işlənir?» sualının cavabı.",
+   "detail": "Nöqtəvi qarşılıqlı məlumat birgə işlənmənin real ehtimalını müstəqillik halında gözləniləcək ehtimala bölür və loqarifmini alır. Mənfi dəyərlər (gözləniləndən nadir) etibarsızdır və sıfırlanır: Müsbət PMI."
+  },
+  "svd": {
+   "title": "SVD ilə sıxma",
+   "simple": "Böyük cədvəli söz başına bir neçə ədədə endirmək.",
+   "detail": "Sinqulyar ayrılış cədvəli U·Σ·Vᵀ kimi yazır; ən böyük sinqulyar qiymətli bir neçə sütun məlumatın çoxunu daşıyır. Hər sözün sətri (U·Σ) onun sıx vektorudur. Xəritə ilk iki ölçünü, oxşarlıq ilk səkkizini işlədir. GloVe və word2vec dolayısı ilə çox oxşar iş görür."
+  },
+  "cosine": {
+   "title": "Kosinus oxşarlığı",
+   "simple": "İki vektorun nə qədər eyni tərəfə baxdığı: 1 eyni istiqamət, 0 əlaqəsiz, −1 əks.",
+   "detail": "Uzunluğu yox, istiqaməti ölçür, buna görə tez-tez və nadir işlənən sözlər ədalətlə müqayisə olunur. Axtarış motorları və tövsiyə sistemləri sənədləri və istifadəçiləri eyni ölçü ilə müqayisə edir."
+  },
+  "word_vectors": {
+   "title": "Söz vektorları",
+   "simple": "Hər söz bir ədədlər siyahısıdır; mənaca yaxın sözlər yaxın vektorlar alır.",
+   "detail": "Bu kiçik mətnlə vektorlar əsasən «eyni cümlədə işlənir» məlumatını öyrənir. Milyardlarla söz üzərində öyrədilmiş vektorlarda istiqamətlər məna daşıyır: «kral − kişi + qadın» ifadəsinə ən yaxın söz «kraliça»dır. Transformerin ilk qatı da öyrənilmiş söz vektorları cədvəlidir."
+  },
+  "transformer_block": {
+   "title": "Transformer bloku",
+   "simple": "Transformerin təkrarlanan tikinti bloku: əvvəl sözlər bir-birinə baxır, sonra hər söz ayrıca düşünür.",
+   "detail": "Sıra: çoxbaşlı diqqət → qalıq → qat normallaşdırması → irəli ötürmə şəbəkəsi → qalıq → qat normallaşdırması. Giriş və çıxış eyni ölçüdədir, buna görə bloklar üst-üstə qoyula bilər: GPT-3-də 96, kiçik modellərdə 12 blok var."
+  },
+  "concat_heads": {
+   "title": "Başları birləşdirmək",
+   "simple": "Hər başın tapdığını yan-yana qoymaq.",
+   "detail": "Başlar müstəqil işləyir; çıxışları birləşdirilir. Burada 3 baş × 4 ədəd = söz başına 12 ədəd."
+  },
+  "output_projection": {
+   "title": "Çıxış proyeksiyası W_O",
+   "simple": "Birləşdirilmiş baş çıxışlarını yenidən model enine qaytaran matris.",
+   "detail": "W_O ölçünü təyin edir və başların məlumatını qarışdırır. Burada «şey, canlı, hərəkət, keyfiyyət» kanallarını embeddinqin isim, canlı, fel, sifət ölçülərinə geri yazır; real modeldə öyrənilir."
+  },
+  "residual_conn": {
+   "title": "Qalıq bağlantı",
+   "simple": "Qatın çıxışını girişinin üstünə əlavə etmək: qat yalnız «düzəliş» öyrənir.",
+   "detail": "X + f(X) ilə qradiyent geri yolda f-i keçən qısa yol qazanır; bu, yüzlərlə qatlı şəbəkələri öyrədilə bilən edir (ResNet, Transformer). Üstəlik məlumat qatlar boyu itmir."
+  },
+  "layer_norm": {
+   "title": "Qat normallaşdırması",
+   "simple": "Hər sözün ədədlərini ortası 0, yayılması 1 olacaq şəkildə yenidən miqyaslamaq.",
+   "detail": "Dərin şəbəkələrdə dəyərlər qatdan qata böyüyə və ya kiçilə bilər; normallaşdırma onları sabit aralıqda saxlayır və təlimi sabitləşdirir. Real modellər öyrənilən miqyas (γ) və sürüşmə (β) əlavə edir; burada γ = 1, β = 0."
+  },
+  "ffn": {
+   "title": "İrəli şəbəkə (FFN)",
+   "simple": "Hər sözə ayrıca tətbiq olunan kiçik neyron şəbəkəsi.",
+   "detail": "Əvvəl genişlənir (adətən 4×), ReLU/GELU tətbiq edir, sonra daralır. Diqqət məlumatı sözlər arasında daşıyır, FFN hər söz haqqında «düşünür». Tədqiqatlar modelin faktiki biliklərinin böyük hissəsinin FFN çəkilərində olduğunu göstərir. Buradakı çəkilər təsadüfidir (sabit toxumla), yalnız formanı göstərmək üçün."
+  },
+  "learned_attention": {
+   "title": "Öyrənilən attention",
+   "simple": "Diqqət qaydalarını heç kim yazmır: W_Q və W_K təsadüfi başlayır və təlimlə formalaşır.",
+   "detail": "Buradakı tapşırıq: sorğu ilə eyni formada olan qutunu tapıb dəyərini vermək. Düzgün cavablardakı xəta siqnalından model eyni formaların sorğu və açar vektorlarını uyğunlaşdırmağı öyrənir. Dil modellərindəki minlərlə baş da «əvəzlik öz ismini tapır» və ya «əvvəlki sözə bax» kimi nümunələri eyni yolla kəşf edir."
+  },
+  "query_key_match": {
+   "title": "Sorğu–açar cədvəli",
+   "simple": "Hər sorğu növünün hər açar növünə verdiyi bal.",
+   "detail": "Növlər one-hot olduğu üçün q·k balı W_Q·W_Kᵀ-nin tam bir xanasıdır. Təlimdən əvvəl ixtiyaridir; təlimdən sonra diaqonal böyüyür: «eyni növ» yüksək bal alır və softmax diqqəti düzgün qutuda toplayır."
+  },
+  "greedy": {
+   "title": "Acgöz dekodlama",
+   "simple": "Hər addımda ən ehtimallı sözü götürmək. Təsadüf yoxdur.",
+   "detail": "Sürətli və təkrarlanandır, amma uzağı görmür: indi ən yaxşı görünən söz sonra daha ehtimallı cümləyə gedən yolu bağlaya bilər. Nümunələri təkrarlamağa da meyillidir. Temperatur 0-a yaxınlaşdıqca seçim acgöz dekodlaşdırmaya çevrilir."
+  },
+  "beam_search": {
+   "title": "Beam search",
+   "simple": "Ən yaxşı B cümlə başlanğıcını birlikdə aparmaq və hər addımda ən yaxşılarını saxlamaq.",
+   "detail": "Acgöz üsul B = 1 olan şüa axtarışıdır. Böyük B daha ehtimallı cümlələr tapır, amma baha başa gəlir. Tərcümə və xülasədə çox işlənir; söhbət modelləri müxtəliflik üçün adətən seçməyə üstünlük verir. Xam log ehtimal qısa cümlələri üstün tutur; praktikada uzunluq normallaşdırması əlavə olunur.",
+   "math": "bal(w<sub>1..t</sub>) = Σ<sub>i</sub> log P(w<sub>i</sub> | w<sub>i−1</sub>)"
+  },
+  "beam_expand": {
+   "title": "Genişləndirmə",
+   "simple": "Saxlanılan hər yolun mümkün davamlarını əlavə etmək.",
+   "detail": "Hər yolun son sözündən sonra ən ehtimallı bir neçə söz əlavə olunur; yeni bal köhnə bal üstəgəl yeni sözün log ehtimalıdır. Log ehtimallar mənfidir, buna görə ballar hər addımda azalır.",
+   "math": "bal' = bal + log P(w | son söz)"
+  },
+  "beam_prune": {
+   "title": "Kəsmə",
+   "simple": "Bütün namizədlərdən yalnız ən yaxşı B-ni saxlamaq.",
+   "detail": "Qalanları (solğun qutular) birdəfəlik atılır. «.» ilə bitən yollar tamamlanıb və olduğu kimi qalır.",
+   "math": "şüa<sub>t</sub> = top-B(namizədlər, bal)"
+  },
+  "top_p": {
+   "title": "Top-p (nüvə)",
+   "simple": "Ehtimalları böyükdən kiçiyə topla; cəm p-yə çatanda dayan və qalanını at.",
+   "detail": "Top-k həmişə k söz saxlayır; top-p modelin nə qədər əmin olduğuna uyğunlaşır: əmindirsə az, deyilsə çox söz saxlayır. Bugünkü söhbət modellərinin ən çox işlənən ayarıdır (adətən p = 0,9 ətrafında).",
+   "math": "V<sub>p</sub> = Σ<sub>w∈V<sub>p</sub></sub> p<sub>w</sub> ≥ p olan ən kiçik çoxluq"
+  },
+  "reinforcement": {
+   "title": "Möhkəmləndirici öyrənmə",
+   "simple": "Düzgün cavab verilmir; agent sınayır, mükafat və ya cəza alır və zamanla yaxşı davranmağı öyrənir.",
+   "detail": "İtə mükafatla oyun öyrətməyə bənzəyir. Çətinliyi odur ki, mükafatlar çox vaxt gec gəlir: hansı əvvəlki addımın yaxşı olduğunu tapmaq lazımdır. Oyun oynayan süni intellektlər, robotlar və dil modellərinin insan rəyi ilə tənzimlənməsi (RLHF) bu sahədən gəlir."
+  },
+  "agent": {
+   "title": "Agent",
+   "simple": "Mühitdə hərəkət edən və gördüyünə görə hərəkət seçən öyrənən.",
+   "detail": "Hər addımda bir vəziyyətdə (s) olur, hərəkət (a) seçir, mühit isə mükafat (r) və yeni vəziyyət (s') qaytarır. Agent qaydaları bilmir; yalnız bu təcrübələrdən öyrənir."
+  },
+  "reward": {
+   "title": "Mükafat",
+   "simple": "Mühitin agentə verdiyi bal: hədəf +1, tələ −1, hər addım üçün kiçik cəza.",
+   "detail": "Mükafatların quruluşu davranışı formalaşdırır. Addım cəzası olmasa, agent tələsmir; tələ cəzası olmasa, riskli qısa yollar seçir. Gələcək mükafatlar γ ilə endirimlənir: yaxın mükafat uzaq mükafatdan dəyərlidir.",
+   "math": "G<sub>t</sub> = r<sub>t</sub> + γ·r<sub>t+1</sub> + γ²·r<sub>t+2</sub> + …,  γ = 0,9"
+  },
+  "q_value": {
+   "title": "Q dəyəri",
+   "simple": "«Bu vəziyyətdə bu hərəkəti etsəm, sonda nə qədər mükafat toplayaram?» sualının təxmini.",
+   "detail": "Hər xana və istiqamət üçün bir ədəd (5×5×4 cədvəl). Hamısı 0-dan başlayır. Mükafatlar öyrənildikcə dəyərlər hədəfdən geriyə yayılır: hədəfə bir addım uzaq xana yüksək, iki addım uzaq bir az az dəyər alır."
+  },
+  "epsilon_greedy": {
+   "title": "ε-acgöz seçim",
+   "simple": "Çox vaxt bildiyin ən yaxşısını et, bəzən (ε ehtimalı ilə) təsadüfi bir şey sına.",
+   "detail": "Kəşf və istifadə arasındakı tarazlıq. Heç kəşf etməyən agent tapdığı ilk pis yolda ilişib qalır; həmişə kəşf edən agent bildiyindən heç vaxt istifadə etmir. ε = 1 təmiz təsadüfi gəzintidir; Q-öyrənmə yenə də düzgün dəyərləri öyrənə bilər.",
+   "math": "a = təsadüfi (ehtimal ε),  argmax<sub>a</sub> Q(s, a) (ehtimal 1 − ε)"
+  },
+  "q_update": {
+   "title": "Q-learning yeniləməsi",
+   "simple": "Təxmini bir az «aldığım mükafat + düşdüyüm yerin ən yaxşı dəyəri»nə doğru sürüşdür.",
+   "detail": "r + γ·max Q(s', ·) hədəfi agentin növbəti addım üçün öz təxminini işlədir (bootstrapping). α öyrənmə sürətidir. Yeniləmə həqiqətən hansı hərəkətin edildiyindən asılı olmayaraq ən yaxşı hərəkətin dəyərini öyrənir; buna siyasətdən kənar (off-policy) öyrənmə deyilir.",
+   "math": "Q(s, a) ← Q(s, a) + α·(r + γ·max<sub>a'</sub> Q(s', a') − Q(s, a)),  α = 0,5"
+  },
+  "episode": {
+   "title": "Bölüm",
+   "simple": "Başlanğıcdan hədəfə və ya tələyə qədər bir cəhd.",
+   "detail": "Epizodun gəliri toplanan mükafatların cəmidir. Qrafik son on epizodun ortalamasını göstərir: agent öyrəndikcə artır. ε > 0 olduqca arabir təsadüfi addımlar gəliri yenə aşağı çəkir."
+  },
+  "policy": {
+   "title": "Siyasət",
+   "simple": "Hər vəziyyətdə nə ediləcəyini deyən qayda. Oxlar.",
+   "detail": "Q cədvəlindən siyasət oxumaq asandır: hər xanada Q-su ən böyük istiqaməti götür. Öyrənmə bitəndə agent tələyə düşmədən başlanğıcdan hədəfə qısa yolla gedir."
+  },
+  "generative": {
+   "title": "Generativ model",
+   "simple": "Verilənlərin necə göründüyünü öyrənib yeni, oxşar nümunələr yaradan model.",
+   "detail": "Təsnifatçı «bu pişikdirmi?» soruşur; generativ model «mənə pişik çək» deyir. Şəkil yaradanların çoxu (Stable Diffusion, DALL·E, Midjourney) diffuziya modelləridir; dil modelləri mətn üçün generativ modellərdir.",
+   "math": "x ~ p<sub>θ</sub>(x) ≈ p<sub>verilən</sub>(x)"
+  },
+  "forward_diffusion": {
+   "title": "İrəli proses",
+   "simple": "Verilənlərə addım-addım küy əlavə etmək, ta ki yalnız təsadüfi küy qalsın.",
+   "detail": "Bu hissə sabitdir, öyrənilmir. İstənilən t üçün x_t təmiz verilənlərdən bir addımda hesablana bilər. Təlimdə model təsadüfi t və küy seçir və x_t-dən küyü (və ya x₀-ı) proqnozlaşdırmağa çalışır."
+  },
+  "noise_schedule": {
+   "title": "Küy planı",
+   "simple": "Hər addımda nə qədər siqnalın qalacağını və nə qədər küy əlavə olunacağını təyin edən əyrilər.",
+   "detail": "√ᾱ_t siqnalın, √(1 − ᾱ_t) küyün əmsalıdır; kvadratlarının cəmi həmişə 1-dir. Burada 60 addımlıq xətti β planı işlədilir; real modellər 1000 addım və kosinus planı kimi seçimlər işlədir.",
+   "math": "ᾱ<sub>t</sub> = Π<sub>s≤t</sub>(1 − β<sub>s</sub>),  β<sub>t</sub>: 10⁻⁴ → 0,12"
+  },
+  "reverse_diffusion": {
+   "title": "Geri proses",
+   "simple": "Təmiz küydən başlayıb onu addım-addım götürərək yeni nümunə yaratmaq.",
+   "detail": "Hər addımda model x_t-yə baxır, təmiz verilənləri proqnozlaşdırır və əvvəlki, bir az daha təmiz vəziyyətə keçir. Burada deterministik DDIM addımları işlədilir; DDPM hər addımda bir az da yeni küy əlavə edir. Təsadüfi başlanğıc nöqtəsi nümunələrin fərqli olmasının mənbəyidir."
+  },
+  "denoiser": {
+   "title": "Küy təmizləyici",
+   "simple": "Küylü nümunəyə baxıb onun təmiz halını proqnozlaşdıran hissə. Diffuziya modelinin öyrənilən hissəsi.",
+   "detail": "Real modellərdə bu bir neyron şəbəkəsidir (adətən U-Net və ya Transformer). Burada onun əvəzinə təlim çoxluğunun <b>ideal</b> küy təmizləyicisi işlədilir: küylü nöqtəyə hansı təlim nümunələrinin səbəb ola biləcəyini hesablayıb onların çəkili ortalamasını alır. Narıncı nöqtələr bu proqnozdur (x̂₀)."
+  },
+  "memorization": {
+   "title": "Əzbərləmə və ümumiləşdirmə",
+   "simple": "Mükəmməl küy təmizləyici təlim nümunələrini olduğu kimi geri verir; yeni heç nə çıxmır.",
+   "detail": "Bu dərsdə yaradılan nöqtələr təlim nöqtələrinin düz üstünə düşür, şəkillər də təlim şəkillərinin surəti olur. Real neyron şəbəkələri bu ideal həlli tam öyrənə bilmir; bu «qüsur» sayəsində nümunələri qarışdırıb yeni şəkillər yaradırlar. Təlim verilənlərinin köçürülməsi real modellərdə də ölçülən bir riskdir."
+  }
+ },
+ "lessons": {
+  "linreg": {
+   "steps": [
+    [
+     "Məsələ",
+     "Əlimizdə nöqtələr var və onlara ən yaxşı uyan düz xətti axtarırıq. Xəttin iki ayarı var: maillik w və kəsişmə b."
+    ],
+    [
+     "Nə qədər pisik?",
+     "Hər nöqtədə proqnozla həqiqət arasındakı fərqi ölç, kvadratını al, ortalamasını tap. Bu tək ədəd, itki, modelin qiymətidir."
+    ],
+    [
+     "Hansı tərəfə?",
+     "Qradiyent itkinin ən sürətlə artdığı tərəfi göstərir. Sağdakı xəritədə ox kimi görünür. Biz əks tərəfə gedəcəyik."
+    ],
+    [
+     "Kiçik bir addım",
+     "w və b qradiyentin əksinə, η ilə miqyaslanmış bir addım qədər dəyişdi. Xətt bir az daha yaxşı yerə gəldi."
+    ],
+    [
+     "Təkrar-təkrar",
+     "Addım-addım sağdakı yol vadinin dibinə enir. İndi soldan η = 0,3 seç: nə olur? Sonra η = 0,01 ilə sına."
+    ],
+    [
+     "Çatdıq",
+     "Qradiyent enişinin tapdığı xətt düsturla hesablanan ən yaxşı xəttə çox yaxındır. Neyron şəbəkələrində düstur yoxdur; yeganə yol budur."
+    ]
+   ],
+   "q": "Öyrənmə sürəti çox böyük seçilsə nə olur?",
+   "options": [
+    "Öyrənmə sürətlənir və həmişə daha yaxşı nəticə verir",
+    "Addımlar vadinin dibini keçir və itki arta bilər",
+    "Heç nə dəyişmir",
+    "Model daha çox parametr qazanır"
+   ]
+  },
+  "logreg": {
+   "steps": [
+    [
+     "Bir neyron",
+     "Logistik reqressiya tək bir neyrondur: çəkili cəm və siqmoid."
+    ],
+    [
+     "Siqmoid",
+     "z nə qədər böyükdürsə, p o qədər 1-ə yaxındır. Sağdakı əyridə hər nöqtə öz z-ində durur."
+    ],
+    [
+     "Öyrənmə",
+     "Qradiyent enişi xətti siniflərin arasına yerləşdirir; w böyüdükcə siqmoid dikləşir."
+    ],
+    [
+     "Sərhəd",
+     "Bir neyron bir xətt çəkir. Dairə üçün Neyron şəbəkəsi dərsinə keç."
+    ]
+   ],
+   "q": "Logistik reqressiyanın qərar sərhədi necə formadadır?",
+   "options": [
+    "Dairə",
+    "Düz xətt",
+    "Təsadüfi əyri",
+    "Qutu"
+   ]
+  },
+  "overfit": {
+   "steps": [
+    [
+     "İki çoxluq",
+     "Mavi nöqtələrlə öyrədir, narıncı kvadratlarla yoxlayırıq."
+    ],
+    [
+     "Dərəcə artır",
+     "Çoxhədlinin dərəcəsi artdıqca əyri daha çevik olur. Sağdakı iki xəta əyrisini izlə."
+    ],
+    [
+     "U forması",
+     "Təlim xətası həmişə azalır; yoxlama xətası əvvəl azalır, sonra artır."
+    ],
+    [
+     "Seçim",
+     "Ən yaxşı model yoxlama xətasına görə seçilir. İndi λ = 0,01 ilə yenidən sına."
+    ]
+   ],
+   "q": "Həddindən artıq uyğunlaşmanın əlaməti nədir?",
+   "options": [
+    "Hər iki xəta böyükdür",
+    "Təlim xətası kiçik, yoxlama xətası böyük",
+    "Yoxlama xətası təlim xətasından kiçikdir",
+    "Model heç öyrənə bilmir"
+   ]
+  },
+  "knn": {
+   "steps": [
+    [
+     "Tənbəl öyrənmə",
+     "k-NN təlimdə heç nə etmir, verilənləri saxlayır."
+    ],
+    [
+     "Qonşular",
+     "Yeni nöqtəyə ən yaxın k nöqtə tapılır."
+    ],
+    [
+     "Səsvermə",
+     "Çoxluq qalib gəlir."
+    ],
+    [
+     "Xəritə",
+     "Eyni qaydanı hər yerdə tətbiq etmək qərar bölgələrini verir. k = 1 ilə k = 31-i müqayisə et."
+    ]
+   ],
+   "q": "k = 1 olanda təlim dəqiqliyi niyə 100 %-dir?",
+   "options": [
+    "Model çox ağıllıdır",
+    "Hər nöqtə özünün ən yaxın qonşusudur",
+    "Verilənlərdə küy yoxdur",
+    "Səsvermə həmişə bərabər bitir"
+   ]
+  },
+  "tree": {
+   "steps": [
+    [
+     "Qarışıq qutu",
+     "Əvvəlcə bütün nöqtələr bir qutudadır. Gini onun nə qədər qarışıq olduğunu ölçür."
+    ],
+    [
+     "Axtarış",
+     "Hər hədd sınanır; Gini-ni ən çox azaldan seçilir."
+    ],
+    [
+     "Bölünmə",
+     "Qutu ikiyə kəsilir və hər hissə işi təkrarlayır."
+    ],
+    [
+     "Ağac",
+     "Nəticə hə/yox suallarından ibarət ağacdır. Başqa dərinlikləri sına."
+    ]
+   ],
+   "q": "Qərar ağacı bölünməni necə seçir?",
+   "options": [
+    "Təsadüfi",
+    "Gini qarışıqlığını ən çox azaldan həddi",
+    "Ən uzun kənarı",
+    "Sayları tarazlayan həddi"
+   ]
+  },
+  "kmeans": {
+   "steps": [
+    [
+     "Etiket yoxdur",
+     "Heç bir nöqtənin qrupunu bilmirik. Bu, nəzarətsiz öyrənmədir: quruluşu alqoritm tapacaq."
+    ],
+    [
+     "Təsadüfi mərkəzlər",
+     "k təsadüfi nöqtə mərkəz seçildi. Nəticə bu seçimdən asılı ola bilər."
+    ],
+    [
+     "Ən yaxına qoşul",
+     "Hər nöqtə ən yaxın mərkəzin rəngini alır."
+    ],
+    [
+     "Ortaya get",
+     "Hər mərkəz öz qrupunun ortasına köçür. Sonra yenidən təyinat… Bu iki addım növbələşir."
+    ],
+    [
+     "Dayan",
+     "Heç bir nöqtə qrupunu dəyişmədikdə alqoritm bitir. İndi k-nı əsl qrup sayından fərqli qur və nə olduğuna bax."
+    ]
+   ],
+   "q": "K-orta alqoritmində mərkəz hər turda hara köçür?",
+   "options": [
+    "Ən uzaq nöqtəyə",
+    "Təsadüfi bir yerə",
+    "Öz qrupundakı nöqtələrin ortasına",
+    "Digər mərkəzlərin ortasına"
+   ]
+  },
+  "mlp": {
+   "steps": [
+    [
+     "Bir xətt kifayət deyil",
+     "Bu iki sinfi heç bir tək düz xətt ayıra bilmir. Gizli qatlı bir şəbəkə sınayacağıq."
+    ],
+    [
+     "İrəli keçid",
+     "Bir nöqtəni izlə: girişlər çəkilərə vurulur və toplanır…"
+    ],
+    [
+     "Əyilmə",
+     "…və tanh ilə sıxılır. Bu qeyri-xətti addım əyri sərhədlərin sirridir."
+    ],
+    [
+     "Xəta geri axır",
+     "İtki hesablanır; geri yayılma hər çəkinin günahdakı payını tapır."
+    ],
+    [
+     "Öyrənmə",
+     "Yüzlərlə addımdan sonra sərhəd verilənlərin formasına uyğunlaşır. İtki əyrisinə bax."
+    ],
+    [
+     "Hissələrin cəmi",
+     "Nazik xətlər gizli neyronların xətləridir. Gizli neyronları 2 et və dairəni ya spiralı sına."
+    ]
+   ],
+   "q": "Aktivasiya funksiyası (tanh) olmasaydı, şəbəkə nə çəkə bilərdi?",
+   "options": [
+    "Daha mürəkkəb sərhədlər",
+    "Yalnız tək bir düz xətt",
+    "Heç nə; işləməzdi",
+    "Yalnız dairələr"
+   ]
+  },
+  "conv": {
+   "steps": [
+    [
+     "Şəkil",
+     "Şəkil ədədlər şəbəkəsidir."
+    ],
+    [
+     "Filtr",
+     "3×3 filtr bir nümunə axtarır."
+    ],
+    [
+     "Sürüşdür",
+     "Hər mövqedə filtr vurur və toplayır."
+    ],
+    [
+     "Kiçilt",
+     "ReLU və maks-pulinq xəritəni sadələşdirir. Başqa filtr seç və müqayisə et."
+    ]
+   ],
+   "q": "Niyə hər mövqedə eyni filtr işlədilir?",
+   "options": [
+    "Təsadüfən",
+    "Nümunə şəklin harasında olsa tapılsın deyə",
+    "Şəkli kiçiltmək üçün",
+    "Rəngləri ayırmaq üçün"
+   ]
+  },
+  "tokens": {
+   "steps": [
+    [
+     "Modellər hərf oxumur",
+     "Dil modeli mətni ədədlər ardıcıllığı kimi görür. Əvvəlcə mətni parçalara bölməliyik."
+    ],
+    [
+     "Hərflərdən başla",
+     "Hər söz simvollarına bölünür. Belə olsa mətn çox uzun bir ardıcıllıq olardı."
+    ],
+    [
+     "Say və birləşdir",
+     "Ən çox yan-yana duran iki parça bir parçaya çevrilir."
+    ],
+    [
+     "Şəkilçilər görünür",
+     "Bir neçə birləşmədən sonra tez-tez rast gəlinən köklər və şəkilçilər token olur. Öz mətnini yaz və sına."
+    ]
+   ],
+   "q": "BPE hər addımda hansı iki parçanı birləşdirir?",
+   "options": [
+    "Əlifbada ilk iki hərfi",
+    "Mətndə ən çox yan-yana duran cütü",
+    "Təsadüfi bir cütü",
+    "Ən uzun iki sözü"
+   ]
+  },
+  "embed": {
+   "steps": [
+    [
+     "Yoldaşlar",
+     "Sözü ətrafındakı sözlərdən tanıyırıq."
+    ],
+    [
+     "Say",
+     "Pəncərə daxilindəki hər söz cütü sayılır."
+    ],
+    [
+     "Düzəlt",
+     "PPMI təsadüfi tezliyi aradan qaldırır."
+    ],
+    [
+     "Xəritə",
+     "SVD hər sözə bir vektor verir; yaxın vektorlar oxşar sözlərdir."
+    ]
+   ],
+   "q": "Kosinus oxşarlığı nəyi ölçür?",
+   "options": [
+    "Vektorların uzunluğunu",
+    "Vektorların istiqamətlərinin nə qədər oxşar olduğunu",
+    "Sözün uzunluğunu",
+    "Sözün nə qədər tez-tez işləndiyini"
+   ]
+  },
+  "attention": {
+   "steps": [
+    [
+     "Sözlər ədədə çevrildi",
+     "Hər sözün embeddinq vektoru var. Son iki ədəd onun mövqeyidir."
+    ],
+    [
+     "Sual, etiket, məzmun",
+     "Hər sözdən üç vektor: Q (nə axtarıram), K (nəyəm), V (nə ötürürəm)."
+    ],
+    [
+     "Kim kimə uyğundur?",
+     "Sözün sualı hər etiketlə müqayisə olunur; softmax bunu faizə çevirir."
+    ],
+    [
+     "Kontekst",
+     "Söz baxdığı sözlərin məlumatını toplayır. Əvəzlik indi nəyə işarə etdiyini daşıyır."
+    ],
+    [
+     "Xəritə",
+     "Xəritənin hər sətri bir sözün diqqətidir. Səbəbi maskanı aç və GPT-nin necə baxdığına bax."
+    ]
+   ],
+   "q": "Diqqətdə sözün çıxışı necə hesablanır?",
+   "options": [
+    "Ən yüksək bal alan sözün surəti kimi",
+    "Dəyər vektorlarının diqqətlə çəkilənmiş cəmi kimi",
+    "Bütün embeddinqlərin ortalaması kimi",
+    "Sorğu ilə açarın fərqi kimi"
+   ]
+  },
+  "block": {
+   "steps": [
+    [
+     "Başlar",
+     "Üç baş üç fərqli sual verir."
+    ],
+    [
+     "Qalıq",
+     "Nəticə girişə əlavə olunur və normallaşdırılır."
+    ],
+    [
+     "FFN",
+     "Hər söz öz kiçik neyron şəbəkəsindən keçir."
+    ],
+    [
+     "Yenə",
+     "Çıxış girişin formasındadır: bloklar üst-üstə qoyulur."
+    ]
+   ],
+   "q": "Qalıq əlaqəsi nə edir?",
+   "options": [
+    "Qatı keçir və çıxışını atır",
+    "Qatın çıxışını girişinə əlavə edir",
+    "Sözləri sıralayır",
+    "Çəkiləri sıfırlayır"
+   ]
+  },
+  "learnattn": {
+   "steps": [
+    [
+     "Tapşırıq",
+     "Sorğunun formasında olan qutunun dəyəri istənilir."
+    ],
+    [
+     "Təsadüf",
+     "Əvvəlcə diqqət hər yerə səpələnib."
+    ],
+    [
+     "Öyrənmə",
+     "Qradiyent enişi W_Q və W_K-nı tənzimləyir; diqqət düzgün qutuda toplanır."
+    ],
+    [
+     "Qayda",
+     "Cədvəlin diaqonalı: model qaydanı özü tapdı."
+    ]
+   ],
+   "q": "Bu dərsdə diqqət qaydasını kim yazdı?",
+   "options": [
+    "Proqramçı əllə",
+    "Heç kim; təlimlə öyrənildi",
+    "Təsadüfi qaldı",
+    "Softmax"
+   ]
+  },
+  "sampling": {
+   "steps": [
+    [
+     "Bir iş: növbəti söz",
+     "Dil modeli yalnız bunu edir: növbəti söz üçün hər namizədə bal verir."
+    ],
+    [
+     "Temperatur",
+     "Ballar T-yə bölünür. Soldan T-ni dəyiş və sütunların necə dəyişdiyinə bax."
+    ],
+    [
+     "Ehtimal",
+     "Softmax balları ehtimallara çevirir."
+    ],
+    [
+     "Zər",
+     "Təsadüfi ədəd çəkilir və söz seçilir. Ən ehtimallı söz həmişə seçilmir!"
+    ],
+    [
+     "Söz-söz",
+     "Seçilən söz əlavə olunur və eyni dövr təkrarlanır. ChatGPT də belə yazır."
+    ]
+   ],
+   "q": "Temperatur (T) artanda nə olur?",
+   "options": [
+    "Model həmişə ən ehtimallı sözü seçir",
+    "Paylanma yastılaşır və az ehtimallı sözlər daha tez-tez seçilir",
+    "Model sürətlənir",
+    "Lüğət böyüyür"
+   ]
+  },
+  "beam": {
+   "steps": [
+    [
+     "İki üsul",
+     "Acgöz bir yolla gedir, şüa axtarışı B yol aparır."
+    ],
+    [
+     "Genişlət",
+     "Hər yola mümkün davamlar əlavə olunur."
+    ],
+    [
+     "Kəs",
+     "Ən yaxşı B yol qalır."
+    ],
+    [
+     "Fərq",
+     "Şüa axtarışı daha ehtimallı cümlə tapa bilər. B = 1 olanda acgöz olur."
+    ]
+   ],
+   "q": "B = 1 olan şüa axtarışı nədir?",
+   "options": [
+    "Seçmə",
+    "Acgöz dekodlaşdırma",
+    "Top-k",
+    "Heç nə"
+   ]
+  },
+  "qlearn": {
+   "steps": [
+    [
+     "Dünya",
+     "Agent qaydaları bilmir; mükafatları sınayaraq tapır."
+    ],
+    [
+     "Bir addım",
+     "Hər addım Q cədvəlinin bir xanasını yeniləyir."
+    ],
+    [
+     "Yayılma",
+     "Dəyərlər hədəfdən geriyə yayılır."
+    ],
+    [
+     "Siyasət",
+     "Ən böyük Q-nu izləmək hədəfə aparır. Başqa ε sına."
+    ]
+   ],
+   "q": "ε-acgöz seçimdə ε nəyi təyin edir?",
+   "options": [
+    "Mükafatın böyüklüyünü",
+    "Təsadüfi kəşf etmə ehtimalını",
+    "Öyrənmə sürətini",
+    "Şəbəkənin ölçüsünü"
+   ]
+  },
+  "diffusion": {
+   "steps": [
+    [
+     "Verilənlər",
+     "Model bu verilənlərin oxşarlarını yaratmağı öyrənəcək."
+    ],
+    [
+     "Küy əlavə et",
+     "İrəli prosesdə forma küyün içində yox olur."
+    ],
+    [
+     "Küyü götür",
+     "Geri prosesdə küy addım-addım təmizlənir."
+    ],
+    [
+     "Nəticə",
+     "Küydən forma. Kiçik şəkilləri də sına."
+    ]
+   ],
+   "q": "Diffuziya modelinin hansı hissəsi öyrənilir?",
+   "options": [
+    "İrəli proses",
+    "Küy təmizləyici",
+    "Küy planı",
+    "Təsadüfi başlanğıc"
+   ]
+  }
+ }
+}

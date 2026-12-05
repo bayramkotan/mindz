@@ -1,248 +1,1836 @@
-{"ui": {
-"app_tagline": "人工智能，一步一步",
-"ch_ml": "机器学习", "ch_dl": "深度学习", "ch_nlp": "自然语言处理", "ch_transformer": "TRANSFORMER · 大模型",
-"ch_rl": "强化学习", "ch_gen": "生成模型",
-"mch_ml": "机器学习", "mch_dl": "深度学习", "mch_nlp": "自然语言处理", "mch_transformer": "Transformer · 大模型",
-"mch_rl": "强化学习", "mch_gen": "生成模型",
-"linreg": "线性回归", "linreg_sub": "用梯度下降学习",
-"kmeans": "K 均值", "kmeans_sub": "给无标签数据分组",
-"mlp": "神经网络", "mlp_sub": "隐藏层画出边界",
-"tokens": "分词", "tokens_sub": "BPE · 把文本切成片段",
-"attention": "自注意力", "attention_sub": "词与词互相关注",
-"sampling": "下一个词", "sampling_sub": "温度 · top-k · 采样",
-"logreg": "逻辑回归", "logreg_sub": "一个神经元、一条直线和 sigmoid",
-"overfit": "过拟合", "overfit_sub": "训练误差与验证误差",
-"knn": "k 近邻", "knn_sub": "邻居投票",
-"tree": "决策树", "tree_sub": "用基尼系数逐步划分",
-"conv": "卷积", "conv_sub": "滤波器在图像上滑动",
-"embed": "词向量", "embed_sub": "一起出现的词",
-"block": "Transformer 块", "block_sub": "多头注意力 + FFN",
-"learnattn": "注意力在学习", "learnattn_sub": "训练出 W_Q 和 W_K",
-"beam": "束搜索", "beam_sub": "对比贪心选择",
-"qlearn": "Q 学习", "qlearn_sub": "智能体找到路径",
-"diffusion": "扩散", "diffusion_sub": "从噪声生成数据",
-"params": "设置",
-"p_lr": "学习率 η", "p_steps": "步数", "p_noise": "噪声", "p_seed": "随机种子", "p_k": "簇数 k",
-"p_blobs": "真实组数", "p_dataset": "数据", "p_hidden": "隐藏神经元", "p_text": "文本", "p_merges": "合并次数",
-"p_sentence": "句子", "p_causal": "因果掩码（像 GPT）", "p_start": "第一个词", "p_temperature": "温度 T",
-"p_top_k": "Top-k", "p_length": "长度", "p_lam": "正则化 λ", "p_image": "图像", "p_kernel": "滤波器",
-"p_word": "词", "p_width": "束宽 B", "p_epsilon": "探索率 ε", "p_shape": "数据", "p_method": "方法",
-"p_top_p": "Top-p", "p_depth": "最大深度",
-"topk_off": "关闭",
-"ds_xor": "XOR · 四个角", "ds_circle": "圆", "ds_moons": "双月", "ds_spiral": "螺旋", "ds_blobs": "三组",
-"img_smile": "笑脸", "img_house": "房子", "img_seven": "数字七", "img_cross": "叉",
-"k_vertical": "竖直边缘", "k_horizontal": "水平边缘", "k_diagonal": "对角边缘", "k_blur": "模糊",
-"k_sharpen": "锐化", "shape_spiral": "螺旋", "shape_ring": "圆环", "shape_moons": "双月", "shape_images": "小图像",
-"m_sample": "采样", "m_greedy": "贪心（argmax）",
-"text_hint": "输入你的文本，按回车", "sentence_hint": "输入你的句子，按回车",
-"presets": "示例", "apply": "应用", "concepts": "概念", "now": "当前", "formula": "运算",
-"explain": "解释", "level_simple": "简单", "level_detail": "详细", "level_math": "数学",
-"tab_explain": "解释", "tab_lesson": "课程", "related": "相关概念", "more": "更多 →",
-"follow": "跟随当前步骤", "click_hint": "可以点击图中的任何元素", "step": "步骤", "speed": "速度",
-"lesson_go": "在图中显示", "next": "下一步", "prev": "返回", "quiz": "问题", "check": "检查",
-"right": "正确！", "try_again": "再试一次",
-"menu_file": "文件(&F)", "menu_view": "视图(&V)", "menu_play": "播放(&P)", "menu_topic": "主题(&T)", "menu_learn": "学习(&L)",
-"menu_help": "帮助(&H)", "settings": "设置…", "quit": "退出", "theme": "主题外观", "language": "语言",
-"show_left": "显示左侧面板", "show_right": "显示右侧面板", "play_pause": "播放 / 暂停",
-"step_fwd": "前进一步", "step_back": "后退一步", "to_start": "回到开头", "to_end": "跳到结尾",
-"faster": "加快", "slower": "减慢", "loop": "循环", "lesson": "本主题的课程",
-"reset_params": "重置设置", "shortcuts": "快捷键", "check_updates": "检查更新…",
-"about": "关于 mindz", "theme_mint": "薄荷", "theme_night": "夜晚", "theme_paper": "纸张", "theme_dusk": "黄昏",
-"theme_fjord": "峡湾", "theme_oled": "纯黑 OLED", "theme_sepia": "复古棕", "theme_forest": "森林",
-"theme_contrast": "高对比度", "appearance": "外观", "playback": "播放", "ui_font": "界面字体",
-"mono_font": "数字与公式字体", "ui_scale": "界面大小", "diagram_scale": "图中文字大小",
-"default_speed": "默认速度", "reset_defaults": "恢复默认", "close": "关闭",
-"shortcuts_text": "空格 — 播放 / 暂停\n← / → — 后退 / 前进一步\nHome / End — 开头 / 结尾\n+ / − — 加快 / 减慢\nL — 循环\n1 … 9 — 前九个主题\nF1 / F2 / F3 — 简单 / 详细 / 数学\nCtrl+B / Ctrl+E — 左 / 右面板\nCtrl+L — 课程\nCtrl+, — 设置\nCtrl+Q — 退出",
-"about_text": "<b>mindz {v}</b><br><br>看着人工智能思考来学习它：机器学习、神经网络、分词、注意力和语言模型，真实计算，一步一步。<br><br>© 2026 Bayram Kotan · MIT 许可证<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
-"upd_checking": "正在检查更新…", "upd_fail": "无法检查：{err}",
-"upd_new": "有新版本：{new}（已安装：{cur}）。<br><br>更新方法：<code>pip install -U mindz</code>",
-"upd_latest": "你已是最新版本（{v}）。",
-"guessed": "推测", "loss": "损失", "accuracy": "准确率", "epoch": "轮次", "iteration": "迭代",
-"class0": "类别 0", "class1": "类别 1", "vocab": "词表", "pairs": "最常见的配对", "words": "词",
-"text_so_far": "生成的文本", "others": "其他", "cum": "累积概率", "gd_path": "梯度下降的路径",
-"best": "最佳", "loss_surface": "损失曲面  L(w, b)", "data_line": "数据与直线", "loss_curve": "损失",
-"network": "网络", "region": "决策区域", "embedding": "嵌入 X", "matrix_q": "Q", "matrix_k": "K", "matrix_v": "V",
-"scores": "分数", "weights_a": "注意力权重", "output_o": "输出 O", "tokens_n": "个词元", "chars_n": "个字符",
-"diverged": "发散",
-"train": "训练", "validation": "验证", "truth": "真实曲线", "error_vs_degree": "误差 · 多项式次数",
-"degree": "次数", "nearest": "最近邻", "votes": "票数", "gini_scan": "基尼扫描", "tree_panel": "树",
-"input_image": "输入图像 X", "filter": "滤波器", "feature_map": "特征图",
-"conv_note": "同一个 3×3 滤波器用于图像的每个位置；网络学习这些滤波器。CNN 把这样的层叠起来：边缘 → 形状 → 物体。详细的 CNN 请看 neurz 应用。",
-"corpus_title": "文本", "cooc": "共现计数", "word_map": "词地图（二维）",
-"heads": "三个注意力头", "head_who": "谁 / 什么", "head_belongs": "属于", "head_pos": "位置",
-"block_flow": "块的内部", "one_example": "一个例子",
-"qk_note": "行：查询类型 · 列：键类型。如果对角线亮起，说明模型自己学会了“找相同类型”的规则。",
-"learnattn_note": "没有写任何规则：W_Q 和 W_K 随机开始，仅凭正确答案通过梯度下降学会。大语言模型中的每个注意力头都是这样训练的。",
-"beam_tree": "搜索树", "beam_vs_greedy": "结果", "greedy_label": "贪心",
-"agent_step": "智能体的一步", "state": "状态 s", "action": "动作 a", "reward": "奖励 r",
-"next_state": "新状态 s'", "explore": "探索", "exploit": "利用",
-"ql_note": "格子里的四个数是向各方向走的价值 Q(s, a)；颜色表示最好的。智能体以 ε = {eps} 的概率随机走，否则走已知的最佳动作。奖励在目标和陷阱处，其价值向后传播。",
-"returns": "每回合回报", "episode_axis": "回合（10 回合平均）", "samples": "生成的样本",
-"training_data": "训练数据", "noise_schedule": "噪声计划", "signal": "信号", "noise_word": "噪声",
-"diff_note_fwd": "前向过程不需要学习：一步步给数据加高斯噪声，直到只剩噪声。模型的任务是学会把它逆转。",
-"diff_note_rev": "反向过程从纯噪声开始。每一步去噪器预测 x̂₀（橙色），再算出稍干净一些的 x_(t−1)。这里使用训练集的理想去噪器；真实模型为此训练一个神经网络。"
-},
-"phases": {
-"lr_data": ["数据", "我们有 {n} 个点，每个点是一个 x 和它的 y。目标是找到最贴合它们的<b>直线</b>，用来预测新 x 的 y。"],
-"lr_init": ["随机开始", "模型是一条直线：ŷ = w·x + b。要学两个数：斜率 <b>w</b> 和截距 <b>b</b>。我们故意从差的位置开始：w = {w}，b = {b}。"],
-"lr_predict": ["预测", "模型对每个点给出预测：ŷ = w·x + b。"],
-"lr_error": ["误差", "每个点上预测与真实的差：<b>e = ŷ − y</b>。竖线就是这些误差。"],
-"lr_loss": ["损失（MSE）", "所有误差平方的平均变成一个数：<b>L = {loss}</b>。学习就是把这个数变小。"],
-"lr_grad": ["梯度", "w 和 b 稍微变化时损失变多少？<b>∂L/∂w = {dw}</b>，<b>∂L/∂b = {db}</b>。梯度指向上坡方向。"],
-"lr_update": ["更新", "沿梯度<b>反方向</b>走一小步：w ← w − η·∂L/∂w。η = {lr}。新值：w = {w}，b = {b}。"],
-"lr_step": ["第 {k} 步", "同样的循环：预测、误差、梯度、更新。损失 <b>{loss}</b>；w = {w}，b = {b}。"],
-"lr_diverged": ["发散了！", "η = {lr} 太大：每一步都越过谷底，损失爆炸。请减小学习率。"],
-"lr_done": ["结果", "梯度下降找到 w = {w}，b = {b}。直接算出的最优解是 w = {wo}，b = {bo}。"],
-"km_data": ["无标签数据", "{n} 个点都没有标签。K 均值会自己把它们分成 <b>k = {k}</b> 组。"],
-"km_init": ["初始中心", "随机选了 {k} 个点作为中心（μ）。试试别的随机种子。"],
-"km_assign": ["第 {it} 轮 · 分配", "每个点取<b>最近</b>中心的颜色。本轮 {changed} 个点换了组。"],
-"km_update": ["第 {it} 轮 · 移动中心", "每个中心移到本组的<b>平均值</b>。J = {J}。"],
-"km_done": ["收敛", "第 {it} 轮没有点换组。最终 J = {J}。"],
-"nn_data": ["两个类别", "{n} 个两种颜色的点。没有<b>一条直线</b>能分开它们，所以需要带隐藏层的网络。"],
-"nn_init": ["随机权重", "网络有 {h} 个隐藏神经元。所有权重都是随机的。"],
-"nn_input": ["一个例子：输入", "跟踪一个点：x = ({x1}, {x2})，正确答案 y = {yv}。"],
-"nn_hidden": ["隐藏层：加权和", "每个隐藏神经元把输入乘以自己的权重相加，再加偏置：z = W₁·x + b₁。"],
-"nn_act": ["激活：tanh", "每个 z 经过 tanh 被压到 −1 到 1 之间。没有这个<b>非线性</b>步骤，网络只能画直线。"],
-"nn_out": ["输出神经元", "隐藏输出加权求和，sigmoid 把它变成概率：ŷ = {o}。"],
-"nn_loss": ["损失：交叉熵", "答案错得有多厉害：L = {loss}。"],
-"nn_backward": ["反向传播", "误差从输出<b>反向</b>流到输入；链式法则算出每个权重的责任。"],
-"nn_update": ["一步学习", "每个权重沿自己梯度的反方向走了一小步（η = {lr}）。"],
-"nn_epoch": ["第 {ep} 轮", "网络已看过数据 {ep} 次。损失 <b>{loss}</b>，准确率 <b>{acc}%</b>。"],
-"nn_done": ["学会了", "准确率 {acc}%。细线是 {h} 个隐藏神经元各自的直线；输出把它们组合成弯曲的边界。"],
-"tk_text": ["原始文本", "文本有 {n} 个词。语言模型先把它切成编号的<b>词元</b>。"],
-"tk_split": ["拆成字符", "每个词被拆成字符；▁ 表示词的开头。初始词表：{nv} 个词元。"],
-"tk_count": ["第 {m} 次合并 · 计数", "统计每对相邻词元出现的次数。最常见的胜出：<b>{a}{b}</b>（{bc} 次）。"],
-"tk_merge": ["第 {m} 次合并 · {ab}", "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>。这一对变成一个词元并加入词表。"],
-"tk_done": ["词元编号", "{chars} 个字符变成 {ntok} 个词元。真实模型的词表有 3 万到 20 万个词元。"],
-"at_embed": ["嵌入", "{n} 个词各自变成一个向量。最后两维表示词的<b>位置</b>。"],
-"at_q": ["查询（Q）", "每个词乘以 W_Q 变成一个<b>问题</b>：“我在找什么？”"],
-"at_k": ["键（K）", "每个词乘以 W_K 变成一个<b>标签</b>：“我是什么？”"],
-"at_v": ["值（V）", "每个词乘以 W_V 变成它的<b>内容</b>。"],
-"at_score": ["“{w}”的分数", "“{w}”的问题与每个词的键做点积。"],
-"at_softmax": ["“{w}” · softmax", "softmax 得到和为 1 的权重。“{w}”最关注 <b>“{top}”</b>（{p}%）。"],
-"at_mix": ["“{w}” · 新含义", "“{w}”的输出是所有值向量的加权和，主要来自“{top}”。"],
-"at_done": ["注意力图", "每一行显示一个词在看哪里。"],
-"sp_start": ["语言模型", "这个小模型统计了哪个词跟在哪个词后面（{nv} 个词）。现在从“{w}”开始写。"],
-"sp_logits": ["第 {n} 个词 · logits", "每个可能跟在“{prev}”后面的词都有一个分数（logit）。"],
-"sp_temp": ["温度 T = {T}", "logits 除以 T。T 小，模型更确定；T 大，出现意外的词。"],
-"sp_softmax": ["概率", "最可能的词是“{top}”（{pp}%）；列表外的合计 {rest}%。"],
-"sp_topk": ["Top-{k}", "只保留最可能的 {k} 个词，重新归一化。"],
-"sp_sample": ["掷骰子", "抽一个 0 到 1 的随机数：u = {u}。u 落在累积条上的位置就是所选词：<b>“{w}”</b>（{pw}%）。"],
-"sp_append": ["追加", "“{w}”被加入文本。语言模型一次写<b>一个词元</b>。"],
-"sp_done": ["生成的文本", "T = {T} 时生成的文本。"],
-"sp_topp": ["Top-p = {P}", "按从大到小累加概率；保留总和达到 {P} 的最小集合（{nk} 个词）。"],
-"sp_greedy": ["贪心选择", "不掷骰子：直接取最可能的词“{w}”（{pw}%）。"],
-"lg_data": ["两个类别", "{n} 个点，两个类别。这次一条直线可能就够了：这正是<b>逻辑回归</b>。"],
-"lg_init": ["一个神经元，一条直线", "模型：z = w₁x₁ + w₂x₂ + b，然后 p = σ(z)。z = 0 是一条直线；w 垂直于它。"],
-"lg_z": ["一个点：z", "相当于点到直线的有符号距离：z = {z}。"],
-"lg_sigmoid": ["Sigmoid", "σ(z) 把任何数压到 0…1：p = {p}。正确答案 y = {yv}。"],
-"lg_loss": ["损失", "交叉熵 L = {loss}。"],
-"lg_grad": ["梯度", "梯度很简单：(p − y)·x 的平均值。"],
-"lg_update": ["更新", "w 和 b 沿梯度反方向走了一步（η = {lr}）。"],
-"lg_epoch": ["第 {ep} 轮", "损失 {loss}，准确率 {acc}%。"],
-"lg_done": ["结果", "准确率 {acc}%。一个神经元只能画一条直线；圆形需要隐藏层。"],
-"of_data": ["训练与验证", "用蓝点训练；橙色方块是<b>验证</b>数据。"],
-"of_fit": ["{d} 次多项式", "训练误差 {et}，验证误差 {ev}。真正重要的是验证误差。"],
-"of_done": ["最佳次数：{best}", "验证误差在 {best} 次时最小（MSE {ev}）。λ = {lam}。"],
-"kn_data": ["带标签的点", "{n} 个点及其类别。k-NN 只是把数据存起来。k = {k}。"],
-"kn_query": ["新点 {qn}", "星形是类别未知的新点。"],
-"kn_dist": ["距离", "计算新点到每个训练点的欧氏距离。"],
-"kn_nearest": ["最近的 {k} 个", "选出最近的 {k} 个点；圆圈包住它们（半径 {r}）。"],
-"kn_vote": ["投票", "邻居们投票（{votes}）。多数获胜：类别 {c}。"],
-"kn_map": ["整个平面", "同样的规则应用到每个位置，k = {k}。"],
-"kn_done": ["k 的影响", "训练准确率 {tr}%，留一法 {lo}%。"],
-"tr_data": ["混合的盒子", "所有点都在一个盒子里。基尼不纯度 {g}。"],
-"tr_scan": ["节点 {nid} · 扫描", "试了每个阈值。最好的是：<b>{feat} ≤ {thr}</b>（基尼 {g0} → {g}）。"],
-"tr_split": ["划分：{feat} ≤ {thr}", "盒子被分成两半；基尼下降了 {gain}。"],
-"tr_done": ["这棵树", "{leaves} 个叶子，深度最多 {depth}，准确率 {acc}%。"],
-"cv_image": ["图像", "图像是一个数字网格：这里是 10×10 像素。"],
-"cv_kernel": ["滤波器", "一个 3×3 滤波器：{kernel}。"],
-"cv_slide": ["滑动 · y[0,{c}]", "重叠的数字相乘再相加：y = {v}。"],
-"cv_row": ["第 {row} 行", "整行都一样计算。"],
-"cv_relu": ["ReLU", "负值变成零（{neg} 个格子）。"],
-"cv_pool": ["最大池化", "每个 2×2 块保留最大值。"],
-"cv_done": ["一层 CNN", "{a} 个像素 → {b} 个数。"],
-"em_corpus": ["文本", "{n} 个句子，{nv} 个不同的词。通过一个词的“邻居”认识它。"],
-"em_window": ["窗口：“{w}”", "统计“{w}”前后 ±2 的邻居：{ctx}。"],
-"em_counts": ["计数表", "每对词靠近出现的次数。"],
-"em_ppmi": ["PPMI", "“比偶然多出几倍？”"],
-"em_svd": ["降到地图上", "SVD 压缩这张表：每个词变成一个短向量。"],
-"em_near": ["谁接近“{word}”？", "余弦相似度：最接近的是 {n1}、{n2}、{n3}。"],
-"em_done": ["词向量", "在大规模文本上会出现“国王 − 男人 + 女人 ≈ 女王”这样的关系。"],
-"bl_input": ["输入", "{n} 个词，每个是 8 个数的向量。"],
-"bl_head": ["第 {h} 个头", "这个头有自己的 W_Q、W_K。例子：{ex}。"],
-"bl_concat": ["拼接各头", "三个头的输出并排：每个词 12 个数。"],
-"bl_proj": ["W_O", "一个矩阵把 12 个数变回 8 个。"],
-"bl_res1": ["残差连接", "注意力输出<b>加</b>到输入上：X + MHA(X)。"],
-"bl_norm1": ["层归一化", "每一行被缩放为均值 0、标准差 1。"],
-"bl_ffn1": ["前馈网络（1）", "每个词单独：8 → 16 再 ReLU（{alive}% 激活）。"],
-"bl_ffn2": ["前馈网络（2）", "再从 16 → 8。"],
-"bl_res2": ["再次残差", "FFN 的输出也加上去。"],
-"bl_norm2": ["归一化", "最后一次层归一化。"],
-"bl_done": ["一个块完成", "注意力 + FFN，加上残差和归一化。"],
-"la_task": ["任务", "要找与查询<b>相同形状</b>的那个值。{n} 个例子。"],
-"la_init": ["随机开始", "W_Q 和 W_K 是随机的。"],
-"la_forward": ["前向计算", "预测 ŷ = {pred}，正确答案 {yv}。"],
-"la_backward": ["反向传播", "误差（L = {loss}）穿过 softmax 一直传到 W_Q 和 W_K。"],
-"la_epoch": ["第 {ep} 轮", "损失 {loss}，准确率 {acc}%。"],
-"la_done": ["学会了", "准确率 {acc}%。对角线减去其余：{diag}。"],
-"bm_start": ["两种方法", "贪心每步取最可能的词；束搜索同时保留最好的 B 条路径（B = {B}）。"],
-"bm_expand": ["第 {step} 步 · 扩展", "每条路径都加上了可能的后续（{n} 个候选）。"],
-"bm_prune": ["第 {step} 步 · 剪枝", "保留最好的 B 条。目前最好：“{best}”（{bs}）。"],
-"bm_done": ["比较", "束搜索：“{best}”（{bs}）。贪心：“{gtext}”（{gsc}）。"],
-"ql_world": ["网格世界", "智能体从左下角出发。目标 +1，陷阱 −1，每步 −0.04。"],
-"ql_step": ["一步：{a}", "在 {s}，智能体走 {a}（{kind}），得到 {r}，到达 {s2}。Q(s, a) = {q}。"],
-"ql_episode": ["第 {ep} 回合", "本回合回报：{ret}。"],
-"ql_done": ["策略", "每格取最大的 Q 就得到策略：{steps} 步到达目标。"],
-"df_data": ["训练数据", "{n} 个例子。"],
-"df_forward": ["前向 · t = {tt}", "加入噪声：x_t = {s}·x₀ + {nz}·ε。"],
-"df_noise": ["纯噪声", "t = {tt} 时只剩噪声。现在从 {m} 个新的随机点开始反向。"],
-"df_reverse": ["反向 · t = {a} → {b}", "去噪器预测干净的数据，样本逐渐清晰。"],
-"df_done": ["生成完成", "从噪声中出现了形状。理想去噪器会原样还原训练样本（记忆）。"]
-},
-"concepts": {
-"ai": {"title": "人工智能"}, "machine_learning": {"title": "机器学习"}, "dataset": {"title": "数据集"},
-"model_line": {"title": "模型：一条直线"}, "parameters": {"title": "参数"}, "prediction": {"title": "预测（ŷ）"},
-"residual": {"title": "误差（残差）"}, "mse": {"title": "损失：均方误差"},
-"loss_surface": {"title": "损失曲面"}, "gradient": {"title": "梯度"}, "gradient_descent": {"title": "梯度下降"},
-"learning_rate": {"title": "学习率（η）"}, "update": {"title": "更新"}, "convergence": {"title": "收敛"},
-"clustering": {"title": "聚类"}, "centroid": {"title": "簇中心（μ）"}, "assignment": {"title": "分配步骤"},
-"centroid_update": {"title": "更新步骤"}, "inertia": {"title": "距离平方和（J）"},
-"convergence_km": {"title": "收敛"}, "k_choice": {"title": "选择 k"}, "deep_learning": {"title": "深度学习"},
-"classification": {"title": "分类"}, "weights": {"title": "权重"}, "input_layer": {"title": "输入层"},
-"neuron": {"title": "神经元"}, "activation": {"title": "激活函数"}, "output_neuron": {"title": "输出神经元"},
-"cross_entropy": {"title": "交叉熵"}, "backprop": {"title": "反向传播"}, "epoch": {"title": "轮次"},
-"decision_boundary": {"title": "决策边界"}, "hidden_lines": {"title": "每个神经元是一条直线"},
-"corpus": {"title": "文本（语料）"}, "tokenization": {"title": "分词"}, "characters": {"title": "字符与 ▁"},
-"pair_count": {"title": "统计配对"}, "merge": {"title": "合并"}, "vocabulary": {"title": "词表"},
-"subword": {"title": "子词"}, "token_id": {"title": "词元编号"}, "transformer": {"title": "Transformer"},
-"embedding": {"title": "嵌入"}, "positional": {"title": "位置编码"}, "query": {"title": "查询（Q）"},
-"key": {"title": "键（K）"}, "value": {"title": "值（V）"}, "attention_scores": {"title": "注意力分数"},
-"attention_weights": {"title": "注意力权重"}, "attention_mix": {"title": "加权和"},
-"self_attention": {"title": "自注意力"}, "causal_mask": {"title": "因果掩码"}, "multi_head": {"title": "多头注意力"},
-"language_model": {"title": "语言模型"}, "logits": {"title": "Logits"}, "temperature": {"title": "温度（T）"},
-"softmax": {"title": "Softmax"}, "top_k": {"title": "Top-k"}, "sampling": {"title": "采样"},
-"autoregressive": {"title": "自回归生成"}, "generation": {"title": "生成的文本"},
-"logistic_regression": {"title": "逻辑回归"}, "sigmoid": {"title": "Sigmoid"},
-"train_val": {"title": "训练与验证数据"}, "model_capacity": {"title": "模型容量"},
-"underfitting": {"title": "欠拟合"}, "overfitting": {"title": "过拟合"}, "regularization": {"title": "正则化（λ）"},
-"knn": {"title": "k 近邻"}, "distance": {"title": "距离"}, "neighbours": {"title": "最近的 k 个邻居"},
-"vote": {"title": "投票"}, "k_tradeoff": {"title": "选择 k"}, "decision_tree": {"title": "决策树"},
-"gini": {"title": "基尼不纯度"}, "split": {"title": "划分"}, "leaf": {"title": "叶子"}, "tree_depth": {"title": "树的深度"},
-"image_pixels": {"title": "图像就是数字"}, "filter": {"title": "滤波器（卷积核）"}, "convolution": {"title": "卷积"},
-"feature_map": {"title": "特征图"}, "relu": {"title": "ReLU"}, "pooling": {"title": "池化"},
-"cnn": {"title": "卷积神经网络（CNN）"}, "distributional": {"title": "分布式语义"},
-"context_window": {"title": "上下文窗口"}, "cooccurrence": {"title": "共现计数"}, "ppmi": {"title": "PPMI"},
-"svd": {"title": "用 SVD 压缩"}, "cosine": {"title": "余弦相似度"}, "word_vectors": {"title": "词向量"},
-"transformer_block": {"title": "Transformer 块"}, "concat_heads": {"title": "拼接各头"},
-"output_projection": {"title": "输出投影 W_O"}, "residual_conn": {"title": "残差连接"},
-"layer_norm": {"title": "层归一化"}, "ffn": {"title": "前馈网络（FFN）"},
-"learned_attention": {"title": "学出来的注意力"}, "query_key_match": {"title": "查询–键匹配表"},
-"greedy": {"title": "贪心解码"}, "beam_search": {"title": "束搜索"}, "beam_expand": {"title": "扩展"},
-"beam_prune": {"title": "剪枝"}, "top_p": {"title": "Top-p（核采样）"}, "reinforcement": {"title": "强化学习"},
-"agent": {"title": "智能体"}, "reward": {"title": "奖励"}, "q_value": {"title": "Q 值"},
-"epsilon_greedy": {"title": "ε-贪心选择"}, "q_update": {"title": "Q 学习更新"}, "episode": {"title": "回合"},
-"policy": {"title": "策略"}, "generative": {"title": "生成模型"}, "forward_diffusion": {"title": "前向过程"},
-"noise_schedule": {"title": "噪声计划"}, "reverse_diffusion": {"title": "反向过程"}, "denoiser": {"title": "去噪器"},
-"memorization": {"title": "记忆与泛化"}
-}}
+{
+ "ui": {
+  "app_tagline": "人工智能，一步一步",
+  "ch_ml": "机器学习",
+  "ch_dl": "深度学习",
+  "ch_nlp": "自然语言处理",
+  "ch_transformer": "TRANSFORMER · 大模型",
+  "ch_rl": "强化学习",
+  "ch_gen": "生成模型",
+  "mch_ml": "机器学习",
+  "mch_dl": "深度学习",
+  "mch_nlp": "自然语言处理",
+  "mch_transformer": "Transformer · 大模型",
+  "mch_rl": "强化学习",
+  "mch_gen": "生成模型",
+  "linreg": "线性回归",
+  "linreg_sub": "用梯度下降学习",
+  "kmeans": "K 均值",
+  "kmeans_sub": "给无标签数据分组",
+  "mlp": "神经网络",
+  "mlp_sub": "隐藏层画出边界",
+  "tokens": "分词",
+  "tokens_sub": "BPE · 把文本切成片段",
+  "attention": "自注意力",
+  "attention_sub": "词与词互相关注",
+  "sampling": "下一个词",
+  "sampling_sub": "温度 · top-k · 采样",
+  "logreg": "逻辑回归",
+  "logreg_sub": "一个神经元、一条直线和 sigmoid",
+  "overfit": "过拟合",
+  "overfit_sub": "训练误差与验证误差",
+  "knn": "k 近邻",
+  "knn_sub": "邻居投票",
+  "tree": "决策树",
+  "tree_sub": "用基尼系数逐步划分",
+  "conv": "卷积",
+  "conv_sub": "滤波器在图像上滑动",
+  "embed": "词向量",
+  "embed_sub": "一起出现的词",
+  "block": "Transformer 块",
+  "block_sub": "多头注意力 + FFN",
+  "learnattn": "注意力在学习",
+  "learnattn_sub": "训练出 W_Q 和 W_K",
+  "beam": "束搜索",
+  "beam_sub": "对比贪心选择",
+  "qlearn": "Q 学习",
+  "qlearn_sub": "智能体找到路径",
+  "diffusion": "扩散",
+  "diffusion_sub": "从噪声生成数据",
+  "params": "设置",
+  "p_lr": "学习率 η",
+  "p_steps": "步数",
+  "p_noise": "噪声",
+  "p_seed": "随机种子",
+  "p_k": "簇数 k",
+  "p_blobs": "真实组数",
+  "p_dataset": "数据",
+  "p_hidden": "隐藏神经元",
+  "p_text": "文本",
+  "p_merges": "合并次数",
+  "p_sentence": "句子",
+  "p_causal": "因果掩码（像 GPT）",
+  "p_start": "第一个词",
+  "p_temperature": "温度 T",
+  "p_top_k": "Top-k",
+  "p_length": "长度",
+  "p_lam": "正则化 λ",
+  "p_image": "图像",
+  "p_kernel": "滤波器",
+  "p_word": "词",
+  "p_width": "束宽 B",
+  "p_epsilon": "探索率 ε",
+  "p_shape": "数据",
+  "p_method": "方法",
+  "p_top_p": "Top-p",
+  "p_depth": "最大深度",
+  "topk_off": "关闭",
+  "ds_xor": "XOR · 四个角",
+  "ds_circle": "圆",
+  "ds_moons": "双月",
+  "ds_spiral": "螺旋",
+  "ds_blobs": "三组",
+  "img_smile": "笑脸",
+  "img_house": "房子",
+  "img_seven": "数字七",
+  "img_cross": "叉",
+  "k_vertical": "竖直边缘",
+  "k_horizontal": "水平边缘",
+  "k_diagonal": "对角边缘",
+  "k_blur": "模糊",
+  "k_sharpen": "锐化",
+  "shape_spiral": "螺旋",
+  "shape_ring": "圆环",
+  "shape_moons": "双月",
+  "shape_images": "小图像",
+  "m_sample": "采样",
+  "m_greedy": "贪心（argmax）",
+  "text_hint": "输入你的文本，按回车",
+  "sentence_hint": "输入你的句子，按回车",
+  "presets": "示例",
+  "apply": "应用",
+  "concepts": "概念",
+  "now": "当前",
+  "formula": "运算",
+  "explain": "解释",
+  "level_simple": "简单",
+  "level_detail": "详细",
+  "level_math": "数学",
+  "tab_explain": "解释",
+  "tab_lesson": "课程",
+  "related": "相关概念",
+  "more": "更多 →",
+  "follow": "跟随当前步骤",
+  "click_hint": "可以点击图中的任何元素",
+  "step": "步骤",
+  "speed": "速度",
+  "lesson_go": "在图中显示",
+  "next": "下一步",
+  "prev": "返回",
+  "quiz": "问题",
+  "check": "检查",
+  "right": "正确！",
+  "try_again": "再试一次",
+  "menu_file": "文件(&F)",
+  "menu_view": "视图(&V)",
+  "menu_play": "播放(&P)",
+  "menu_topic": "主题(&T)",
+  "menu_learn": "学习(&L)",
+  "menu_help": "帮助(&H)",
+  "settings": "设置…",
+  "quit": "退出",
+  "theme": "主题外观",
+  "language": "语言",
+  "show_left": "显示左侧面板",
+  "show_right": "显示右侧面板",
+  "play_pause": "播放 / 暂停",
+  "step_fwd": "前进一步",
+  "step_back": "后退一步",
+  "to_start": "回到开头",
+  "to_end": "跳到结尾",
+  "faster": "加快",
+  "slower": "减慢",
+  "loop": "循环",
+  "lesson": "本主题的课程",
+  "reset_params": "重置设置",
+  "shortcuts": "快捷键",
+  "check_updates": "检查更新…",
+  "about": "关于 mindz",
+  "theme_mint": "薄荷",
+  "theme_night": "夜晚",
+  "theme_paper": "纸张",
+  "theme_dusk": "黄昏",
+  "theme_fjord": "峡湾",
+  "theme_oled": "纯黑 OLED",
+  "theme_sepia": "复古棕",
+  "theme_forest": "森林",
+  "theme_contrast": "高对比度",
+  "appearance": "外观",
+  "playback": "播放",
+  "ui_font": "界面字体",
+  "mono_font": "数字与公式字体",
+  "ui_scale": "界面大小",
+  "diagram_scale": "图中文字大小",
+  "default_speed": "默认速度",
+  "reset_defaults": "恢复默认",
+  "close": "关闭",
+  "shortcuts_text": "空格 — 播放 / 暂停\n← / → — 后退 / 前进一步\nHome / End — 开头 / 结尾\n+ / − — 加快 / 减慢\nL — 循环\n1 … 9 — 前九个主题\nF1 / F2 / F3 — 简单 / 详细 / 数学\nCtrl+B / Ctrl+E — 左 / 右面板\nCtrl+L — 课程\nCtrl+, — 设置\nCtrl+Q — 退出",
+  "about_text": "<b>mindz {v}</b><br><br>看着人工智能思考来学习它：机器学习、神经网络、分词、注意力和语言模型，真实计算，一步一步。<br><br>© 2026 Bayram Kotan · MIT 许可证<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
+  "upd_checking": "正在检查更新…",
+  "upd_fail": "无法检查：{err}",
+  "upd_new": "有新版本：{new}（已安装：{cur}）。<br><br>更新方法：<code>pip install -U mindz</code>",
+  "upd_latest": "你已是最新版本（{v}）。",
+  "guessed": "推测",
+  "loss": "损失",
+  "accuracy": "准确率",
+  "epoch": "轮次",
+  "iteration": "迭代",
+  "class0": "类别 0",
+  "class1": "类别 1",
+  "vocab": "词表",
+  "pairs": "最常见的配对",
+  "words": "词",
+  "text_so_far": "生成的文本",
+  "others": "其他",
+  "cum": "累积概率",
+  "gd_path": "梯度下降的路径",
+  "best": "最佳",
+  "loss_surface": "损失曲面  L(w, b)",
+  "data_line": "数据与直线",
+  "loss_curve": "损失",
+  "network": "网络",
+  "region": "决策区域",
+  "embedding": "嵌入 X",
+  "matrix_q": "Q",
+  "matrix_k": "K",
+  "matrix_v": "V",
+  "scores": "分数",
+  "weights_a": "注意力权重",
+  "output_o": "输出 O",
+  "tokens_n": "个词元",
+  "chars_n": "个字符",
+  "diverged": "发散",
+  "train": "训练",
+  "validation": "验证",
+  "truth": "真实曲线",
+  "error_vs_degree": "误差 · 多项式次数",
+  "degree": "次数",
+  "nearest": "最近邻",
+  "votes": "票数",
+  "gini_scan": "基尼扫描",
+  "tree_panel": "树",
+  "input_image": "输入图像 X",
+  "filter": "滤波器",
+  "feature_map": "特征图",
+  "conv_note": "同一个 3×3 滤波器用于图像的每个位置；网络学习这些滤波器。CNN 把这样的层叠起来：边缘 → 形状 → 物体。详细的 CNN 请看 neurz 应用。",
+  "corpus_title": "文本",
+  "cooc": "共现计数",
+  "word_map": "词地图（二维）",
+  "heads": "三个注意力头",
+  "head_who": "谁 / 什么",
+  "head_belongs": "属于",
+  "head_pos": "位置",
+  "block_flow": "块的内部",
+  "one_example": "一个例子",
+  "qk_note": "行：查询类型 · 列：键类型。如果对角线亮起，说明模型自己学会了“找相同类型”的规则。",
+  "learnattn_note": "没有写任何规则：W_Q 和 W_K 随机开始，仅凭正确答案通过梯度下降学会。大语言模型中的每个注意力头都是这样训练的。",
+  "beam_tree": "搜索树",
+  "beam_vs_greedy": "结果",
+  "greedy_label": "贪心",
+  "agent_step": "智能体的一步",
+  "state": "状态 s",
+  "action": "动作 a",
+  "reward": "奖励 r",
+  "next_state": "新状态 s'",
+  "explore": "探索",
+  "exploit": "利用",
+  "ql_note": "格子里的四个数是向各方向走的价值 Q(s, a)；颜色表示最好的。智能体以 ε = {eps} 的概率随机走，否则走已知的最佳动作。奖励在目标和陷阱处，其价值向后传播。",
+  "returns": "每回合回报",
+  "episode_axis": "回合（10 回合平均）",
+  "samples": "生成的样本",
+  "training_data": "训练数据",
+  "noise_schedule": "噪声计划",
+  "signal": "信号",
+  "noise_word": "噪声",
+  "diff_note_fwd": "前向过程不需要学习：一步步给数据加高斯噪声，直到只剩噪声。模型的任务是学会把它逆转。",
+  "diff_note_rev": "反向过程从纯噪声开始。每一步去噪器预测 x̂₀（橙色），再算出稍干净一些的 x_(t−1)。这里使用训练集的理想去噪器；真实模型为此训练一个神经网络。"
+ },
+ "phases": {
+  "lr_data": [
+   "数据",
+   "我们有 {n} 个点，每个点是一个 x 和它的 y。目标是找到最贴合它们的<b>直线</b>，用来预测新 x 的 y。"
+  ],
+  "lr_init": [
+   "随机开始",
+   "模型是一条直线：ŷ = w·x + b。要学两个数：斜率 <b>w</b> 和截距 <b>b</b>。我们故意从差的位置开始：w = {w}，b = {b}。"
+  ],
+  "lr_predict": [
+   "预测",
+   "模型对每个点给出预测：ŷ = w·x + b。"
+  ],
+  "lr_error": [
+   "误差",
+   "每个点上预测与真实的差：<b>e = ŷ − y</b>。竖线就是这些误差。"
+  ],
+  "lr_loss": [
+   "损失（MSE）",
+   "所有误差平方的平均变成一个数：<b>L = {loss}</b>。学习就是把这个数变小。"
+  ],
+  "lr_grad": [
+   "梯度",
+   "w 和 b 稍微变化时损失变多少？<b>∂L/∂w = {dw}</b>，<b>∂L/∂b = {db}</b>。梯度指向上坡方向。"
+  ],
+  "lr_update": [
+   "更新",
+   "沿梯度<b>反方向</b>走一小步：w ← w − η·∂L/∂w。η = {lr}。新值：w = {w}，b = {b}。"
+  ],
+  "lr_step": [
+   "第 {k} 步",
+   "同样的循环：预测、误差、梯度、更新。损失 <b>{loss}</b>；w = {w}，b = {b}。"
+  ],
+  "lr_diverged": [
+   "发散了！",
+   "η = {lr} 太大：每一步都越过谷底，损失爆炸。请减小学习率。"
+  ],
+  "lr_done": [
+   "结果",
+   "梯度下降找到 w = {w}，b = {b}。直接算出的最优解是 w = {wo}，b = {bo}。"
+  ],
+  "km_data": [
+   "无标签数据",
+   "{n} 个点都没有标签。K 均值会自己把它们分成 <b>k = {k}</b> 组。"
+  ],
+  "km_init": [
+   "初始中心",
+   "随机选了 {k} 个点作为中心（μ）。试试别的随机种子。"
+  ],
+  "km_assign": [
+   "第 {it} 轮 · 分配",
+   "每个点取<b>最近</b>中心的颜色。本轮 {changed} 个点换了组。"
+  ],
+  "km_update": [
+   "第 {it} 轮 · 移动中心",
+   "每个中心移到本组的<b>平均值</b>。J = {J}。"
+  ],
+  "km_done": [
+   "收敛",
+   "第 {it} 轮没有点换组。最终 J = {J}。"
+  ],
+  "nn_data": [
+   "两个类别",
+   "{n} 个两种颜色的点。没有<b>一条直线</b>能分开它们，所以需要带隐藏层的网络。"
+  ],
+  "nn_init": [
+   "随机权重",
+   "网络有 {h} 个隐藏神经元。所有权重都是随机的。"
+  ],
+  "nn_input": [
+   "一个例子：输入",
+   "跟踪一个点：x = ({x1}, {x2})，正确答案 y = {yv}。"
+  ],
+  "nn_hidden": [
+   "隐藏层：加权和",
+   "每个隐藏神经元把输入乘以自己的权重相加，再加偏置：z = W₁·x + b₁。"
+  ],
+  "nn_act": [
+   "激活：tanh",
+   "每个 z 经过 tanh 被压到 −1 到 1 之间。没有这个<b>非线性</b>步骤，网络只能画直线。"
+  ],
+  "nn_out": [
+   "输出神经元",
+   "隐藏输出加权求和，sigmoid 把它变成概率：ŷ = {o}。"
+  ],
+  "nn_loss": [
+   "损失：交叉熵",
+   "答案错得有多厉害：L = {loss}。"
+  ],
+  "nn_backward": [
+   "反向传播",
+   "误差从输出<b>反向</b>流到输入；链式法则算出每个权重的责任。"
+  ],
+  "nn_update": [
+   "一步学习",
+   "每个权重沿自己梯度的反方向走了一小步（η = {lr}）。"
+  ],
+  "nn_epoch": [
+   "第 {ep} 轮",
+   "网络已看过数据 {ep} 次。损失 <b>{loss}</b>，准确率 <b>{acc}%</b>。"
+  ],
+  "nn_done": [
+   "学会了",
+   "准确率 {acc}%。细线是 {h} 个隐藏神经元各自的直线；输出把它们组合成弯曲的边界。"
+  ],
+  "tk_text": [
+   "原始文本",
+   "文本有 {n} 个词。语言模型先把它切成编号的<b>词元</b>。"
+  ],
+  "tk_split": [
+   "拆成字符",
+   "每个词被拆成字符；▁ 表示词的开头。初始词表：{nv} 个词元。"
+  ],
+  "tk_count": [
+   "第 {m} 次合并 · 计数",
+   "统计每对相邻词元出现的次数。最常见的胜出：<b>{a}{b}</b>（{bc} 次）。"
+  ],
+  "tk_merge": [
+   "第 {m} 次合并 · {ab}",
+   "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>。这一对变成一个词元并加入词表。"
+  ],
+  "tk_done": [
+   "词元编号",
+   "{chars} 个字符变成 {ntok} 个词元。真实模型的词表有 3 万到 20 万个词元。"
+  ],
+  "at_embed": [
+   "嵌入",
+   "{n} 个词各自变成一个向量。最后两维表示词的<b>位置</b>。"
+  ],
+  "at_q": [
+   "查询（Q）",
+   "每个词乘以 W_Q 变成一个<b>问题</b>：“我在找什么？”"
+  ],
+  "at_k": [
+   "键（K）",
+   "每个词乘以 W_K 变成一个<b>标签</b>：“我是什么？”"
+  ],
+  "at_v": [
+   "值（V）",
+   "每个词乘以 W_V 变成它的<b>内容</b>。"
+  ],
+  "at_score": [
+   "“{w}”的分数",
+   "“{w}”的问题与每个词的键做点积。"
+  ],
+  "at_softmax": [
+   "“{w}” · softmax",
+   "softmax 得到和为 1 的权重。“{w}”最关注 <b>“{top}”</b>（{p}%）。"
+  ],
+  "at_mix": [
+   "“{w}” · 新含义",
+   "“{w}”的输出是所有值向量的加权和，主要来自“{top}”。"
+  ],
+  "at_done": [
+   "注意力图",
+   "每一行显示一个词在看哪里。"
+  ],
+  "sp_start": [
+   "语言模型",
+   "这个小模型统计了哪个词跟在哪个词后面（{nv} 个词）。现在从“{w}”开始写。"
+  ],
+  "sp_logits": [
+   "第 {n} 个词 · logits",
+   "每个可能跟在“{prev}”后面的词都有一个分数（logit）。"
+  ],
+  "sp_temp": [
+   "温度 T = {T}",
+   "logits 除以 T。T 小，模型更确定；T 大，出现意外的词。"
+  ],
+  "sp_softmax": [
+   "概率",
+   "最可能的词是“{top}”（{pp}%）；列表外的合计 {rest}%。"
+  ],
+  "sp_topk": [
+   "Top-{k}",
+   "只保留最可能的 {k} 个词，重新归一化。"
+  ],
+  "sp_sample": [
+   "掷骰子",
+   "抽一个 0 到 1 的随机数：u = {u}。u 落在累积条上的位置就是所选词：<b>“{w}”</b>（{pw}%）。"
+  ],
+  "sp_append": [
+   "追加",
+   "“{w}”被加入文本。语言模型一次写<b>一个词元</b>。"
+  ],
+  "sp_done": [
+   "生成的文本",
+   "T = {T} 时生成的文本。"
+  ],
+  "sp_topp": [
+   "Top-p = {P}",
+   "按从大到小累加概率；保留总和达到 {P} 的最小集合（{nk} 个词）。"
+  ],
+  "sp_greedy": [
+   "贪心选择",
+   "不掷骰子：直接取最可能的词“{w}”（{pw}%）。"
+  ],
+  "lg_data": [
+   "两个类别",
+   "{n} 个点，两个类别。这次一条直线可能就够了：这正是<b>逻辑回归</b>。"
+  ],
+  "lg_init": [
+   "一个神经元，一条直线",
+   "模型：z = w₁x₁ + w₂x₂ + b，然后 p = σ(z)。z = 0 是一条直线；w 垂直于它。"
+  ],
+  "lg_z": [
+   "一个点：z",
+   "相当于点到直线的有符号距离：z = {z}。"
+  ],
+  "lg_sigmoid": [
+   "Sigmoid",
+   "σ(z) 把任何数压到 0…1：p = {p}。正确答案 y = {yv}。"
+  ],
+  "lg_loss": [
+   "损失",
+   "交叉熵 L = {loss}。"
+  ],
+  "lg_grad": [
+   "梯度",
+   "梯度很简单：(p − y)·x 的平均值。"
+  ],
+  "lg_update": [
+   "更新",
+   "w 和 b 沿梯度反方向走了一步（η = {lr}）。"
+  ],
+  "lg_epoch": [
+   "第 {ep} 轮",
+   "损失 {loss}，准确率 {acc}%。"
+  ],
+  "lg_done": [
+   "结果",
+   "准确率 {acc}%。一个神经元只能画一条直线；圆形需要隐藏层。"
+  ],
+  "of_data": [
+   "训练与验证",
+   "用蓝点训练；橙色方块是<b>验证</b>数据。"
+  ],
+  "of_fit": [
+   "{d} 次多项式",
+   "训练误差 {et}，验证误差 {ev}。真正重要的是验证误差。"
+  ],
+  "of_done": [
+   "最佳次数：{best}",
+   "验证误差在 {best} 次时最小（MSE {ev}）。λ = {lam}。"
+  ],
+  "kn_data": [
+   "带标签的点",
+   "{n} 个点及其类别。k-NN 只是把数据存起来。k = {k}。"
+  ],
+  "kn_query": [
+   "新点 {qn}",
+   "星形是类别未知的新点。"
+  ],
+  "kn_dist": [
+   "距离",
+   "计算新点到每个训练点的欧氏距离。"
+  ],
+  "kn_nearest": [
+   "最近的 {k} 个",
+   "选出最近的 {k} 个点；圆圈包住它们（半径 {r}）。"
+  ],
+  "kn_vote": [
+   "投票",
+   "邻居们投票（{votes}）。多数获胜：类别 {c}。"
+  ],
+  "kn_map": [
+   "整个平面",
+   "同样的规则应用到每个位置，k = {k}。"
+  ],
+  "kn_done": [
+   "k 的影响",
+   "训练准确率 {tr}%，留一法 {lo}%。"
+  ],
+  "tr_data": [
+   "混合的盒子",
+   "所有点都在一个盒子里。基尼不纯度 {g}。"
+  ],
+  "tr_scan": [
+   "节点 {nid} · 扫描",
+   "试了每个阈值。最好的是：<b>{feat} ≤ {thr}</b>（基尼 {g0} → {g}）。"
+  ],
+  "tr_split": [
+   "划分：{feat} ≤ {thr}",
+   "盒子被分成两半；基尼下降了 {gain}。"
+  ],
+  "tr_done": [
+   "这棵树",
+   "{leaves} 个叶子，深度最多 {depth}，准确率 {acc}%。"
+  ],
+  "cv_image": [
+   "图像",
+   "图像是一个数字网格：这里是 10×10 像素。"
+  ],
+  "cv_kernel": [
+   "滤波器",
+   "一个 3×3 滤波器：{kernel}。"
+  ],
+  "cv_slide": [
+   "滑动 · y[0,{c}]",
+   "重叠的数字相乘再相加：y = {v}。"
+  ],
+  "cv_row": [
+   "第 {row} 行",
+   "整行都一样计算。"
+  ],
+  "cv_relu": [
+   "ReLU",
+   "负值变成零（{neg} 个格子）。"
+  ],
+  "cv_pool": [
+   "最大池化",
+   "每个 2×2 块保留最大值。"
+  ],
+  "cv_done": [
+   "一层 CNN",
+   "{a} 个像素 → {b} 个数。"
+  ],
+  "em_corpus": [
+   "文本",
+   "{n} 个句子，{nv} 个不同的词。通过一个词的“邻居”认识它。"
+  ],
+  "em_window": [
+   "窗口：“{w}”",
+   "统计“{w}”前后 ±2 的邻居：{ctx}。"
+  ],
+  "em_counts": [
+   "计数表",
+   "每对词靠近出现的次数。"
+  ],
+  "em_ppmi": [
+   "PPMI",
+   "“比偶然多出几倍？”"
+  ],
+  "em_svd": [
+   "降到地图上",
+   "SVD 压缩这张表：每个词变成一个短向量。"
+  ],
+  "em_near": [
+   "谁接近“{word}”？",
+   "余弦相似度：最接近的是 {n1}、{n2}、{n3}。"
+  ],
+  "em_done": [
+   "词向量",
+   "在大规模文本上会出现“国王 − 男人 + 女人 ≈ 女王”这样的关系。"
+  ],
+  "bl_input": [
+   "输入",
+   "{n} 个词，每个是 8 个数的向量。"
+  ],
+  "bl_head": [
+   "第 {h} 个头",
+   "这个头有自己的 W_Q、W_K。例子：{ex}。"
+  ],
+  "bl_concat": [
+   "拼接各头",
+   "三个头的输出并排：每个词 12 个数。"
+  ],
+  "bl_proj": [
+   "W_O",
+   "一个矩阵把 12 个数变回 8 个。"
+  ],
+  "bl_res1": [
+   "残差连接",
+   "注意力输出<b>加</b>到输入上：X + MHA(X)。"
+  ],
+  "bl_norm1": [
+   "层归一化",
+   "每一行被缩放为均值 0、标准差 1。"
+  ],
+  "bl_ffn1": [
+   "前馈网络（1）",
+   "每个词单独：8 → 16 再 ReLU（{alive}% 激活）。"
+  ],
+  "bl_ffn2": [
+   "前馈网络（2）",
+   "再从 16 → 8。"
+  ],
+  "bl_res2": [
+   "再次残差",
+   "FFN 的输出也加上去。"
+  ],
+  "bl_norm2": [
+   "归一化",
+   "最后一次层归一化。"
+  ],
+  "bl_done": [
+   "一个块完成",
+   "注意力 + FFN，加上残差和归一化。"
+  ],
+  "la_task": [
+   "任务",
+   "要找与查询<b>相同形状</b>的那个值。{n} 个例子。"
+  ],
+  "la_init": [
+   "随机开始",
+   "W_Q 和 W_K 是随机的。"
+  ],
+  "la_forward": [
+   "前向计算",
+   "预测 ŷ = {pred}，正确答案 {yv}。"
+  ],
+  "la_backward": [
+   "反向传播",
+   "误差（L = {loss}）穿过 softmax 一直传到 W_Q 和 W_K。"
+  ],
+  "la_epoch": [
+   "第 {ep} 轮",
+   "损失 {loss}，准确率 {acc}%。"
+  ],
+  "la_done": [
+   "学会了",
+   "准确率 {acc}%。对角线减去其余：{diag}。"
+  ],
+  "bm_start": [
+   "两种方法",
+   "贪心每步取最可能的词；束搜索同时保留最好的 B 条路径（B = {B}）。"
+  ],
+  "bm_expand": [
+   "第 {step} 步 · 扩展",
+   "每条路径都加上了可能的后续（{n} 个候选）。"
+  ],
+  "bm_prune": [
+   "第 {step} 步 · 剪枝",
+   "保留最好的 B 条。目前最好：“{best}”（{bs}）。"
+  ],
+  "bm_done": [
+   "比较",
+   "束搜索：“{best}”（{bs}）。贪心：“{gtext}”（{gsc}）。"
+  ],
+  "ql_world": [
+   "网格世界",
+   "智能体从左下角出发。目标 +1，陷阱 −1，每步 −0.04。"
+  ],
+  "ql_step": [
+   "一步：{a}",
+   "在 {s}，智能体走 {a}（{kind}），得到 {r}，到达 {s2}。Q(s, a) = {q}。"
+  ],
+  "ql_episode": [
+   "第 {ep} 回合",
+   "本回合回报：{ret}。"
+  ],
+  "ql_done": [
+   "策略",
+   "每格取最大的 Q 就得到策略：{steps} 步到达目标。"
+  ],
+  "df_data": [
+   "训练数据",
+   "{n} 个例子。"
+  ],
+  "df_forward": [
+   "前向 · t = {tt}",
+   "加入噪声：x_t = {s}·x₀ + {nz}·ε。"
+  ],
+  "df_noise": [
+   "纯噪声",
+   "t = {tt} 时只剩噪声。现在从 {m} 个新的随机点开始反向。"
+  ],
+  "df_reverse": [
+   "反向 · t = {a} → {b}",
+   "去噪器预测干净的数据，样本逐渐清晰。"
+  ],
+  "df_done": [
+   "生成完成",
+   "从噪声中出现了形状。理想去噪器会原样还原训练样本（记忆）。"
+  ]
+ },
+ "concepts": {
+  "ai": {
+   "title": "人工智能",
+   "simple": "让计算机做那些通常需要人类智能的事：看、说、决策、学习。",
+   "detail": "今天的人工智能几乎都是<b>机器学习</b>：没有人手写规则，系统从例子中自己总结出来。深度学习是使用神经网络的分支，而大语言模型是深度学习在文本上最大的应用。",
+   "math": "人工智能 ⊃ 机器学习 ⊃ 深度学习 ⊃ Transformer / LLM"
+  },
+  "machine_learning": {
+   "title": "机器学习",
+   "simple": "不是告诉计算机规则，而是给它看例子，让它自己找出规则。",
+   "detail": "模型是一个带有可调数字（<b>参数</b>）的公式。学习就是调整这些数字，使模型最贴合例子。如果知道正确答案，就是<b>监督</b>学习（回归、分类）；如果不知道，就是<b>无监督</b>学习（聚类）。",
+   "math": "θ* = argmin<sub>θ</sub> L(θ; 数据)"
+  },
+  "dataset": {
+   "title": "数据集",
+   "simple": "模型学习用的例子。这里每个例子是一对 (x, y)：比如房子的面积和价格。",
+   "detail": "这些点是在直线 y = 0.8·x + 1 周围加上随机<b>噪声</b>生成的。现实中我们并不知道背后的规则；模型只能从例子中去猜。噪声越大，即使最好的直线也离点越远。",
+   "math": "D = {(x<sub>i</sub>, y<sub>i</sub>)}<sub>i=1..n</sub>，  y<sub>i</sub> = 0.8·x<sub>i</sub> + 1 + ε<sub>i</sub>"
+  },
+  "model_line": {
+   "title": "模型：一条直线",
+   "simple": "最简单的模型：一条直线。想象一把可以调节倾斜度和高度的尺子。",
+   "detail": "线性回归假设输入和输出之间是直线关系。它有两个参数：<b>w</b>（斜率：x 增加 1 时 y 增加多少）和 <b>b</b>（截距：x = 0 时的 y）。神经网络里的每个神经元都是它的多维版本。"
+  },
+  "parameters": {
+   "title": "参数",
+   "simple": "模型里的调节旋钮。学习就是把它们拧到正确的位置。",
+   "detail": "线性回归有 2 个参数（w、b）。这里的小神经网络有几十个；GPT-4 级别的模型有数千亿个。不管有多少，方法都一样：朝着降低损失的方向迈小步。"
+  },
+  "prediction": {
+   "title": "预测（ŷ）",
+   "simple": "模型对某个 x 给出的“我觉得 y 是这个”的值。",
+   "detail": "把 x 代入模型的公式就得到预测。写作 ŷ（“y 帽”），以区别于真实的 y。训练时把它和真实值比较；使用时真实值未知，我们只有预测。"
+  },
+  "residual": {
+   "title": "误差（残差）",
+   "simple": "预测和真实之间的差距。图中的竖线。",
+   "detail": "误差为正表示模型猜高了，为负表示猜低了。直接把误差加起来不行，因为正负会相互抵消，所以损失会把它们平方。"
+  },
+  "mse": {
+   "title": "损失：均方误差",
+   "simple": "用一个数字说明模型错得有多离谱。零表示完美。",
+   "detail": "把每个误差平方后取平均。平方有两个作用：去掉符号，并且对大误差的惩罚远大于小误差（误差翻倍，惩罚变四倍）。损失是学习的<b>目标</b>：整个训练就是让这个数字变小。"
+  },
+  "loss_surface": {
+   "title": "损失曲面",
+   "simple": "每一对 (w, b) 的损失地图。深色的地方是山谷，也就是好模型。",
+   "detail": "右边的彩色地图显示了 w 和 b 所有取值下的损失；细线是等高线。线性回归的曲面是一个单一的碗，所以梯度下降总会到达同一个地方。神经网络的曲面则崎岖不平，有数百万维，但方法相同。"
+  },
+  "gradient": {
+   "title": "梯度",
+   "simple": "一支箭头，告诉你在所站的位置哪边是上坡、有多陡。",
+   "detail": "梯度是损失对每个参数求导组成的向量。每个分量回答：“如果我把这个参数稍微调大一点，损失会升高多少？”箭头指向上坡，所以学习要<b>反着</b>它走。"
+  },
+  "gradient_descent": {
+   "title": "梯度下降",
+   "simple": "就像闭着眼睛走下雾中的山：用脚试探最陡的下坡方向，迈一小步，重复。",
+   "detail": "每一步都计算梯度，参数沿着梯度的反方向移动，移动量由学习率决定。走足够多步就能到达损失曲面的谷底（或某个凹坑）。几乎所有神经网络，包括 ChatGPT，都是用它的变体（SGD、Adam）训练的。"
+  },
+  "learning_rate": {
+   "title": "学习率（η）",
+   "simple": "你的步子大小。太小永远到不了；太大就会跳过谷底。",
+   "detail": "这可能是人工智能中最重要的设置。η 小时损失下降得慢但稳；η 适中时下降得快但呈之字形；超过某个界限，每一步都比上一步更高，学习就会<b>发散</b>。在左侧设置中试试 η = 0.3。",
+   "math": "η ∈ ℝ<sup>+</sup>；发散界限 ≈ 2 / λ<sub>max</sub>(∇²L)"
+  },
+  "update": {
+   "title": "更新",
+   "simple": "学习本身：每个参数都朝梯度所指方向的反方向挪一点。",
+   "detail": "梯度回答“不该往哪儿走”，学习率回答“走多远”。更新把两者结合起来。在神经网络中，同一条规则会同时作用于所有权重。"
+  },
+  "convergence": {
+   "title": "收敛",
+   "simple": "当步子几乎不再改变什么时，模型已经学到了它能学的。",
+   "detail": "在损失曲面的底部，梯度趋于零，所以步子也变小。线性回归的最优解也可以用公式求出（最小二乘法）；结果界面会比较两者。神经网络没有这样的公式。"
+  },
+  "clustering": {
+   "title": "聚类",
+   "simple": "按相似度把没有标签的东西分组：顾客、新闻、歌曲……",
+   "detail": "聚类是<b>无监督</b>学习：不给出正确答案，算法自己发现数据中的结构。K 均值是最有名的聚类算法；组数 k 由你来选。"
+  },
+  "centroid": {
+   "title": "簇中心（μ）",
+   "simple": "每组的代表：它的质心。屏幕上带圈的大点。",
+   "detail": "一开始，中心是随机选取的数据点。每一轮它们都移动到自己组的平均位置。它们走过的路径用细线画出。"
+  },
+  "assignment": {
+   "title": "分配步骤",
+   "simple": "每个点都加入离它最近的中心。",
+   "detail": "对每个点计算到每个中心的距离，最小的获胜。这把平面分成 k 个区域；同一区域的点颜色相同。"
+  },
+  "centroid_update": {
+   "title": "更新步骤",
+   "simple": "每个中心走到自己组的正中间。",
+   "detail": "中心移动到组内各点坐标的平均值。这一步永远不会增大 J（距离平方和），分配步骤也不会。所以算法不会无限循环：它总会停下来。"
+  },
+  "inertia": {
+   "title": "距离平方和（J）",
+   "simple": "各点到自己中心的距离之和。小意味着组很紧凑。",
+   "detail": "J 是 k 均值要降低的损失。增大 k 总会降低 J（k = n 时为零），所以单靠 J 无法选出 k；“肘部”法寻找 J 不再快速下降的那个 k。"
+  },
+  "convergence_km": {
+   "title": "收敛",
+   "simple": "当没有点再换组时，工作就完成了。",
+   "detail": "如果分配不变，中心也不变，算法就停止。但结果不一定是最好的：它取决于初始中心。实际中 k 均值会从不同的起点运行多次，保留 J 最小的结果（或者用 k-means++ 聪明地起步）。",
+   "math": "c<sup>(t)</sup> = c<sup>(t−1)</sup>  ⇒  停止"
+  },
+  "k_choice": {
+   "title": "选择 k",
+   "simple": "由你告诉算法有几组。错误的 k 得到错误的分组。",
+   "detail": "在左侧把“真实组数”和 k 设得不同：k 太小，分开的组会合并；k 太大，一个组会被一分为二。算法总会给出答案；有没有意义要由人来判断。"
+  },
+  "deep_learning": {
+   "title": "深度学习",
+   "simple": "用许多层叠起来的简单“神经元”来学习。",
+   "detail": "每一层接收上一层的输出，把它变成稍微更抽象的表示。在图像中，前几层找边缘，后面的层找形状，最后几层找物体。这里只有一个隐藏层；同样的思路可以扩展到数百层。"
+  },
+  "classification": {
+   "title": "分类",
+   "simple": "说出某样东西属于哪一类：是不是垃圾邮件，是猫还是狗。",
+   "detail": "这是<b>监督</b>学习：每个点的正确类别已知，网络学习给出这些答案。网络的输出是一个概率；阈值 0.5 定义了两类之间的<b>决策边界</b>。",
+   "math": "f : ℝ² → [0, 1]，  类别 = [f(x) > 0.5]"
+  },
+  "weights": {
+   "title": "权重",
+   "simple": "神经元之间连接的强度。网络知道的一切都存储在这些数字里。",
+   "detail": "正权重传递信号，负权重把它反转，接近零的权重忽略它。图中线条粗细表示大小，颜色表示符号（琥珀色 +，蓝色 −）。训练前权重是随机的；随机性避免所有神经元学到同样的东西。"
+  },
+  "input_layer": {
+   "title": "输入层",
+   "simple": "送进网络的数字。这里是点的两个坐标：x₁ 和 x₂。",
+   "detail": "输入层不做任何计算，只负责传递数值。对图片来说每个像素是一个输入，对句子来说是每个词元的嵌入；这里只有两个，方便我们看清一切。"
+  },
+  "neuron": {
+   "title": "神经元",
+   "simple": "一个小单元，按重要性把输入的数字加起来，然后做出决定。",
+   "detail": "神经元把输入乘以权重、相加、加上偏置，再通过激活函数。对于两个输入的神经元，z = 0 的点构成平面上的一条<b>直线</b>：神经元把平面一分为二。最后一帧里的细线正是这些直线。"
+  },
+  "activation": {
+   "title": "激活函数",
+   "simple": "决定神经元有多“兴奋”的弯曲。正是它让网络能画出弯曲的形状。",
+   "detail": "线性运算叠多少层，结果仍是线性的：一条直线。在中间插入 tanh、ReLU 或 sigmoid 这样的<b>非线性</b>函数，网络才有了弯曲的能力。这里隐藏层用 tanh（−1…1），输出用 sigmoid（0…1）；大模型通常用 ReLU 或 GELU。"
+  },
+  "output_neuron": {
+   "title": "输出神经元",
+   "simple": "把隐藏神经元的意见汇总成最终决定的神经元。",
+   "detail": "隐藏层的输出再次加权求和，sigmoid 把结果变成 0 到 1 之间的概率：网络有多确信“这个点属于第 1 类”。右侧区域的颜色就是每个位置上的这个概率。"
+  },
+  "cross_entropy": {
+   "title": "交叉熵",
+   "simple": "分类的评分：你给正确答案的概率越低，惩罚越大。",
+   "detail": "给正确类别 0.9 代价很小，给 0.01 代价很大（−log 0.01 ≈ 4.6）。和 sigmoid 一起时，它的梯度非常简单：ŷ − y。语言模型预测下一个词元时最小化的正是这个损失。"
+  },
+  "backprop": {
+   "title": "反向传播",
+   "simple": "从输出开始往回分摊误差的责任，每个权重按自己的份额承担。",
+   "detail": "输出端的误差用链式法则一层一层往回传：先是输出权重的梯度，然后是传到隐藏神经元的误差，再由此得到第一层权重的梯度。一次反向传播就能同时得到所有权重的梯度；正是这一点让训练大型网络成为可能。"
+  },
+  "epoch": {
+   "title": "轮次",
+   "simple": "网络把全部训练数据过一遍。",
+   "detail": "这里每个轮次一起使用所有点（全批量）。数据量大时，会把数据分成小块（<b>小批量</b>），每块做一次更新。损失曲线显示了损失随轮次如何下降。",
+   "math": "1 轮 = n 个样本 / 批量大小 次更新"
+  },
+  "decision_boundary": {
+   "title": "决策边界",
+   "simple": "把网络说“这里是 0、那里是 1”的地方分开的线。",
+   "detail": "颜色是网络给出的概率：深琥珀色确信是第 1 类，深蓝色确信是第 0 类，中间的浅色表示不确定。随着训练进行，边界弯曲以贴合数据的形状。改变隐藏神经元的数量，看看它能有多灵活。",
+   "math": "{x : f(x) = 0.5}"
+  },
+  "hidden_lines": {
+   "title": "每个神经元是一条直线",
+   "simple": "每个隐藏神经元在平面上画一条直线；网络把这些直线拼成一条弯曲的边界。",
+   "detail": "最后一帧里的细线是每个隐藏神经元的 z = 0 直线。XOR 两条线就够；圆至少要三条（像三角形一样围住它）；螺旋需要更多。隐藏神经元的数量就是网络的<b>容量</b>：太少学不会数据，太多可能连噪声也记住（过拟合）。"
+  },
+  "corpus": {
+   "title": "文本（语料）",
+   "simple": "训练分词器所用的文本。文本越多、越多样，切出的片段越好。",
+   "detail": "BPE 学到的片段是给定文本中常见的模式。主要用中文训练的分词器会把常用词合成单个词元；用英文训练的分词器会把中文切成多得多的片段，所以同一句话要花更多词元。",
+   "math": "频率(词) = 在文本中出现的次数"
+  },
+  "tokenization": {
+   "title": "分词",
+   "simple": "把文本切成模型能理解的小片段（词元），并给每个片段一个编号。",
+   "detail": "把每个词都放进词表是不可能的（新词、错别字、词形变化）；只用单个字母又会让序列太长。子词分词介于两者之间：常用词成为一个词元，罕见词由几个片段组成。GPT、Llama、Claude 等模型都使用 BPE 或类似方法。",
+   "math": "文本 → [t<sub>1</sub>, t<sub>2</sub>, …] → [id<sub>1</sub>, id<sub>2</sub>, …]"
+  },
+  "characters": {
+   "title": "字符与 ▁",
+   "simple": "BPE 先把每个词拆成单个字符。▁ 表示词的开头。",
+   "detail": "初始词表就是文本中的字符，所以任何文本都不会“未知”：最坏情况下逐字拼出。▁ 标记（SentencePiece 的约定）让词首的“▁人工”和词中的“人工”成为不同的词元。真实的分词器通常从<b>字节</b>而不是字符开始。",
+   "math": "\"智能\" → [▁, 智, 能]"
+  },
+  "pair_count": {
+   "title": "统计配对",
+   "simple": "哪两个片段最常挨在一起？合并它们最省。",
+   "detail": "对每个词，相邻词元的每一对都按该词出现的次数计数。出现最多的一对被合并。平局时，文本中先出现的那一对获胜（mindz 三个版本的规则相同）。"
+  },
+  "merge": {
+   "title": "合并",
+   "simple": "出现最多的一对变成一个新片段，加入词表。",
+   "detail": "每次合并让词表增加一个，并减少文本中的词元总数。合并规则按顺序记录；对新文本按同样的顺序应用同样的规则进行分词。合并次数决定了词表的大小。"
+  },
+  "vocabulary": {
+   "title": "词表",
+   "simple": "模型认识的所有词元的列表。每个都有编号。",
+   "detail": "词表越大，每段文本的词元越少（更快、上下文更长），但要学习的嵌入表也更大。现代模型的词表在 32,000 到 200,000 之间。"
+  },
+  "subword": {
+   "title": "子词",
+   "simple": "比词小、比字母大的片段：像词根和词尾。",
+   "detail": "BPE 不懂语法，但常见片段往往与有意义的单位相吻合：对中文来说，常用的双字词会合成一个词元，如“人工”“机器”。这样模型即使遇到没见过的词，也能从熟悉的片段理解它。",
+   "math": "\"人工\" → [▁人工]"
+  },
+  "token_id": {
+   "title": "词元编号",
+   "simple": "模型看到的不是词，而是这些数字。",
+   "detail": "每个词元得到一个整数，也就是它在词表中的位置。模型的第一项工作是把这个数字变成<b>嵌入</b>向量。“模型能看到 4096 个词元”里说的就是这些，而不是词。"
+  },
+  "transformer": {
+   "title": "Transformer",
+   "simple": "所有大语言模型的架构。注意力是它的核心。",
+   "detail": "2017 年在论文《Attention Is All You Need》中提出。它同时处理所有词，而不是一个接一个；每层先做自注意力（词与词相互看），再对每个词单独应用一个小神经网络。GPT、Claude、Llama 和 Gemini 都是它的变体。",
+   "math": "层(X) = X' + FFN(X')，   X' = X + Attention(X)"
+  },
+  "embedding": {
+   "title": "嵌入",
+   "simple": "把每个词变成一串数字。意思相近的词得到相近的数字。",
+   "detail": "真实模型中的嵌入是学出来的，有成百上千维，每一维的含义无法逐个读懂。这里我们写下了每一维的含义（名词、有生命、动词、代词、形容词、虚词），让你看到注意力为什么这样表现。小词典里没有的词会得到猜测的特征（标为“?”）。"
+  },
+  "positional": {
+   "title": "位置编码",
+   "simple": "注意力本身不知道词序；我们把位置加到嵌入上来告诉它。",
+   "detail": "最后两维是词位置的余弦和正弦。查询把这个角度向前转半步，所以在两个同样好的候选中，词更喜欢<b>更近</b>的那个，平局时选<b>后面</b>的那个（“小”→“狗”，而不是“球”）。没有位置，“狗 追 猫”和“猫 追 狗”看起来会一样。"
+  },
+  "query": {
+   "title": "查询（Q）",
+   "simple": "每个词提出的问题：“我在找什么？”",
+   "detail": "查询（query）是嵌入乘以 W_Q。这里的 W_Q 是手写的：代词问“有生命的东西在哪？”，动词问“谁做的、对什么做？”，形容词问“我属于哪个名词？”。在真实模型中 W_Q 通过训练学得，并自己发现这类模式。"
+  },
+  "key": {
+   "title": "键（K）",
+   "simple": "每个词挂着的标签：“我是这个”。",
+   "detail": "键（key）是嵌入乘以 W_K。当查询和键在同一个通道上都很大时（问题“有生命吗？”，标签“我有生命”），它们的点积就大。把查询和键放在不同的矩阵里很重要：“我在找什么”和“我是什么”是两回事。"
+  },
+  "value": {
+   "title": "值（V）",
+   "simple": "当某个词被关注时，它传递出去的信息。",
+   "detail": "值向量进入加权和。这里的值通道是“事物”“生命”“动作”“性质”：当“它”看向“猫”时，“一个有生命的东西”流入它的输出。代词现在“知道”自己指的是什么。"
+  },
+  "attention_scores": {
+   "title": "注意力分数",
+   "simple": "每个问题和每个标签有多匹配。数字大表示匹配好。",
+   "detail": "词 i 的查询与词 j 的键的点积，再除以维度的平方根。这个除法防止分数随维度增大而爆炸，否则 softmax 会锁死在单个词上。"
+  },
+  "attention_weights": {
+   "title": "注意力权重",
+   "simple": "一个词如何把注意力分给其他词。总和永远是 100%。",
+   "detail": "分数这一行经过 softmax：大的变大，小的消融，总和变为 1。地图的每一行是一个词的注意力分布。词之间的弧线显示同样的权重；粗细表示大小。"
+  },
+  "attention_mix": {
+   "title": "加权和",
+   "simple": "每个词按注意力的比例收集它所看的词的信息。",
+   "detail": "输出是所有值向量按注意力加权的和。每个词的向量都融入了上下文：同一个词“它”在不同句子中带着不同的向量。Transformer 把这些新向量交给下一层。"
+  },
+  "self_attention": {
+   "title": "自注意力",
+   "simple": "句中每个词都看所有其他词，以确定自己的意思。",
+   "detail": "叫“自”注意力，是因为问题、标签和值都来自同一个句子。整个过程是一条矩阵公式：GPU 一次为所有词算完。这种并行性正是 Transformer 比旧式 RNN 训练快得多的原因。"
+  },
+  "causal_mask": {
+   "title": "因果掩码",
+   "simple": "在 GPT 这样生成文本的模型里，一个词只能看它前面的词。",
+   "detail": "文本从前往后写时，未来的词还不存在，训练时模型也不能“偷看”。所以 j > i 的分数被设为 −∞，经过 softmax 后变为零：地图的上三角变空。像 BERT 这样的理解型模型不用掩码，前后都看。"
+  },
+  "multi_head": {
+   "title": "多头注意力",
+   "simple": "同时有好几个“视角”：一个看语法，一个看意思，一个看位置。",
+   "detail": "这里只有一个头，它把所有问题加成一个分数，所以两个愿望有时会冲突。真实模型每层有 8 到 128 个头，每个头有自己的 W_Q、W_K、W_V，它们的输出拼接在一起。"
+  },
+  "language_model": {
+   "title": "语言模型",
+   "simple": "预测文本中下一个词是什么的模型。",
+   "detail": "所有工作归结为一个问题：“这段文本后面跟哪个词元？”这里的模型只看<b>一个</b>前面的词，并使用示例文本中的计数（二元模型）。ChatGPT 这样的模型用 Transformer 看前面成千上万个词元，但输出的最后一步和这里一样：一个概率分布，再从中选择。"
+  },
+  "logits": {
+   "title": "Logits",
+   "simple": "每个可能的词的原始分数。还不是概率。",
+   "detail": "语言模型的最后一层为词表中的每个词元给出一个数。这里的 logit 是计数的对数：log(计数 + α)。从未见过的词因为有个小小的 α，得到很低但不为零的分数。图中显示前 8 个词。",
+   "math": "z<sub>w</sub> = log(计数(w<sub>t−1</sub>, w) + α)，  α = 0.005"
+  },
+  "temperature": {
+   "title": "温度（T）",
+   "simple": "模型的胆量旋钮。低温乏味但稳妥，高温有创意但容易胡说。",
+   "detail": "logit 除以 T。T &lt; 1 拉大差距：模型几乎总选最可能的词。T = 1 是模型学到的分布。T &gt; 1 把分布压平：罕见词也有机会。多试几次 T = 2.5，看看句子如何散架。"
+  },
+  "softmax": {
+   "title": "Softmax",
+   "simple": "把一串数字变成总和为 1 的概率的函数。",
+   "detail": "对每个数取指数（e<sup>z</sup>），再除以它们的和。指数让一切变为正数并拉大差距；除法让总和为 1。注意力权重和语言模型的输出都来自这同一个函数。"
+  },
+  "top_k": {
+   "title": "Top-k",
+   "simple": "只在最可能的 k 个词中选；其余的忽略。",
+   "detail": "长尾里成千上万个低概率词，单个微不足道，合起来却占不小的份额；高温时其中某个可能被选中，毁掉整句话。top-k 把长尾截掉。类似的方法是 top-p（核采样）：保留总和达到 p 的最小词集。",
+   "math": "p'<sub>w</sub> = p<sub>w</sub> / Σ<sub>v∈top-k</sub> p<sub>v</sub>  (w ∈ top-k)，  否则为 0"
+  },
+  "sampling": {
+   "title": "采样",
+   "simple": "掷一个按概率加权的骰子来选词。",
+   "detail": "取一个 0 到 1 之间的随机数 u；在概率首尾相接排成的条上，u 落在哪一段就选哪个词。可能性大的词那一段宽，所以更常被选中，但并非总是。总选最可能的词叫做<b>贪心</b>解码（greedy）；它容易陷入重复。",
+   "math": "w ~ 类别分布(p')；  w = min{j : Σ<sub>k≤j</sub> p'<sub>k</sub> &gt; u}，  u ~ U(0, 1)"
+  },
+  "autoregressive": {
+   "title": "自回归生成",
+   "simple": "模型写一个词，再看看写了什么，接着写下一个。",
+   "detail": "每个选出的词元都被接到输入后面，下一次预测基于更长的文本。所以语言模型的回答是一个词元一个词元地流到屏幕上的。早期的一个坏选择会影响之后的每一步。"
+  },
+  "generation": {
+   "title": "生成的文本",
+   "simple": "模型一直写，直到选中“.”或达到长度上限。",
+   "detail": "同一个模型、同一个开头：改一下温度、top-k 或种子，就会得到很不一样的句子。这个小模型只看前一个词，所以句子很快就会跑偏；大模型的长上下文和 Transformer 解决了这个问题。"
+  },
+  "logistic_regression": {
+   "title": "逻辑回归",
+   "simple": "最简单的分类器：用一条直线分开两类。其实就是单个神经元。",
+   "detail": "先计算一个线性分数（z = w·x + b），sigmoid 把它变成 0 到 1 之间的概率。训练用梯度下降降低交叉熵。虽然名字里有“回归”，它其实是一种分类方法；从垃圾邮件过滤到信用评分，至今仍被广泛使用。"
+  },
+  "sigmoid": {
+   "title": "Sigmoid",
+   "simple": "一条 S 形曲线，把任何数平滑地压到 0…1 之间。",
+   "detail": "大的正数接近 1，大的负数接近 0，z = 0 时正好是 0.5，所以可以当作概率来读。权重越大，曲线越陡，模型说话越“自信”。"
+  },
+  "train_val": {
+   "title": "训练与验证数据",
+   "simple": "模型在一组数据上学习，在另一组上测试。用课本原题考试什么也测不出来。",
+   "detail": "训练误差表示模型在见过的数据上表现如何；验证误差表示在没见过的数据上表现如何。后者才是真正的目标：<b>泛化</b>。模型的选择（这里是多项式次数和 λ）依据验证误差做出；最后再在从未动过的测试数据上测一次。"
+  },
+  "model_capacity": {
+   "title": "模型容量",
+   "simple": "模型能画出多复杂的形状。这里是多项式的次数。",
+   "detail": "1 次是一条直线；12 次是一条几乎能穿过每个点的柔软曲线。容量越大，训练误差总是越低；验证误差先降后升（U 形）。合适的容量取决于数据有多少、噪声有多大。"
+  },
+  "underfitting": {
+   "title": "欠拟合",
+   "simple": "模型太简单，抓不住数据：训练和验证误差都很高。",
+   "detail": "直线追不上波浪。解决办法是增加容量（更高次数、更多神经元）或更好的特征。",
+   "math": "L<sub>训练</sub> 大，L<sub>验证</sub> ≈ L<sub>训练</sub>"
+  },
+  "overfitting": {
+   "title": "过拟合",
+   "simple": "模型把训练数据连同噪声一起背下来。见过的完美，没见过的很差。",
+   "detail": "高次多项式为了穿过每个训练点而剧烈弯曲，在点与点之间胡说八道。症状：训练误差极小，验证误差很大。对策：更多数据、更简单的模型、正则化（λ）、提前停止、dropout。"
+  },
+  "regularization": {
+   "title": "正则化（λ）",
+   "simple": "通过惩罚大的权重，迫使模型保持冷静。",
+   "detail": "把权重的平方和加到损失上（岭回归，L2）。λ 越大曲线越平滑，即使高次也无法过拟合；λ 太大会推向欠拟合。观察 ‖w‖ 框里权重的大小。在神经网络中，同样的思路叫“权重衰减”。"
+  },
+  "knn": {
+   "title": "k 近邻",
+   "simple": "“近朱者赤，近墨者黑。”新点的类别由它最近的邻居决定。",
+   "detail": "k-NN 训练时什么也不算，只存数据（“惰性学习”）。所有工作都在预测时完成：算距离、排序、投票。它简单且效果出奇地好，但数据大时很慢，而且特征的尺度很重要。",
+   "math": "ŷ(q) = 多数{ y<sub>i</sub> : x<sub>i</sub> ∈ N<sub>k</sub>(q) }"
+  },
+  "distance": {
+   "title": "距离",
+   "simple": "两点相距多远。这里是用尺子量出的直线距离。",
+   "detail": "欧几里得距离最常用。如果一个特征以米为单位、另一个以千米为单位，数字大的那个会占主导；所以在 k-NN 之前通常要缩放特征。"
+  },
+  "neighbours": {
+   "title": "最近的 k 个邻居",
+   "simple": "离新点最近的 k 个训练点。圆圈把它们圈起来。",
+   "detail": "把距离排序，取前 k 个。圆的半径是第 k 个邻居的距离：在密集区域小，在稀疏区域大。",
+   "math": "N<sub>k</sub>(q) = 前 k 个 argmin<sub>i</sub> d(x<sub>i</sub>, q)"
+  },
+  "vote": {
+   "title": "投票",
+   "simple": "每个邻居为自己的类别投票；票数最多的获胜。",
+   "detail": "平局时，这里选择最近邻居的类别。还有一种变体按距离给选票加权：近的邻居算得更多。票数比例也可以读作概率。"
+  },
+  "k_tradeoff": {
+   "title": "选择 k",
+   "simple": "k 小边界抖动，k 大边界模糊。",
+   "detail": "k = 1 时每个点都是自己的邻居，训练准确率是 100%，但噪声也被记住了（过拟合）。k 很大时小群体会消失（欠拟合）。k 用验证来选，比如留一法：用其余所有点来预测每个点。"
+  },
+  "decision_tree": {
+   "title": "决策树",
+   "simple": "一张是/否问题的流程图：“x₁ 小于 0.3 吗？”……叶子给出答案。",
+   "detail": "树用平行于坐标轴的线把平面切成方块。每次分裂都选择能把方块分成两个最“纯”部分的问题（CART 算法）。决策树容易解读、不需要缩放；随机森林和梯度提升（XGBoost）会组合许多棵树。",
+   "math": "f(x) = 叶子(x) 中的多数类"
+  },
+  "gini": {
+   "title": "基尼不纯度",
+   "simple": "一个方块有多混杂。0：全是一类；越大越混杂。",
+   "detail": "它等于从方块中随机抽两个点属于不同类别的概率。一次分裂的价值是按两个子节点大小加权后基尼值的下降。搜索图显示每个阈值的加权基尼值；选最低的那一点。",
+   "math": "G = 1 − Σ<sub>k</sub> p<sub>k</sub>²，  G<sub>分裂</sub> = (n<sub>左</sub>G<sub>左</sub> + n<sub>右</sub>G<sub>右</sub>) / n"
+  },
+  "split": {
+   "title": "划分",
+   "simple": "用一个问题把方块一分为二：“x₂ ≤ 0.15 吗？”",
+   "detail": "尝试每个特征和每个可能的阈值（阈值是排序后相邻值的中点）。让基尼值下降最多的问题获胜。这是贪心选择：每一步最好，但不保证对整棵树最好。",
+   "math": "(j*, θ*) = argmin<sub>j,θ</sub> G<sub>分裂</sub>(x<sub>j</sub> ≤ θ)"
+  },
+  "leaf": {
+   "title": "叶子",
+   "simple": "树中不再分裂的方块。里面的多数类就是答案。",
+   "detail": "叶子是纯的（基尼值 0），或者达到了最大深度，或者剩下的点太少。方块里的数字是各类别的点数。",
+   "math": "ŷ<sub>叶子</sub> = argmax<sub>k</sub> n<sub>k</sub>"
+  },
+  "tree_depth": {
+   "title": "树的深度",
+   "simple": "从根到叶子最多能问多少个问题。",
+   "detail": "深度就是树的容量。浅树画出粗糙的边界，深树把训练数据切得很细，从而过拟合。把深度从 1 调到 6，看看区域如何变细。",
+   "math": "叶子数 ≤ 2<sup>深度</sup>"
+  },
+  "image_pixels": {
+   "title": "图像就是数字",
+   "simple": "对计算机来说，图片是一张数字网格，每个数字是一个亮度。",
+   "detail": "灰度图是一个矩阵；彩色图有三个（红、绿、蓝通道）。一张 1000×1000 的照片就是 300 万个数字；给每个像素单独连一个权重是不可能的，所以要用卷积。"
+  },
+  "filter": {
+   "title": "滤波器（卷积核）",
+   "simple": "一张小小的权重网格；在图片里寻找某种图案的“放大镜”。",
+   "detail": "竖直边缘滤波器给右侧正权重、左侧负权重：在亮度从左到右增加的地方给出大数。模糊滤波器对邻居取平均。在 CNN 中滤波器不是手写的而是学出来的；前几层会自己学到边缘滤波器。"
+  },
+  "convolution": {
+   "title": "卷积",
+   "simple": "把滤波器放到图片的每个位置，把重叠的数字相乘再相加。",
+   "detail": "同一个滤波器用在每个位置（权重共享）：猫无论在图片左边还是右边，都由同一个滤波器找到。3×3 的滤波器作用于 10×10 的图片得到 8×8 的结果（不填充）。神经网络实际上计算的是互相关，却称之为卷积。"
+  },
+  "feature_map": {
+   "title": "特征图",
+   "simple": "一张新图，显示滤波器在每个地方“响应”得有多强。",
+   "detail": "大的正值标出图案所在的位置，负值则相反。一层会用几十个滤波器，各自生成一张图；下一层在这些图上工作，寻找更复杂的图案。"
+  },
+  "relu": {
+   "title": "ReLU",
+   "simple": "最简单的激活函数：负数变成零，正数保持不变。",
+   "detail": "它计算起来非常便宜，正半边的梯度为 1，所以信号在深层网络中不会衰减。因此大多数现代网络使用 ReLU 或其近亲（GELU）。"
+  },
+  "pooling": {
+   "title": "池化",
+   "simple": "缩小特征图：每个 2×2 块只保留最大值。",
+   "detail": "最大池化保留的是“这附近有没有这个图案？”，而不是它的精确位置；它让网络对小的平移更稳健，并把计算量减为四分之一。"
+  },
+  "cnn": {
+   "title": "卷积神经网络（CNN）",
+   "simple": "把卷积层、ReLU 层和池化层叠起来的网络。图像识别的主力。",
+   "detail": "前几层检测边缘和角，中间层检测纹理和部件，后几层检测物体。最后的全连接层给出各类别的概率。CNN 也用于音频和时间序列。"
+  },
+  "distributional": {
+   "title": "分布式语义",
+   "simple": "一个词的意思体现在它周围出现的词上。",
+   "detail": "“牛奶”和“喝”常一起出现，“牛奶”和“跑”则不然。邻居相似的词意思也相似。所有词向量方法（基于计数的、word2vec、Transformer 嵌入）都建立在这个想法上。",
+   "math": "意义(w) ≈ P(上下文 | w)"
+  },
+  "context_window": {
+   "title": "上下文窗口",
+   "simple": "一个词左右的几个词。这里是 ±2。",
+   "detail": "小窗口更多地捕捉语法上的相似（同类词），大窗口更多地捕捉主题上的相似。窗口在句子边界处停止。",
+   "math": "上下文(w<sub>i</sub>) = {w<sub>i−2</sub>, w<sub>i−1</sub>, w<sub>i+1</sub>, w<sub>i+2</sub>}"
+  },
+  "cooccurrence": {
+   "title": "共现计数",
+   "simple": "一张表，记录每对词在文本中靠近出现的次数。",
+   "detail": "这张表是对称的，对于大文本来说巨大而稀疏（几十万个词）。在原始计数中，高频词看起来和什么都关系紧密，所以下一步用 PPMI 修正。",
+   "math": "C[w, c] = #{同一窗口中的 (w, c)}"
+  },
+  "ppmi": {
+   "title": "PPMI",
+   "simple": "回答“这两个词一起出现的次数是随机情况的多少倍？”",
+   "detail": "点互信息把实际共现概率除以独立时预期的概率，再取对数。负值（比预期还少）不可靠，被置为零：这就是正点互信息（PPMI）。"
+  },
+  "svd": {
+   "title": "用 SVD 压缩",
+   "simple": "把大表缩减为每个词几个数字。",
+   "detail": "奇异值分解把表写成 U·Σ·Vᵀ；奇异值最大的几列承载了大部分信息。每个词的那一行（U·Σ）就是它的稠密向量。地图用前两维，相似度用前八维。GloVe 和 word2vec 隐含地做着非常类似的事。"
+  },
+  "cosine": {
+   "title": "余弦相似度",
+   "simple": "两个向量方向有多一致：1 方向相同，0 无关，−1 相反。",
+   "detail": "它衡量方向而不是长度，所以高频词和低频词能被公平比较。搜索引擎和推荐系统也用同样的度量来比较文档和用户。"
+  },
+  "word_vectors": {
+   "title": "词向量",
+   "simple": "每个词是一串数字；意思相近的词得到相近的向量。",
+   "detail": "用这么小的文本，向量主要学到的是“出现在同一句话里”。在数十亿词上训练的向量中，方向本身带有意义：离“国王 − 男人 + 女人”最近的词是“女王”。Transformer 的第一层也是一张学出来的词向量表。"
+  },
+  "transformer_block": {
+   "title": "Transformer 块",
+   "simple": "Transformer 中反复出现的积木：先让词相互看，再让每个词各自思考。",
+   "detail": "顺序：多头注意力 → 残差 → 层归一化 → 前馈网络 → 残差 → 层归一化。输入和输出大小相同，所以积木可以堆叠：GPT-3 有 96 个，小模型有 12 个。"
+  },
+  "concat_heads": {
+   "title": "拼接各头",
+   "simple": "把每个头找到的东西并排放在一起。",
+   "detail": "各个头独立工作；它们的输出被拼接起来。这里 3 个头 × 4 个数 = 每个词 12 个数。"
+  },
+  "output_projection": {
+   "title": "输出投影 W_O",
+   "simple": "把拼接后的各头输出映射回模型宽度的矩阵。",
+   "detail": "W_O 决定大小，并混合各头的信息。这里它把“事物、生命、动作、性质”通道写回嵌入的名词、有生命、动词、形容词维度；在真实模型中它是学出来的。"
+  },
+  "residual_conn": {
+   "title": "残差连接",
+   "simple": "把一层的输出加到它的输入上：这一层只需学一个“修正”。",
+   "detail": "有了 X + f(X)，梯度在回传时有一条绕过 f 的捷径，这让上百层的网络也能训练（ResNet、Transformer）。而且信息不会在层与层之间丢失。"
+  },
+  "layer_norm": {
+   "title": "层归一化",
+   "simple": "把每个词的数字重新缩放到均值 0、离散度 1。",
+   "detail": "在深层网络中，数值可能逐层变大或变小；归一化把它们保持在固定范围内，让训练稳定。真实模型还会加上可学习的缩放（γ）和平移（β）；这里 γ = 1、β = 0。"
+  },
+  "ffn": {
+   "title": "前馈网络（FFN）",
+   "simple": "对每个词单独应用的小型神经网络。",
+   "detail": "它先变宽（通常 4 倍），应用 ReLU/GELU，再变窄。注意力在词之间搬运信息，FFN 对每个词进行“思考”。研究表明，模型的大量事实性知识存放在 FFN 的权重中。这里的权重是随机的（固定种子），只为展示形状。"
+  },
+  "learned_attention": {
+   "title": "学出来的注意力",
+   "simple": "没有人手写注意力规则：W_Q 和 W_K 从随机开始，由训练塑造。",
+   "detail": "这里的任务是：找到和查询形状相同的方块，给出它的值。根据正确答案上的误差信号，模型学会让相同形状的查询向量和键向量对齐。语言模型里成千上万的头，也是这样发现“代词找到它的名词”或“看前一个词”之类的模式的。"
+  },
+  "query_key_match": {
+   "title": "查询–键匹配表",
+   "simple": "每种查询类型给每种键类型的分数。",
+   "detail": "因为类型是独热编码，分数 q·k 恰好是 W_Q·W_Kᵀ 中的一个格子。训练前它是任意的；训练后对角线变大：“同类型”得分高，softmax 把注意力集中到正确的方块上。"
+  },
+  "greedy": {
+   "title": "贪心解码",
+   "simple": "每一步都取最可能的词。没有随机性。",
+   "detail": "快速且可重复，但目光短浅：现在看起来最好的词，可能会堵住通往更可能句子的路。它也容易重复模式。当温度趋近 0 时，采样就变成了贪心解码。"
+  },
+  "beam_search": {
+   "title": "束搜索",
+   "simple": "同时带着 B 个最好的句子开头，每一步保留最好的那些。",
+   "detail": "贪心就是 B = 1 的束搜索。B 越大越能找到更可能的句子，但代价更高。它在翻译和摘要中很常见；聊天模型为了多样性通常更喜欢采样。原始的对数概率偏爱短句；实践中会加上长度归一化。",
+   "math": "分数(w<sub>1..t</sub>) = Σ<sub>i</sub> log P(w<sub>i</sub> | w<sub>i−1</sub>)"
+  },
+  "beam_expand": {
+   "title": "扩展",
+   "simple": "为每条保留的路径添加可能的后续。",
+   "detail": "在每条路径最后一个词之后，加上最可能的几个词；新分数等于旧分数加上新词的对数概率。对数概率是负数，所以分数每一步都会下降。",
+   "math": "分数' = 分数 + log P(w | 最后一个词)"
+  },
+  "beam_prune": {
+   "title": "剪枝",
+   "simple": "在所有候选中只保留最好的 B 个。",
+   "detail": "其余的（变淡的方块）被永久丢弃。以“.”结尾的路径已经完成，保持不变。",
+   "math": "束<sub>t</sub> = 前B(候选, 分数)"
+  },
+  "top_p": {
+   "title": "Top-p（核采样）",
+   "simple": "从最大的概率开始往下加；总和达到 p 就停，其余的丢掉。",
+   "detail": "top-k 总是保留 k 个词；top-p 则随模型的把握程度调整：有把握时保留少数几个词，没把握时保留很多。这是当今聊天模型最常用的设置（通常 p 在 0.9 左右）。",
+   "math": "V<sub>p</sub> = 满足 Σ<sub>w∈V<sub>p</sub></sub> p<sub>w</sub> ≥ p 的最小集合"
+  },
+  "reinforcement": {
+   "title": "强化学习",
+   "simple": "不给正确答案；智能体不断尝试，得到奖励或惩罚，随着时间学会好好表现。",
+   "detail": "就像用零食教狗学把戏。难点在于奖励往往来得很晚：必须弄清之前哪一步是好的。会玩游戏的 AI、机器人，以及用人类反馈调整语言模型（RLHF）都来自这个领域。"
+  },
+  "agent": {
+   "title": "智能体",
+   "simple": "在环境中移动、根据所见选择动作的学习者。",
+   "detail": "每一步它处于某个状态 (s)，选择一个动作 (a)，环境返回奖励 (r) 和新状态 (s')。智能体不知道规则；它只从这些经验中学习。"
+  },
+  "reward": {
+   "title": "奖励",
+   "simple": "环境给智能体的分数：目标 +1，陷阱 −1，每走一步扣一点。",
+   "detail": "奖励的设计塑造行为。没有每步惩罚，智能体就不着急；没有陷阱惩罚，它就会走危险的捷径。未来的奖励按 γ 折扣：近处的奖励比远处的更值钱。",
+   "math": "G<sub>t</sub> = r<sub>t</sub> + γ·r<sub>t+1</sub> + γ²·r<sub>t+2</sub> + …，  γ = 0.9"
+  },
+  "q_value": {
+   "title": "Q 值",
+   "simple": "对“在这个状态做这个动作，最终能拿到多少奖励？”的估计。",
+   "detail": "每个格子和每个方向一个数（一张 5×5×4 的表）。全部从 0 开始。随着奖励被学到，价值从目标向后传播：离目标一步的格子得到高值，两步的稍低一些。"
+  },
+  "epsilon_greedy": {
+   "title": "ε-贪心选择",
+   "simple": "大多数时候做你所知最好的，偶尔（以概率 ε）随机试试别的。",
+   "detail": "这是探索与利用之间的平衡。从不探索的智能体会困在它找到的第一条坏路上；总在探索的智能体又从不利用所学。ε = 1 是纯随机游走；即便如此，Q 学习仍能学到正确的值。",
+   "math": "a = 随机（概率 ε），  argmax<sub>a</sub> Q(s, a)（概率 1 − ε）"
+  },
+  "q_update": {
+   "title": "Q 学习更新",
+   "simple": "把估计稍微往“我得到的奖励 + 落脚处的最佳价值”挪一点。",
+   "detail": "目标 r + γ·max Q(s', ·) 使用智能体自己对下一步的估计（自举）。α 是学习率。这个更新学习的是最佳动作的价值，与实际采取了哪个动作无关；这叫做离策略（off-policy）学习。",
+   "math": "Q(s, a) ← Q(s, a) + α·(r + γ·max<sub>a'</sub> Q(s', a') − Q(s, a))，  α = 0.5"
+  },
+  "episode": {
+   "title": "回合",
+   "simple": "从起点到目标或掉进陷阱的一次尝试。",
+   "detail": "一个回合的回报是收集到的奖励之和。图中显示最近十个回合的平均值：随着智能体学习而上升。只要 ε > 0，偶尔的随机步就会一再把回报拉低。"
+  },
+  "policy": {
+   "title": "策略",
+   "simple": "告诉你在每个状态该做什么的规则。就是那些箭头。",
+   "detail": "从 Q 表读出策略很容易：在每个格子取 Q 最大的方向。学习完成后，智能体沿一条短路从起点走到目标，不会掉进陷阱。"
+  },
+  "generative": {
+   "title": "生成模型",
+   "simple": "学习数据长什么样，并生成新的、相似例子的模型。",
+   "detail": "分类器问“这是猫吗？”；生成模型说“给我画一只猫”。大多数图像生成器（Stable Diffusion、DALL·E、Midjourney）都是扩散模型；语言模型是文本的生成模型。",
+   "math": "x ~ p<sub>θ</sub>(x) ≈ p<sub>数据</sub>(x)"
+  },
+  "forward_diffusion": {
+   "title": "前向过程",
+   "simple": "一步一步给数据加噪声，直到只剩随机噪声。",
+   "detail": "这部分是固定的，不需要学习。对任意 t，都可以从干净数据一步算出 x_t。训练时模型随机选一个 t 和噪声，尝试从 x_t 预测噪声（或 x₀）。"
+  },
+  "noise_schedule": {
+   "title": "噪声计划",
+   "simple": "决定每一步保留多少信号、加入多少噪声的曲线。",
+   "detail": "√ᾱ_t 乘信号，√(1 − ᾱ_t) 乘噪声；两者平方之和总是 1。这里用 60 步的线性 β 调度；真实模型用 1000 步，还有余弦调度等选择。",
+   "math": "ᾱ<sub>t</sub> = Π<sub>s≤t</sub>(1 − β<sub>s</sub>)，  β<sub>t</sub>：10⁻⁴ → 0.12"
+  },
+  "reverse_diffusion": {
+   "title": "反向过程",
+   "simple": "从纯噪声开始，一步一步去掉噪声，生成一个新例子。",
+   "detail": "每一步模型看着 x_t，预测干净的数据，然后走到前一个、稍微干净一点的状态。这里用的是确定性的 DDIM 步；DDPM 每一步还会加一点新的噪声。随机的起点让每个样本各不相同。"
+  },
+  "denoiser": {
+   "title": "去噪器",
+   "simple": "看着一个带噪声的例子，预测它干净版本的部分。扩散模型中需要学习的部分。",
+   "detail": "在真实模型中它是一个神经网络（通常是 U-Net 或 Transformer）。这里用训练集的<b>理想</b>去噪器代替：它计算哪些训练样本可能产生了这个带噪声的点，并以这些权重求平均。橙色的点就是这个预测（x̂₀）。"
+  },
+  "memorization": {
+   "title": "记忆与泛化",
+   "simple": "完美的去噪器会原样还原训练样本；不会产生新东西。",
+   "detail": "在这节课里，生成的点恰好落在训练点上，图片也成了训练图片的副本。真实的神经网络无法精确学到这个理想解；正是因为这个“缺陷”，它们才能混合样本、生成新图片。复制训练数据在真实模型中也是一个被测量的风险。"
+  }
+ },
+ "lessons": {
+  "linreg": {
+   "steps": [
+    [
+     "问题",
+     "我们有一些点，想找到最贴合它们的直线。这条直线有两个旋钮：斜率 w 和截距 b。"
+    ],
+    [
+     "我们错得多离谱？",
+     "在每个点量出预测和真实之间的差距，平方后取平均。这个数字，也就是损失，就是模型的成绩。"
+    ],
+    [
+     "往哪走？",
+     "梯度指向损失上升最快的方向。它就是右边地图上的箭头。我们往反方向走。"
+    ],
+    [
+     "一小步",
+     "w 和 b 沿梯度反方向移动了一步，步长由 η 缩放。直线现在的位置稍微好了一点。"
+    ],
+    [
+     "一遍又一遍",
+     "一步又一步，右边的路径走进了山谷。现在在左边选 η = 0.3：会发生什么？再试试 η = 0.01。"
+    ],
+    [
+     "到达",
+     "梯度下降找到的直线非常接近用公式算出的最优直线。神经网络没有公式；这是唯一的办法。"
+    ]
+   ],
+   "q": "如果学习率太大会怎样？",
+   "options": [
+    "学习变快，结果总是更好",
+    "步子越过谷底，损失可能变大",
+    "什么都不变",
+    "模型会获得更多参数"
+   ]
+  },
+  "logreg": {
+   "steps": [
+    [
+     "一个神经元",
+     "逻辑回归就是单个神经元：一个加权和加一个 sigmoid。"
+    ],
+    [
+     "Sigmoid",
+     "z 越大，p 越接近 1。右边曲线上每个点都落在自己的 z 处。"
+    ],
+    [
+     "学习",
+     "梯度下降把直线放到两类之间；w 越大，sigmoid 越陡。"
+    ],
+    [
+     "边界",
+     "一个神经元画一条直线。要画圆，请去“神经网络”一课。"
+    ]
+   ],
+   "q": "逻辑回归的决策边界是什么形状？",
+   "options": [
+    "圆",
+    "直线",
+    "随机曲线",
+    "方框"
+   ]
+  },
+  "overfit": {
+   "steps": [
+    [
+     "两组数据",
+     "我们用蓝色的点训练，用橙色的方块检验。"
+    ],
+    [
+     "次数升高",
+     "次数越高，曲线越灵活。看看右边的两条误差曲线。"
+    ],
+    [
+     "U 形",
+     "训练误差一直下降；验证误差先降后升。"
+    ],
+    [
+     "选择",
+     "最好的模型按验证误差来选。现在用 λ = 0.01 再试一次。"
+    ]
+   ],
+   "q": "过拟合的迹象是什么？",
+   "options": [
+    "两个误差都很大",
+    "训练误差小，验证误差大",
+    "验证误差小于训练误差",
+    "模型完全学不会"
+   ]
+  },
+  "knn": {
+   "steps": [
+    [
+     "惰性学习",
+     "k-NN 训练时什么也不做，只存数据。"
+    ],
+    [
+     "邻居",
+     "找出离新点最近的 k 个点。"
+    ],
+    [
+     "投票",
+     "多数获胜。"
+    ],
+    [
+     "地图",
+     "在各处应用同样的规则就得到决策区域。比较 k = 1 和 k = 31。"
+    ]
+   ],
+   "q": "为什么 k = 1 时训练准确率是 100%？",
+   "options": [
+    "模型非常聪明",
+    "每个点都是自己最近的邻居",
+    "数据没有噪声",
+    "投票总是平局"
+   ]
+  },
+  "tree": {
+   "steps": [
+    [
+     "混杂的方块",
+     "一开始所有点都在一个方块里。基尼值衡量它有多混杂。"
+    ],
+    [
+     "搜索",
+     "尝试每个阈值；选出让基尼值下降最多的那个。"
+    ],
+    [
+     "分裂",
+     "方块被切成两半，每一半重复同样的工作。"
+    ],
+    [
+     "树",
+     "结果是一棵是/否问题的树。试试其他深度。"
+    ]
+   ],
+   "q": "决策树如何选择分裂？",
+   "options": [
+    "随机",
+    "让基尼不纯度下降最多的阈值",
+    "最长的边",
+    "让数量平衡的阈值"
+   ]
+  },
+  "kmeans": {
+   "steps": [
+    [
+     "没有标签",
+     "我们不知道任何点属于哪一组。这是无监督学习：算法会自己找出结构。"
+    ],
+    [
+     "随机的中心",
+     "随机选了 k 个点作为中心。结果可能取决于这个选择。"
+    ],
+    [
+     "加入最近的",
+     "每个点都取最近中心的颜色。"
+    ],
+    [
+     "走到中间",
+     "每个中心移到自己组的平均位置。然后重新分配……这两步交替进行。"
+    ],
+    [
+     "停止",
+     "当没有点再换组时，算法结束。现在把 k 设成和真实组数不同，看看会发生什么。"
+    ]
+   ],
+   "q": "每一轮 k 均值的中心移到哪里？",
+   "options": [
+    "移到最远的点",
+    "随便移到某处",
+    "移到组内各点的平均位置",
+    "移到其他中心的中间"
+   ]
+  },
+  "mlp": {
+   "steps": [
+    [
+     "一条直线不够",
+     "没有哪一条直线能单独分开这两类。我们来试试带一个隐藏层的网络。"
+    ],
+    [
+     "前向传播",
+     "跟着一个点走：输入乘以权重再相加……"
+    ],
+    [
+     "弯曲",
+     "……再被 tanh 压缩。这个非线性步骤就是弯曲边界的秘密。"
+    ],
+    [
+     "误差往回流",
+     "计算出损失；反向传播找出每个权重该承担的责任。"
+    ],
+    [
+     "学习",
+     "几百步之后，边界贴合了数据的形状。看看损失曲线。"
+    ],
+    [
+     "部分之和",
+     "细线是隐藏神经元的直线。把隐藏神经元设为 2，试试圆或螺旋。"
+    ]
+   ],
+   "q": "如果没有激活函数（tanh），网络能画出什么？",
+   "options": [
+    "更复杂的边界",
+    "只有一条直线",
+    "什么都画不了；它不能运行",
+    "只有圆"
+   ]
+  },
+  "conv": {
+   "steps": [
+    [
+     "图片",
+     "图片是一张数字网格。"
+    ],
+    [
+     "滤波器",
+     "3×3 的滤波器在寻找一种图案。"
+    ],
+    [
+     "滑动",
+     "在每个位置，滤波器做乘法和加法。"
+    ],
+    [
+     "缩小",
+     "ReLU 和最大池化简化了特征图。选另一个滤波器比较一下。"
+    ]
+   ],
+   "q": "为什么在每个位置都用同一个滤波器？",
+   "options": [
+    "偶然",
+    "这样无论图案在图片哪里都能找到",
+    "为了缩小图片",
+    "为了分离颜色"
+   ]
+  },
+  "tokens": {
+   "steps": [
+    [
+     "模型不读字母",
+     "语言模型把文本看作一串数字。首先要把文本切成小块。"
+    ],
+    [
+     "从字符开始",
+     "每个词被拆成单个字符。这样文本会是一个很长的序列。"
+    ],
+    [
+     "计数与合并",
+     "最常挨在一起的两个片段合并成一个。"
+    ],
+    [
+     "词形出现了",
+     "经过几次合并，常见的词根和词尾（中文里是常用词）变成了词元。输入你自己的文本试试。"
+    ]
+   ],
+   "q": "BPE 每一步合并哪两个片段？",
+   "options": [
+    "字母表中的前两个字母",
+    "在文本中最常挨在一起的那一对",
+    "随机的一对",
+    "最长的两个词"
+   ]
+  },
+  "embed": {
+   "steps": [
+    [
+     "物以类聚",
+     "我们通过一个词周围的词来认识它。"
+    ],
+    [
+     "计数",
+     "窗口内的每对词都被计数。"
+    ],
+    [
+     "修正",
+     "PPMI 去掉偶然造成的频率。"
+    ],
+    [
+     "地图",
+     "SVD 给每个词一个向量；向量接近的是相似的词。"
+    ]
+   ],
+   "q": "余弦相似度衡量什么？",
+   "options": [
+    "向量的长度",
+    "向量方向有多相似",
+    "词的长度",
+    "词出现得有多频繁"
+   ]
+  },
+  "attention": {
+   "steps": [
+    [
+     "词变成了数字",
+     "每个词都有一个嵌入向量。最后两个数是它的位置。"
+    ],
+    [
+     "问题、标签、内容",
+     "每个词产生三个向量：Q（我在找什么）、K（我是什么）、V（我传递什么）。"
+    ],
+    [
+     "谁和谁匹配？",
+     "一个词的问题和每个标签作比较；softmax 把结果变成百分比。"
+    ],
+    [
+     "上下文",
+     "词收集它所看的那些词的信息。代词现在带上了它所指的东西。"
+    ],
+    [
+     "地图",
+     "地图的每一行是一个词的注意力。打开因果掩码，看看 GPT 是怎么看的。"
+    ]
+   ],
+   "q": "在注意力中，一个词的输出是怎么算出来的？",
+   "options": [
+    "复制分数最高的那个词",
+    "按注意力加权的值向量之和",
+    "所有嵌入的平均值",
+    "查询与键的差"
+   ]
+  },
+  "block": {
+   "steps": [
+    [
+     "头",
+     "三个头提出三个不同的问题。"
+    ],
+    [
+     "残差",
+     "结果加回到输入上并做归一化。"
+    ],
+    [
+     "FFN",
+     "每个词都经过自己的小神经网络。"
+    ],
+    [
+     "再来",
+     "输出和输入形状相同：积木可以叠起来。"
+    ]
+   ],
+   "q": "残差连接做什么？",
+   "options": [
+    "跳过这一层并丢掉它的输出",
+    "把这一层的输出加到它的输入上",
+    "给词排序",
+    "重置权重"
+   ]
+  },
+  "learnattn": {
+   "steps": [
+    [
+     "任务",
+     "要找的是和查询形状相同的方块的值。"
+    ],
+    [
+     "随机",
+     "一开始注意力散落各处。"
+    ],
+    [
+     "学习",
+     "梯度下降调整 W_Q 和 W_K；注意力集中到正确的方块上。"
+    ],
+    [
+     "规则",
+     "表格的对角线：模型自己找到了规则。"
+    ]
+   ],
+   "q": "这节课里的注意力规则是谁写的？",
+   "options": [
+    "程序员手写的",
+    "没有人；它是训练学出来的",
+    "它一直是随机的",
+    "Softmax"
+   ]
+  },
+  "sampling": {
+   "steps": [
+    [
+     "只有一件事：下一个词",
+     "语言模型只做这一件事：给下一个词的每个候选打分。"
+    ],
+    [
+     "温度",
+     "分数除以 T。在左边改变 T，看看柱子如何变化。"
+    ],
+    [
+     "概率",
+     "softmax 把分数变成概率。"
+    ],
+    [
+     "骰子",
+     "抽一个随机数，选出一个词。最可能的词不一定被选中！"
+    ],
+    [
+     "一个词接一个词",
+     "选出的词被接上，同样的循环再来一遍。ChatGPT 也是这样写作的。"
+    ]
+   ],
+   "q": "温度（T）升高时会发生什么？",
+   "options": [
+    "模型总是选最可能的词",
+    "分布变平，不太可能的词被选中的次数更多",
+    "模型运行得更快",
+    "词表变大"
+   ]
+  },
+  "beam": {
+   "steps": [
+    [
+     "两种方法",
+     "贪心沿一条路走，束搜索同时带着 B 条。"
+    ],
+    [
+     "扩展",
+     "给每条路径加上可能的后续。"
+    ],
+    [
+     "剪枝",
+     "保留最好的 B 条路径。"
+    ],
+    [
+     "区别",
+     "束搜索能找到更可能的句子。B = 1 时它就成了贪心。"
+    ]
+   ],
+   "q": "B = 1 的束搜索是什么？",
+   "options": [
+    "采样",
+    "贪心解码",
+    "Top-k",
+    "什么也不是"
+   ]
+  },
+  "qlearn": {
+   "steps": [
+    [
+     "世界",
+     "智能体不知道规则；它通过尝试找到奖励。"
+    ],
+    [
+     "一步",
+     "每一步更新 Q 表中的一个格子。"
+    ],
+    [
+     "扩散开来",
+     "价值从目标向后传播。"
+    ],
+    [
+     "策略",
+     "沿着最大的 Q 走就能到达目标。试试其他的 ε。"
+    ]
+   ],
+   "q": "在 ε-贪心选择中，ε 决定什么？",
+   "options": [
+    "奖励的大小",
+    "随机探索的概率",
+    "学习率",
+    "网格的大小"
+   ]
+  },
+  "diffusion": {
+   "steps": [
+    [
+     "数据",
+     "模型将学会生成与这些数据相似的东西。"
+    ],
+    [
+     "加噪声",
+     "在前向过程中，形状消失在噪声里。"
+    ],
+    [
+     "去噪声",
+     "在反向过程中，噪声被一步步清除。"
+    ],
+    [
+     "结果",
+     "从噪声中长出形状。也试试小图片。"
+    ]
+   ],
+   "q": "扩散模型的哪一部分是学出来的？",
+   "options": [
+    "前向过程",
+    "去噪器",
+    "噪声调度",
+    "随机起点"
+   ]
+  }
+ }
+}

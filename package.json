@@ -1,6 +1,6 @@
 {
   "name": "mindz-js",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Learn AI by watching it think: gradient descent and BPE tokenization recorded step by step with real numbers, the same runs as the mindz desktop app.",
   "type": "module",
   "main": "js/index.js",

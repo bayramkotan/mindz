@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mindz"
-version = "0.0.2"
+version = "0.0.3"
 description = "Learn AI by watching it think: 17 step-by-step lessons from linear regression to Transformers, Q-learning and diffusion, with play, pause and scrub, in ten languages."
 readme = "README.md"
 requires-python = ">=3.10"

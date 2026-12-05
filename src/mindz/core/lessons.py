@@ -1,4 +1,5 @@
-"""A guided lesson for every topic: steps tied to moments of the run, and a question."""
+"""A guided lesson for every topic: steps tied to moments of the run, and a question.
+Turkish and English here; the other languages in locales/<code>.json under "lessons"."""
 from __future__ import annotations
 
 L = {
@@ -128,8 +129,17 @@ L = {
 
 
 def lesson(topic: str, lang: str):
+    """Steps and question of a topic's lesson. Turkish and English live here; the other
+    languages translate the English lesson in their locale file ("lessons"), keeping its
+    phases and the index of the right answer."""
     entry = L.get(topic, {})
     steps, quiz = entry.get(lang) or entry.get("en") or ([], None)
+    if lang not in entry and steps:
+        from .i18n import locale
+        loc = locale(lang).get("lessons", {}).get(topic)
+        if loc and len(loc["steps"]) == len(steps) and len(loc["options"]) == len(quiz["options"]):
+            steps = [(t, x, ph) for (t, x), (_, _, ph) in zip(loc["steps"], steps)]
+            quiz = {"q": loc["q"], "options": list(loc["options"]), "answer": quiz["answer"]}
     return [{"title": t, "text": x, "phase": p} for t, x, p in steps], quiz
 
 

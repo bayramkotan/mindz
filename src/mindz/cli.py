@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     from .settings import system_lang
 
     ap = argparse.ArgumentParser(prog="mindz", description="Learn AI step by step: ML, neural networks, NLP, Transformers")
-    ap.add_argument("--lang", choices=list(LANGS), default=None, help="tr or en")
+    ap.add_argument("--lang", choices=list(LANGS), default=None, help="tr, en, az, de, fr, es, ru, ar, fa or zh")
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("topics")
     r = sub.add_parser("run")

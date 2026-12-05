@@ -1,248 +1,1836 @@
-{"ui": {
-"app_tagline": "IA, paso a paso",
-"ch_ml": "APRENDIZAJE AUTOMÁTICO", "ch_dl": "APRENDIZAJE PROFUNDO", "ch_nlp": "LENGUAJE (PLN)", "ch_transformer": "TRANSFORMER · LLM",
-"ch_rl": "APRENDIZAJE POR REFUERZO", "ch_gen": "MODELOS GENERATIVOS",
-"mch_ml": "Aprendizaje automático", "mch_dl": "Aprendizaje profundo", "mch_nlp": "Lenguaje (PLN)", "mch_transformer": "Transformer · LLM",
-"mch_rl": "Aprendizaje por refuerzo", "mch_gen": "Modelos generativos",
-"linreg": "Regresión lineal", "linreg_sub": "Aprender con descenso de gradiente",
-"kmeans": "K-medias", "kmeans_sub": "Agrupar datos sin etiquetas",
-"mlp": "Red neuronal", "mlp_sub": "Una capa oculta traza una frontera",
-"tokens": "Tokenización", "tokens_sub": "BPE · cortar el texto en piezas",
-"attention": "Autoatención", "attention_sub": "Las palabras se miran entre sí",
-"sampling": "Siguiente palabra", "sampling_sub": "Temperatura · top-k · muestreo",
-"logreg": "Regresión logística", "logreg_sub": "Una neurona, una recta y una sigmoide",
-"overfit": "Sobreajuste", "overfit_sub": "Error de entrenamiento vs validación",
-"knn": "k vecinos más cercanos", "knn_sub": "Los vecinos votan",
-"tree": "Árbol de decisión", "tree_sub": "Corte a corte con Gini",
-"conv": "Convolución", "conv_sub": "Un filtro se desliza sobre una imagen",
-"embed": "Vectores de palabras", "embed_sub": "Palabras que aparecen juntas",
-"block": "Bloque Transformer", "block_sub": "Atención multicabeza + FFN",
-"learnattn": "La atención aprende", "learnattn_sub": "W_Q y W_K por entrenamiento",
-"beam": "Búsqueda en haz", "beam_sub": "Frente a la elección voraz",
-"qlearn": "Q-learning", "qlearn_sub": "Un agente encuentra su camino",
-"diffusion": "Difusión", "diffusion_sub": "Crear datos a partir de ruido",
-"params": "AJUSTES",
-"p_lr": "Tasa de aprendizaje η", "p_steps": "Pasos", "p_noise": "Ruido", "p_seed": "Semilla", "p_k": "Grupos k",
-"p_blobs": "Grupos reales", "p_dataset": "Datos", "p_hidden": "Neuronas ocultas", "p_text": "Texto", "p_merges": "Fusiones",
-"p_sentence": "Frase", "p_causal": "Máscara causal (como GPT)", "p_start": "Primera palabra", "p_temperature": "Temperatura T",
-"p_top_k": "Top-k", "p_length": "Longitud", "p_lam": "Regularización λ", "p_image": "Imagen", "p_kernel": "Filtro",
-"p_word": "Palabra", "p_width": "Ancho del haz B", "p_epsilon": "Exploración ε", "p_shape": "Datos", "p_method": "Método",
-"p_top_p": "Top-p", "p_depth": "Profundidad máxima",
-"topk_off": "apagado",
-"ds_xor": "XOR · cuatro esquinas", "ds_circle": "Círculo", "ds_moons": "Dos lunas", "ds_spiral": "Espiral", "ds_blobs": "Tres grupos",
-"img_smile": "Carita", "img_house": "Casa", "img_seven": "Dígito siete", "img_cross": "Cruz",
-"k_vertical": "Borde vertical", "k_horizontal": "Borde horizontal", "k_diagonal": "Borde diagonal", "k_blur": "Desenfocar",
-"k_sharpen": "Enfocar", "shape_spiral": "Espiral", "shape_ring": "Anillo", "shape_moons": "Dos lunas", "shape_images": "Imágenes pequeñas",
-"m_sample": "Muestreo", "m_greedy": "Voraz (argmax)",
-"text_hint": "Escribe tu texto y pulsa Enter", "sentence_hint": "Escribe tu frase y pulsa Enter",
-"presets": "Ejemplos", "apply": "Aplicar", "concepts": "CONCEPTOS", "now": "AHORA", "formula": "OPERACIÓN",
-"explain": "EXPLICACIÓN", "level_simple": "Sencillo", "level_detail": "Detallado", "level_math": "Matemáticas",
-"tab_explain": "Explicación", "tab_lesson": "Lección", "related": "Conceptos relacionados", "more": "Más →",
-"follow": "Seguir el paso", "click_hint": "Haz clic en cualquier parte del diagrama", "step": "Paso", "speed": "Velocidad",
-"lesson_go": "Mostrar en el diagrama", "next": "Siguiente", "prev": "Atrás", "quiz": "PREGUNTA", "check": "Comprobar",
-"right": "¡Correcto!", "try_again": "Inténtalo de nuevo",
-"menu_file": "&Archivo", "menu_view": "&Ver", "menu_play": "&Reproducción", "menu_topic": "&Tema", "menu_learn": "Apr&ender",
-"menu_help": "A&yuda", "settings": "Ajustes…", "quit": "Salir", "theme": "Tema visual", "language": "Idioma",
-"show_left": "Mostrar panel izquierdo", "show_right": "Mostrar panel derecho", "play_pause": "Reproducir / Pausa",
-"step_fwd": "Paso adelante", "step_back": "Paso atrás", "to_start": "Ir al inicio", "to_end": "Ir al final",
-"faster": "Más rápido", "slower": "Más lento", "loop": "Bucle", "lesson": "Lección de este tema",
-"reset_params": "Restablecer ajustes", "shortcuts": "Atajos de teclado", "check_updates": "Buscar actualizaciones…",
-"about": "Acerca de mindz", "theme_mint": "Menta", "theme_night": "Noche", "theme_paper": "Papel", "theme_dusk": "Atardecer",
-"theme_fjord": "Fiordo", "theme_oled": "Negro OLED", "theme_sepia": "Sepia", "theme_forest": "Bosque",
-"theme_contrast": "Alto contraste", "appearance": "Apariencia", "playback": "Reproducción", "ui_font": "Fuente de la interfaz",
-"mono_font": "Fuente de números y fórmulas", "ui_scale": "Tamaño de la interfaz", "diagram_scale": "Tamaño del texto del diagrama",
-"default_speed": "Velocidad predeterminada", "reset_defaults": "Valores predeterminados", "close": "Cerrar",
-"shortcuts_text": "Espacio — reproducir / pausa\n← / → — paso atrás / adelante\nInicio / Fin — inicio / final\n+ / − — más rápido / más lento\nL — bucle\n1 … 9 — los nueve primeros temas\nF1 / F2 / F3 — Sencillo / Detallado / Matemáticas\nCtrl+B / Ctrl+E — panel izquierdo / derecho\nCtrl+L — lección\nCtrl+, — ajustes\nCtrl+Q — salir",
-"about_text": "<b>mindz {v}</b><br><br>Aprende IA viéndola pensar: aprendizaje automático, redes neuronales, tokenización, atención y modelos de lenguaje, con cálculos reales, paso a paso.<br><br>© 2026 Bayram Kotan · licencia MIT<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
-"upd_checking": "Buscando actualizaciones…", "upd_fail": "No se pudo comprobar: {err}",
-"upd_new": "Hay una versión nueva: {new} (instalada: {cur}).<br><br>Para actualizar: <code>pip install -U mindz</code>",
-"upd_latest": "Tienes la última versión ({v}).",
-"guessed": "supuesto", "loss": "pérdida", "accuracy": "exactitud", "epoch": "época", "iteration": "iteración",
-"class0": "clase 0", "class1": "clase 1", "vocab": "VOCABULARIO", "pairs": "PARES MÁS FRECUENTES", "words": "PALABRAS",
-"text_so_far": "TEXTO GENERADO", "others": "otras", "cum": "probabilidad acumulada", "gd_path": "camino del descenso de gradiente",
-"best": "mejor", "loss_surface": "SUPERFICIE DE PÉRDIDA  L(w, b)", "data_line": "DATOS Y RECTA", "loss_curve": "PÉRDIDA",
-"network": "RED", "region": "REGIÓN DE DECISIÓN", "embedding": "EMBEDDING X", "matrix_q": "Q", "matrix_k": "K", "matrix_v": "V",
-"scores": "PUNTUACIONES", "weights_a": "PESOS DE ATENCIÓN", "output_o": "SALIDA O", "tokens_n": "tokens", "chars_n": "caracteres",
-"diverged": "divergió",
-"train": "entrenamiento", "validation": "validación", "truth": "curva real", "error_vs_degree": "ERROR · GRADO DEL POLINOMIO",
-"degree": "grado", "nearest": "MÁS CERCANOS", "votes": "votos", "gini_scan": "BARRIDO DE GINI", "tree_panel": "ÁRBOL",
-"input_image": "IMAGEN DE ENTRADA X", "filter": "FILTRO", "feature_map": "MAPA DE CARACTERÍSTICAS",
-"conv_note": "El mismo filtro 3×3 se usa en toda la imagen; la red aprende estos filtros. Una CNN apila estas capas: bordes → formas → objetos. Para las CNN en detalle, mira la aplicación neurz.",
-"corpus_title": "TEXTO", "cooc": "COAPARICIONES", "word_map": "MAPA DE PALABRAS (2-D)",
-"heads": "TRES CABEZAS DE ATENCIÓN", "head_who": "quién / qué", "head_belongs": "pertenece a", "head_pos": "posición",
-"block_flow": "DENTRO DEL BLOQUE", "one_example": "UN EJEMPLO",
-"qk_note": "Fila: tipo de la consulta · columna: tipo de la clave. Si la diagonal se ilumina, el modelo aprendió solo la regla «busca el mismo tipo».",
-"learnattn_note": "No se escribió ninguna regla: W_Q y W_K empezaron al azar y se aprendieron por descenso de gradiente solo con las respuestas correctas. Así se entrena cada cabeza de atención de un gran modelo de lenguaje.",
-"beam_tree": "ÁRBOL DE BÚSQUEDA", "beam_vs_greedy": "RESULTADO", "greedy_label": "voraz",
-"agent_step": "EL PASO DEL AGENTE", "state": "estado s", "action": "acción a", "reward": "recompensa r",
-"next_state": "nuevo estado s'", "explore": "explorar", "exploit": "explotar",
-"ql_note": "Los cuatro números de una celda son los valores Q(s, a) de cada dirección; el color muestra el mejor. Con probabilidad ε = {eps} el agente se mueve al azar; si no, elige el mejor movimiento que conoce. Las recompensas están en la meta y las trampas; su valor se propaga hacia atrás.",
-"returns": "RETORNO POR EPISODIO", "episode_axis": "episodio (media de 10)", "samples": "MUESTRAS GENERADAS",
-"training_data": "DATOS DE ENTRENAMIENTO", "noise_schedule": "PLAN DE RUIDO", "signal": "señal", "noise_word": "ruido",
-"diff_note_fwd": "El proceso directo no se aprende: se añade ruido gaussiano paso a paso hasta que solo queda ruido. El trabajo del modelo es aprender a deshacerlo.",
-"diff_note_rev": "El proceso inverso parte de ruido puro. En cada paso el eliminador de ruido predice x̂₀ (naranja) y se calcula un x_(t−1) algo más limpio. Aquí se usa el eliminador ideal del conjunto de entrenamiento; los modelos reales entrenan una red neuronal."
-},
-"phases": {
-"lr_data": ["Datos", "Tenemos {n} puntos, cada uno un x con su y. Buscamos la <b>recta</b> que mejor se ajusta para predecir y de un x nuevo."],
-"lr_init": ["Un inicio al azar", "El modelo es una recta: ŷ = w·x + b. Hay que aprender la pendiente <b>w</b> y la ordenada <b>b</b>. Empezamos mal a propósito: w = {w}, b = {b}."],
-"lr_predict": ["Predicción", "El modelo predice cada punto: ŷ = w·x + b. Las predicciones están sobre la recta actual."],
-"lr_error": ["Error", "En cada punto, la diferencia entre predicción y realidad: <b>e = ŷ − y</b>. Las líneas verticales muestran estos errores."],
-"lr_loss": ["Pérdida (MSE)", "La media de los errores al cuadrado se vuelve un número: <b>L = {loss}</b>. Aprender es hacer pequeño este número."],
-"lr_grad": ["Gradiente", "¿Cuánto cambia la pérdida si w y b cambian un poco? <b>∂L/∂w = {dw}</b>, <b>∂L/∂b = {db}</b>. El gradiente apunta cuesta arriba."],
-"lr_update": ["Actualización", "Un paso pequeño <b>contra</b> el gradiente: w ← w − η·∂L/∂w. η = {lr}. Nuevo: w = {w}, b = {b}."],
-"lr_step": ["Paso {k}", "El mismo bucle: predecir, error, gradiente, actualizar. Pérdida <b>{loss}</b>; w = {w}, b = {b}."],
-"lr_diverged": ["¡Divergió!", "η = {lr} es demasiado grande: cada paso salta por encima del fondo del valle y la pérdida explota. Reduce la tasa de aprendizaje."],
-"lr_done": ["Resultado", "El descenso de gradiente encontró w = {w}, b = {b}. La mejor solución calculada directamente: w = {wo}, b = {bo}."],
-"km_data": ["Datos sin etiquetas", "{n} puntos sin etiqueta. K-medias los repartirá solo en <b>k = {k}</b> grupos."],
-"km_init": ["Centros iniciales", "{k} puntos al azar son los centros (μ). Una mala elección puede terminar mal; prueba otra semilla."],
-"km_assign": ["Ronda {it} · asignar", "Cada punto toma el color de su centro más <b>cercano</b>. {changed} puntos cambiaron de grupo."],
-"km_update": ["Ronda {it} · mover los centros", "Cada centro va a la <b>media</b> de su grupo. J = {J}."],
-"km_done": ["Convergió", "En la ronda {it} ningún punto cambió de grupo. J final = {J}."],
-"nn_data": ["Dos clases", "{n} puntos de dos colores. Ninguna <b>recta sola</b> los separa; hace falta una red con capa oculta."],
-"nn_init": ["Pesos al azar", "La red tiene {h} neuronas ocultas. Todos los pesos son aleatorios."],
-"nn_input": ["Un ejemplo: la entrada", "Sigamos un punto: x = ({x1}, {x2}), la respuesta correcta es y = {yv}."],
-"nn_hidden": ["Capa oculta: suma ponderada", "Cada neurona oculta multiplica las entradas por sus pesos, las suma y añade un sesgo: z = W₁·x + b₁."],
-"nn_act": ["Activación: tanh", "Cada z pasa por tanh, entre −1 y 1. Sin este paso <b>no lineal</b> la red solo dibujaría una recta."],
-"nn_out": ["Neurona de salida", "Las salidas ocultas se ponderan y suman; la sigmoide da una probabilidad: ŷ = {o}."],
-"nn_loss": ["Pérdida: entropía cruzada", "Cuán equivocadas son las respuestas: L = {loss}."],
-"nn_backward": ["Retropropagación", "El error fluye <b>hacia atrás</b> de la salida a la entrada; la regla de la cadena da la parte de cada peso."],
-"nn_update": ["Un paso de aprendizaje", "Cada peso dio un pequeño paso contra su gradiente (η = {lr})."],
-"nn_epoch": ["Época {ep}", "La red vio los datos {ep} veces. Pérdida <b>{loss}</b>, exactitud <b>{acc} %</b>."],
-"nn_done": ["Aprendido", "Exactitud {acc} %. Las líneas finas son las rectas de las {h} neuronas ocultas; la salida las combina en una frontera curva."],
-"tk_text": ["Texto bruto", "El texto tiene {n} palabras. Un modelo de lenguaje primero lo corta en <b>tokens</b> numerados."],
-"tk_split": ["Dividir en caracteres", "Cada palabra se divide en caracteres; ▁ marca el inicio de palabra. Vocabulario inicial: {nv} tokens."],
-"tk_count": ["Fusión {m} · contar pares", "Se cuenta cada par vecino. Gana el más frecuente: <b>{a}{b}</b> ({bc} veces)."],
-"tk_merge": ["Fusión {m} · {ab}", "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>. El par se vuelve un solo token y entra al vocabulario."],
-"tk_done": ["Identificadores", "{ntok} tokens en lugar de {chars} caracteres. Los modelos reales tienen de 30 000 a 200 000 tokens."],
-"at_embed": ["Embedding", "Cada una de las {n} palabras es un vector. Aquí cada dimensión tiene un significado; las dos últimas llevan la <b>posición</b>."],
-"at_q": ["Consulta (Q)", "Cada palabra por W_Q se vuelve una <b>pregunta</b>: «¿qué busco?»"],
-"at_k": ["Clave (K)", "Cada palabra por W_K se vuelve una <b>etiqueta</b>: «¿qué soy?»"],
-"at_v": ["Valor (V)", "Cada palabra por W_V se vuelve su <b>contenido</b>."],
-"at_score": ["Puntuaciones de «{w}»", "La pregunta de «{w}» se multiplica por la clave de cada palabra."],
-"at_softmax": ["«{w}» · softmax", "Softmax da pesos que suman 1. «{w}» mira sobre todo a <b>«{top}»</b> ({p} %)."],
-"at_mix": ["«{w}» · nuevo significado", "La salida de «{w}» es la suma ponderada de los valores, sobre todo de «{top}»."],
-"at_done": ["Mapa de atención", "Cada fila muestra adónde mira una palabra. Un Transformer lo repite en muchas cabezas y capas."],
-"sp_start": ["Un modelo de lenguaje", "Este pequeño modelo contó qué palabra sigue a cuál ({nv} palabras). Escribe a partir de «{w}»."],
-"sp_logits": ["Palabra {n} · logits", "Cada palabra que puede seguir a «{prev}» tiene una puntuación (logit)."],
-"sp_temp": ["Temperatura T = {T}", "Los logits se dividen por T. T pequeña: modelo seguro; T grande: palabras sorprendentes."],
-"sp_softmax": ["Probabilidades", "La palabra más probable: «{top}» ({pp} %); fuera de la lista: {rest} %."],
-"sp_topk": ["Top-{k}", "Solo quedan las {k} palabras más probables, reescaladas."],
-"sp_sample": ["Tirar el dado", "Un número al azar entre 0 y 1: u = {u}. Donde cae u en la barra acumulada: <b>«{w}»</b> ({pw} %)."],
-"sp_append": ["Añadir", "«{w}» se añade. Los modelos de lenguaje escriben <b>un token</b> a la vez."],
-"sp_done": ["Texto generado", "El texto con T = {T}. Prueba otras temperaturas o semillas."],
-"sp_topp": ["Top-p = {P}", "Se suman las probabilidades de mayor a menor; se queda el conjunto más pequeño que llega a {P} ({nk} palabras)."],
-"sp_greedy": ["Elección voraz", "Sin dado: se toma la palabra más probable «{w}» ({pw} %)."],
-"lg_data": ["Dos clases", "{n} puntos, dos clases. Esta vez una recta puede bastar: eso hace la <b>regresión logística</b>."],
-"lg_init": ["Una neurona, una recta", "Modelo: z = w₁x₁ + w₂x₂ + b, luego p = σ(z). z = 0 es una recta; w es perpendicular a ella."],
-"lg_z": ["Un punto: z", "Como la distancia con signo del punto a la recta: z = {z}."],
-"lg_sigmoid": ["Sigmoide", "σ(z) lleva cualquier número a 0…1: p = {p}. La respuesta correcta es y = {yv}."],
-"lg_loss": ["Pérdida", "Entropía cruzada L = {loss}."],
-"lg_grad": ["Gradiente", "El gradiente es sencillo: la media de (p − y)·x."],
-"lg_update": ["Actualización", "w y b dieron un paso contra el gradiente (η = {lr})."],
-"lg_epoch": ["Época {ep}", "Pérdida {loss}, exactitud {acc} %. w crece y la sigmoide se vuelve más empinada."],
-"lg_done": ["Resultado", "Exactitud {acc} %. Una neurona traza una recta; para un círculo hace falta una capa oculta."],
-"of_data": ["Entrenamiento y validación", "Se entrena con los puntos azules; los cuadrados naranjas son datos de <b>validación</b>."],
-"of_fit": ["Polinomio de grado {d}", "Error de entrenamiento {et}, de validación {ev}. Lo que importa es el error de validación."],
-"of_done": ["Mejor grado: {best}", "El error de validación es mínimo en el grado {best} (MSE {ev}). λ = {lam}."],
-"kn_data": ["Puntos etiquetados", "{n} puntos y sus clases. k-NN solo guarda los datos. k = {k}."],
-"kn_query": ["Punto nuevo {qn}", "La estrella es un punto nuevo de clase desconocida."],
-"kn_dist": ["Distancias", "Se calcula la distancia euclídea a cada punto de entrenamiento."],
-"kn_nearest": ["Los {k} más cercanos", "Se eligen los {k} puntos más cercanos; el círculo los rodea (radio {r})."],
-"kn_vote": ["Votación", "Los vecinos votan ({votes}). Gana la mayoría: clase {c}."],
-"kn_map": ["Todo el plano", "La misma regla aplicada en todas partes, con k = {k}."],
-"kn_done": ["El efecto de k", "Exactitud de entrenamiento {tr} %, leave-one-out {lo} %."],
-"tr_data": ["Una caja mezclada", "Todos los puntos en una caja. Impureza de Gini {g}."],
-"tr_scan": ["Nodo {nid} · barrido", "Se probó cada umbral. El mejor: <b>{feat} ≤ {thr}</b> (Gini {g0} → {g})."],
-"tr_split": ["Cortar: {feat} ≤ {thr}", "La caja se corta en dos; Gini bajó {gain}."],
-"tr_done": ["El árbol", "{leaves} hojas, profundidad como mucho {depth}, exactitud {acc} %."],
-"cv_image": ["Imagen", "Una imagen es una cuadrícula de números: aquí 10×10 píxeles."],
-"cv_kernel": ["Filtro", "Un filtro 3×3: {kernel}."],
-"cv_slide": ["Deslizar · y[0,{c}]", "Los números superpuestos se multiplican y suman: y = {v}."],
-"cv_row": ["Fila {row}", "Lo mismo en toda la fila."],
-"cv_relu": ["ReLU", "Los valores negativos pasan a cero ({neg} celdas)."],
-"cv_pool": ["Max-pooling", "Se queda el máximo de cada bloque 2×2."],
-"cv_done": ["Una capa de CNN", "{a} píxeles → {b} números."],
-"em_corpus": ["Texto", "{n} frases, {nv} palabras distintas. «Conocerás una palabra por sus compañías.»"],
-"em_window": ["Ventana: «{w}»", "Se cuentan los vecinos a ±2 de «{w}»: {ctx}."],
-"em_counts": ["Tabla de conteos", "Cuántas veces apareció cada par de palabras cerca."],
-"em_ppmi": ["PPMI", "«¿Cuánto más a menudo que el azar?»"],
-"em_svd": ["A un mapa", "La SVD comprime la tabla: cada palabra se vuelve un vector corto."],
-"em_near": ["¿Quién está cerca de «{word}»?", "Similitud coseno: los más cercanos son {n1}, {n2}, {n3}."],
-"em_done": ["Vectores de palabras", "Con textos grandes aparecen relaciones como «rey − hombre + mujer ≈ reina»."],
-"bl_input": ["Entrada", "{n} palabras, cada una un vector de 8 números."],
-"bl_head": ["Cabeza {h}", "Esta cabeza tiene sus propios W_Q, W_K. Ejemplo: {ex}."],
-"bl_concat": ["Unir las cabezas", "Las salidas de las tres cabezas lado a lado: 12 números por palabra."],
-"bl_proj": ["W_O", "Una matriz devuelve 12 números a 8."],
-"bl_res1": ["Conexión residual", "La salida de la atención se <b>suma</b> a la entrada: X + MHA(X)."],
-"bl_norm1": ["Normalización de capa", "Cada fila se lleva a media 0 y desviación 1."],
-"bl_ffn1": ["Red feed-forward (1)", "Cada palabra sola: 8 → 16 y ReLU ({alive} % activas)."],
-"bl_ffn2": ["Red feed-forward (2)", "16 → 8 de nuevo."],
-"bl_res2": ["Residual otra vez", "La salida de la FFN también se suma."],
-"bl_norm2": ["Normalizar", "Última normalización de capa."],
-"bl_done": ["Un bloque listo", "Atención + FFN, con residuales y normalización. Los grandes modelos apilan decenas de bloques."],
-"la_task": ["La tarea", "Se pide el valor de la <b>misma forma</b> que la consulta. {n} ejemplos."],
-"la_init": ["Inicio al azar", "W_Q y W_K son aleatorios."],
-"la_forward": ["Pasada hacia delante", "Predicción ŷ = {pred}, respuesta correcta {yv}."],
-"la_backward": ["Retropropagación", "El error (L = {loss}) vuelve a través de softmax hasta W_Q y W_K."],
-"la_epoch": ["Época {ep}", "Pérdida {loss}, exactitud {acc} %."],
-"la_done": ["Aprendido", "Exactitud {acc} %. Diagonal menos el resto: {diag}."],
-"bm_start": ["Dos caminos", "El voraz toma la palabra más probable; el haz lleva los B mejores caminos (B = {B})."],
-"bm_expand": ["Paso {step} · expandir", "Se añadieron continuaciones de cada camino ({n} candidatos)."],
-"bm_prune": ["Paso {step} · podar", "Quedan los B mejores. El mejor: «{best}» ({bs})."],
-"bm_done": ["Comparación", "Haz: «{best}» ({bs}). Voraz: «{gtext}» ({gsc})."],
-"ql_world": ["Mundo en cuadrícula", "El agente empieza abajo a la izquierda. Meta +1, trampas −1, cada paso −0,04."],
-"ql_step": ["Un paso: {a}", "En {s} el agente fue {a} ({kind}), recibió {r} y llegó a {s2}. Q(s, a) = {q}."],
-"ql_episode": ["Episodio {ep}", "Retorno de este episodio: {ret}."],
-"ql_done": ["Política", "El mayor Q de cada celda da una política: {steps} pasos hasta la meta."],
-"df_data": ["Datos de entrenamiento", "{n} ejemplos."],
-"df_forward": ["Directo · t = {tt}", "Se añade ruido: x_t = {s}·x₀ + {nz}·ε."],
-"df_noise": ["Ruido puro", "En t = {tt} solo queda ruido. Partimos de {m} puntos nuevos al azar."],
-"df_reverse": ["Inverso · t = {a} → {b}", "El eliminador de ruido predice los datos limpios; las muestras se aclaran."],
-"df_done": ["Generado", "Una forma salida del ruido. El eliminador ideal devuelve los ejemplos de entrenamiento (memorización)."]
-},
-"concepts": {
-"ai": {"title": "Inteligencia artificial"}, "machine_learning": {"title": "Aprendizaje automático"}, "dataset": {"title": "Conjunto de datos"},
-"model_line": {"title": "Modelo: una recta"}, "parameters": {"title": "Parámetros"}, "prediction": {"title": "Predicción (ŷ)"},
-"residual": {"title": "Error (residuo)"}, "mse": {"title": "Pérdida: error cuadrático medio"},
-"loss_surface": {"title": "Superficie de pérdida"}, "gradient": {"title": "Gradiente"}, "gradient_descent": {"title": "Descenso de gradiente"},
-"learning_rate": {"title": "Tasa de aprendizaje (η)"}, "update": {"title": "Actualización"}, "convergence": {"title": "Convergencia"},
-"clustering": {"title": "Agrupamiento"}, "centroid": {"title": "Centro de grupo (μ)"}, "assignment": {"title": "Paso de asignación"},
-"centroid_update": {"title": "Paso de actualización"}, "inertia": {"title": "Suma de distancias al cuadrado (J)"},
-"convergence_km": {"title": "Convergencia"}, "k_choice": {"title": "Elegir k"}, "deep_learning": {"title": "Aprendizaje profundo"},
-"classification": {"title": "Clasificación"}, "weights": {"title": "Pesos"}, "input_layer": {"title": "Capa de entrada"},
-"neuron": {"title": "Neurona"}, "activation": {"title": "Función de activación"}, "output_neuron": {"title": "Neurona de salida"},
-"cross_entropy": {"title": "Entropía cruzada"}, "backprop": {"title": "Retropropagación"}, "epoch": {"title": "Época"},
-"decision_boundary": {"title": "Frontera de decisión"}, "hidden_lines": {"title": "Cada neurona es una recta"},
-"corpus": {"title": "Texto (corpus)"}, "tokenization": {"title": "Tokenización"}, "characters": {"title": "Caracteres y ▁"},
-"pair_count": {"title": "Contar pares"}, "merge": {"title": "Fusión"}, "vocabulary": {"title": "Vocabulario"},
-"subword": {"title": "Subpalabra"}, "token_id": {"title": "Identificador de token"}, "transformer": {"title": "Transformer"},
-"embedding": {"title": "Embedding"}, "positional": {"title": "Codificación posicional"}, "query": {"title": "Consulta (Q)"},
-"key": {"title": "Clave (K)"}, "value": {"title": "Valor (V)"}, "attention_scores": {"title": "Puntuaciones de atención"},
-"attention_weights": {"title": "Pesos de atención"}, "attention_mix": {"title": "Suma ponderada"},
-"self_attention": {"title": "Autoatención"}, "causal_mask": {"title": "Máscara causal"}, "multi_head": {"title": "Atención multicabeza"},
-"language_model": {"title": "Modelo de lenguaje"}, "logits": {"title": "Logits"}, "temperature": {"title": "Temperatura (T)"},
-"softmax": {"title": "Softmax"}, "top_k": {"title": "Top-k"}, "sampling": {"title": "Muestreo"},
-"autoregressive": {"title": "Generación autorregresiva"}, "generation": {"title": "Texto generado"},
-"logistic_regression": {"title": "Regresión logística"}, "sigmoid": {"title": "Sigmoide"},
-"train_val": {"title": "Datos de entrenamiento y validación"}, "model_capacity": {"title": "Capacidad del modelo"},
-"underfitting": {"title": "Subajuste"}, "overfitting": {"title": "Sobreajuste"}, "regularization": {"title": "Regularización (λ)"},
-"knn": {"title": "k vecinos más cercanos"}, "distance": {"title": "Distancia"}, "neighbours": {"title": "Los k vecinos más cercanos"},
-"vote": {"title": "Votación"}, "k_tradeoff": {"title": "Elegir k"}, "decision_tree": {"title": "Árbol de decisión"},
-"gini": {"title": "Impureza de Gini"}, "split": {"title": "Corte"}, "leaf": {"title": "Hoja"}, "tree_depth": {"title": "Profundidad del árbol"},
-"image_pixels": {"title": "Una imagen son números"}, "filter": {"title": "Filtro (núcleo)"}, "convolution": {"title": "Convolución"},
-"feature_map": {"title": "Mapa de características"}, "relu": {"title": "ReLU"}, "pooling": {"title": "Pooling"},
-"cnn": {"title": "Red convolucional (CNN)"}, "distributional": {"title": "Significado distribucional"},
-"context_window": {"title": "Ventana de contexto"}, "cooccurrence": {"title": "Coapariciones"}, "ppmi": {"title": "PPMI"},
-"svd": {"title": "Compresión con SVD"}, "cosine": {"title": "Similitud coseno"}, "word_vectors": {"title": "Vectores de palabras"},
-"transformer_block": {"title": "Bloque Transformer"}, "concat_heads": {"title": "Unir las cabezas"},
-"output_projection": {"title": "Proyección de salida W_O"}, "residual_conn": {"title": "Conexión residual"},
-"layer_norm": {"title": "Normalización de capa"}, "ffn": {"title": "Red feed-forward (FFN)"},
-"learned_attention": {"title": "Atención aprendida"}, "query_key_match": {"title": "Tabla consulta–clave"},
-"greedy": {"title": "Decodificación voraz"}, "beam_search": {"title": "Búsqueda en haz"}, "beam_expand": {"title": "Expandir"},
-"beam_prune": {"title": "Podar"}, "top_p": {"title": "Top-p (nucleus)"}, "reinforcement": {"title": "Aprendizaje por refuerzo"},
-"agent": {"title": "Agente"}, "reward": {"title": "Recompensa"}, "q_value": {"title": "Valor Q"},
-"epsilon_greedy": {"title": "Elección ε-voraz"}, "q_update": {"title": "Actualización de Q-learning"}, "episode": {"title": "Episodio"},
-"policy": {"title": "Política"}, "generative": {"title": "Modelo generativo"}, "forward_diffusion": {"title": "Proceso directo"},
-"noise_schedule": {"title": "Plan de ruido"}, "reverse_diffusion": {"title": "Proceso inverso"}, "denoiser": {"title": "Eliminador de ruido"},
-"memorization": {"title": "Memorización y generalización"}
-}}
+{
+ "ui": {
+  "app_tagline": "IA, paso a paso",
+  "ch_ml": "APRENDIZAJE AUTOMÁTICO",
+  "ch_dl": "APRENDIZAJE PROFUNDO",
+  "ch_nlp": "LENGUAJE (PLN)",
+  "ch_transformer": "TRANSFORMER · LLM",
+  "ch_rl": "APRENDIZAJE POR REFUERZO",
+  "ch_gen": "MODELOS GENERATIVOS",
+  "mch_ml": "Aprendizaje automático",
+  "mch_dl": "Aprendizaje profundo",
+  "mch_nlp": "Lenguaje (PLN)",
+  "mch_transformer": "Transformer · LLM",
+  "mch_rl": "Aprendizaje por refuerzo",
+  "mch_gen": "Modelos generativos",
+  "linreg": "Regresión lineal",
+  "linreg_sub": "Aprender con descenso de gradiente",
+  "kmeans": "K-medias",
+  "kmeans_sub": "Agrupar datos sin etiquetas",
+  "mlp": "Red neuronal",
+  "mlp_sub": "Una capa oculta traza una frontera",
+  "tokens": "Tokenización",
+  "tokens_sub": "BPE · cortar el texto en piezas",
+  "attention": "Autoatención",
+  "attention_sub": "Las palabras se miran entre sí",
+  "sampling": "Siguiente palabra",
+  "sampling_sub": "Temperatura · top-k · muestreo",
+  "logreg": "Regresión logística",
+  "logreg_sub": "Una neurona, una recta y una sigmoide",
+  "overfit": "Sobreajuste",
+  "overfit_sub": "Error de entrenamiento vs validación",
+  "knn": "k vecinos más cercanos",
+  "knn_sub": "Los vecinos votan",
+  "tree": "Árbol de decisión",
+  "tree_sub": "Corte a corte con Gini",
+  "conv": "Convolución",
+  "conv_sub": "Un filtro se desliza sobre una imagen",
+  "embed": "Vectores de palabras",
+  "embed_sub": "Palabras que aparecen juntas",
+  "block": "Bloque Transformer",
+  "block_sub": "Atención multicabeza + FFN",
+  "learnattn": "La atención aprende",
+  "learnattn_sub": "W_Q y W_K por entrenamiento",
+  "beam": "Búsqueda en haz",
+  "beam_sub": "Frente a la elección voraz",
+  "qlearn": "Q-learning",
+  "qlearn_sub": "Un agente encuentra su camino",
+  "diffusion": "Difusión",
+  "diffusion_sub": "Crear datos a partir de ruido",
+  "params": "AJUSTES",
+  "p_lr": "Tasa de aprendizaje η",
+  "p_steps": "Pasos",
+  "p_noise": "Ruido",
+  "p_seed": "Semilla",
+  "p_k": "Grupos k",
+  "p_blobs": "Grupos reales",
+  "p_dataset": "Datos",
+  "p_hidden": "Neuronas ocultas",
+  "p_text": "Texto",
+  "p_merges": "Fusiones",
+  "p_sentence": "Frase",
+  "p_causal": "Máscara causal (como GPT)",
+  "p_start": "Primera palabra",
+  "p_temperature": "Temperatura T",
+  "p_top_k": "Top-k",
+  "p_length": "Longitud",
+  "p_lam": "Regularización λ",
+  "p_image": "Imagen",
+  "p_kernel": "Filtro",
+  "p_word": "Palabra",
+  "p_width": "Ancho del haz B",
+  "p_epsilon": "Exploración ε",
+  "p_shape": "Datos",
+  "p_method": "Método",
+  "p_top_p": "Top-p",
+  "p_depth": "Profundidad máxima",
+  "topk_off": "apagado",
+  "ds_xor": "XOR · cuatro esquinas",
+  "ds_circle": "Círculo",
+  "ds_moons": "Dos lunas",
+  "ds_spiral": "Espiral",
+  "ds_blobs": "Tres grupos",
+  "img_smile": "Carita",
+  "img_house": "Casa",
+  "img_seven": "Dígito siete",
+  "img_cross": "Cruz",
+  "k_vertical": "Borde vertical",
+  "k_horizontal": "Borde horizontal",
+  "k_diagonal": "Borde diagonal",
+  "k_blur": "Desenfocar",
+  "k_sharpen": "Enfocar",
+  "shape_spiral": "Espiral",
+  "shape_ring": "Anillo",
+  "shape_moons": "Dos lunas",
+  "shape_images": "Imágenes pequeñas",
+  "m_sample": "Muestreo",
+  "m_greedy": "Voraz (argmax)",
+  "text_hint": "Escribe tu texto y pulsa Enter",
+  "sentence_hint": "Escribe tu frase y pulsa Enter",
+  "presets": "Ejemplos",
+  "apply": "Aplicar",
+  "concepts": "CONCEPTOS",
+  "now": "AHORA",
+  "formula": "OPERACIÓN",
+  "explain": "EXPLICACIÓN",
+  "level_simple": "Sencillo",
+  "level_detail": "Detallado",
+  "level_math": "Matemáticas",
+  "tab_explain": "Explicación",
+  "tab_lesson": "Lección",
+  "related": "Conceptos relacionados",
+  "more": "Más →",
+  "follow": "Seguir el paso",
+  "click_hint": "Haz clic en cualquier parte del diagrama",
+  "step": "Paso",
+  "speed": "Velocidad",
+  "lesson_go": "Mostrar en el diagrama",
+  "next": "Siguiente",
+  "prev": "Atrás",
+  "quiz": "PREGUNTA",
+  "check": "Comprobar",
+  "right": "¡Correcto!",
+  "try_again": "Inténtalo de nuevo",
+  "menu_file": "&Archivo",
+  "menu_view": "&Ver",
+  "menu_play": "&Reproducción",
+  "menu_topic": "&Tema",
+  "menu_learn": "Apr&ender",
+  "menu_help": "A&yuda",
+  "settings": "Ajustes…",
+  "quit": "Salir",
+  "theme": "Tema visual",
+  "language": "Idioma",
+  "show_left": "Mostrar panel izquierdo",
+  "show_right": "Mostrar panel derecho",
+  "play_pause": "Reproducir / Pausa",
+  "step_fwd": "Paso adelante",
+  "step_back": "Paso atrás",
+  "to_start": "Ir al inicio",
+  "to_end": "Ir al final",
+  "faster": "Más rápido",
+  "slower": "Más lento",
+  "loop": "Bucle",
+  "lesson": "Lección de este tema",
+  "reset_params": "Restablecer ajustes",
+  "shortcuts": "Atajos de teclado",
+  "check_updates": "Buscar actualizaciones…",
+  "about": "Acerca de mindz",
+  "theme_mint": "Menta",
+  "theme_night": "Noche",
+  "theme_paper": "Papel",
+  "theme_dusk": "Atardecer",
+  "theme_fjord": "Fiordo",
+  "theme_oled": "Negro OLED",
+  "theme_sepia": "Sepia",
+  "theme_forest": "Bosque",
+  "theme_contrast": "Alto contraste",
+  "appearance": "Apariencia",
+  "playback": "Reproducción",
+  "ui_font": "Fuente de la interfaz",
+  "mono_font": "Fuente de números y fórmulas",
+  "ui_scale": "Tamaño de la interfaz",
+  "diagram_scale": "Tamaño del texto del diagrama",
+  "default_speed": "Velocidad predeterminada",
+  "reset_defaults": "Valores predeterminados",
+  "close": "Cerrar",
+  "shortcuts_text": "Espacio — reproducir / pausa\n← / → — paso atrás / adelante\nInicio / Fin — inicio / final\n+ / − — más rápido / más lento\nL — bucle\n1 … 9 — los nueve primeros temas\nF1 / F2 / F3 — Sencillo / Detallado / Matemáticas\nCtrl+B / Ctrl+E — panel izquierdo / derecho\nCtrl+L — lección\nCtrl+, — ajustes\nCtrl+Q — salir",
+  "about_text": "<b>mindz {v}</b><br><br>Aprende IA viéndola pensar: aprendizaje automático, redes neuronales, tokenización, atención y modelos de lenguaje, con cálculos reales, paso a paso.<br><br>© 2026 Bayram Kotan · licencia MIT<br><a href='https://github.com/bayramkotan/mindz'>github.com/bayramkotan/mindz</a>",
+  "upd_checking": "Buscando actualizaciones…",
+  "upd_fail": "No se pudo comprobar: {err}",
+  "upd_new": "Hay una versión nueva: {new} (instalada: {cur}).<br><br>Para actualizar: <code>pip install -U mindz</code>",
+  "upd_latest": "Tienes la última versión ({v}).",
+  "guessed": "supuesto",
+  "loss": "pérdida",
+  "accuracy": "exactitud",
+  "epoch": "época",
+  "iteration": "iteración",
+  "class0": "clase 0",
+  "class1": "clase 1",
+  "vocab": "VOCABULARIO",
+  "pairs": "PARES MÁS FRECUENTES",
+  "words": "PALABRAS",
+  "text_so_far": "TEXTO GENERADO",
+  "others": "otras",
+  "cum": "probabilidad acumulada",
+  "gd_path": "camino del descenso de gradiente",
+  "best": "mejor",
+  "loss_surface": "SUPERFICIE DE PÉRDIDA  L(w, b)",
+  "data_line": "DATOS Y RECTA",
+  "loss_curve": "PÉRDIDA",
+  "network": "RED",
+  "region": "REGIÓN DE DECISIÓN",
+  "embedding": "EMBEDDING X",
+  "matrix_q": "Q",
+  "matrix_k": "K",
+  "matrix_v": "V",
+  "scores": "PUNTUACIONES",
+  "weights_a": "PESOS DE ATENCIÓN",
+  "output_o": "SALIDA O",
+  "tokens_n": "tokens",
+  "chars_n": "caracteres",
+  "diverged": "divergió",
+  "train": "entrenamiento",
+  "validation": "validación",
+  "truth": "curva real",
+  "error_vs_degree": "ERROR · GRADO DEL POLINOMIO",
+  "degree": "grado",
+  "nearest": "MÁS CERCANOS",
+  "votes": "votos",
+  "gini_scan": "BARRIDO DE GINI",
+  "tree_panel": "ÁRBOL",
+  "input_image": "IMAGEN DE ENTRADA X",
+  "filter": "FILTRO",
+  "feature_map": "MAPA DE CARACTERÍSTICAS",
+  "conv_note": "El mismo filtro 3×3 se usa en toda la imagen; la red aprende estos filtros. Una CNN apila estas capas: bordes → formas → objetos. Para las CNN en detalle, mira la aplicación neurz.",
+  "corpus_title": "TEXTO",
+  "cooc": "COAPARICIONES",
+  "word_map": "MAPA DE PALABRAS (2-D)",
+  "heads": "TRES CABEZAS DE ATENCIÓN",
+  "head_who": "quién / qué",
+  "head_belongs": "pertenece a",
+  "head_pos": "posición",
+  "block_flow": "DENTRO DEL BLOQUE",
+  "one_example": "UN EJEMPLO",
+  "qk_note": "Fila: tipo de la consulta · columna: tipo de la clave. Si la diagonal se ilumina, el modelo aprendió solo la regla «busca el mismo tipo».",
+  "learnattn_note": "No se escribió ninguna regla: W_Q y W_K empezaron al azar y se aprendieron por descenso de gradiente solo con las respuestas correctas. Así se entrena cada cabeza de atención de un gran modelo de lenguaje.",
+  "beam_tree": "ÁRBOL DE BÚSQUEDA",
+  "beam_vs_greedy": "RESULTADO",
+  "greedy_label": "voraz",
+  "agent_step": "EL PASO DEL AGENTE",
+  "state": "estado s",
+  "action": "acción a",
+  "reward": "recompensa r",
+  "next_state": "nuevo estado s'",
+  "explore": "explorar",
+  "exploit": "explotar",
+  "ql_note": "Los cuatro números de una celda son los valores Q(s, a) de cada dirección; el color muestra el mejor. Con probabilidad ε = {eps} el agente se mueve al azar; si no, elige el mejor movimiento que conoce. Las recompensas están en la meta y las trampas; su valor se propaga hacia atrás.",
+  "returns": "RETORNO POR EPISODIO",
+  "episode_axis": "episodio (media de 10)",
+  "samples": "MUESTRAS GENERADAS",
+  "training_data": "DATOS DE ENTRENAMIENTO",
+  "noise_schedule": "PLAN DE RUIDO",
+  "signal": "señal",
+  "noise_word": "ruido",
+  "diff_note_fwd": "El proceso directo no se aprende: se añade ruido gaussiano paso a paso hasta que solo queda ruido. El trabajo del modelo es aprender a deshacerlo.",
+  "diff_note_rev": "El proceso inverso parte de ruido puro. En cada paso el eliminador de ruido predice x̂₀ (naranja) y se calcula un x_(t−1) algo más limpio. Aquí se usa el eliminador ideal del conjunto de entrenamiento; los modelos reales entrenan una red neuronal."
+ },
+ "phases": {
+  "lr_data": [
+   "Datos",
+   "Tenemos {n} puntos, cada uno un x con su y. Buscamos la <b>recta</b> que mejor se ajusta para predecir y de un x nuevo."
+  ],
+  "lr_init": [
+   "Un inicio al azar",
+   "El modelo es una recta: ŷ = w·x + b. Hay que aprender la pendiente <b>w</b> y la ordenada <b>b</b>. Empezamos mal a propósito: w = {w}, b = {b}."
+  ],
+  "lr_predict": [
+   "Predicción",
+   "El modelo predice cada punto: ŷ = w·x + b. Las predicciones están sobre la recta actual."
+  ],
+  "lr_error": [
+   "Error",
+   "En cada punto, la diferencia entre predicción y realidad: <b>e = ŷ − y</b>. Las líneas verticales muestran estos errores."
+  ],
+  "lr_loss": [
+   "Pérdida (MSE)",
+   "La media de los errores al cuadrado se vuelve un número: <b>L = {loss}</b>. Aprender es hacer pequeño este número."
+  ],
+  "lr_grad": [
+   "Gradiente",
+   "¿Cuánto cambia la pérdida si w y b cambian un poco? <b>∂L/∂w = {dw}</b>, <b>∂L/∂b = {db}</b>. El gradiente apunta cuesta arriba."
+  ],
+  "lr_update": [
+   "Actualización",
+   "Un paso pequeño <b>contra</b> el gradiente: w ← w − η·∂L/∂w. η = {lr}. Nuevo: w = {w}, b = {b}."
+  ],
+  "lr_step": [
+   "Paso {k}",
+   "El mismo bucle: predecir, error, gradiente, actualizar. Pérdida <b>{loss}</b>; w = {w}, b = {b}."
+  ],
+  "lr_diverged": [
+   "¡Divergió!",
+   "η = {lr} es demasiado grande: cada paso salta por encima del fondo del valle y la pérdida explota. Reduce la tasa de aprendizaje."
+  ],
+  "lr_done": [
+   "Resultado",
+   "El descenso de gradiente encontró w = {w}, b = {b}. La mejor solución calculada directamente: w = {wo}, b = {bo}."
+  ],
+  "km_data": [
+   "Datos sin etiquetas",
+   "{n} puntos sin etiqueta. K-medias los repartirá solo en <b>k = {k}</b> grupos."
+  ],
+  "km_init": [
+   "Centros iniciales",
+   "{k} puntos al azar son los centros (μ). Una mala elección puede terminar mal; prueba otra semilla."
+  ],
+  "km_assign": [
+   "Ronda {it} · asignar",
+   "Cada punto toma el color de su centro más <b>cercano</b>. {changed} puntos cambiaron de grupo."
+  ],
+  "km_update": [
+   "Ronda {it} · mover los centros",
+   "Cada centro va a la <b>media</b> de su grupo. J = {J}."
+  ],
+  "km_done": [
+   "Convergió",
+   "En la ronda {it} ningún punto cambió de grupo. J final = {J}."
+  ],
+  "nn_data": [
+   "Dos clases",
+   "{n} puntos de dos colores. Ninguna <b>recta sola</b> los separa; hace falta una red con capa oculta."
+  ],
+  "nn_init": [
+   "Pesos al azar",
+   "La red tiene {h} neuronas ocultas. Todos los pesos son aleatorios."
+  ],
+  "nn_input": [
+   "Un ejemplo: la entrada",
+   "Sigamos un punto: x = ({x1}, {x2}), la respuesta correcta es y = {yv}."
+  ],
+  "nn_hidden": [
+   "Capa oculta: suma ponderada",
+   "Cada neurona oculta multiplica las entradas por sus pesos, las suma y añade un sesgo: z = W₁·x + b₁."
+  ],
+  "nn_act": [
+   "Activación: tanh",
+   "Cada z pasa por tanh, entre −1 y 1. Sin este paso <b>no lineal</b> la red solo dibujaría una recta."
+  ],
+  "nn_out": [
+   "Neurona de salida",
+   "Las salidas ocultas se ponderan y suman; la sigmoide da una probabilidad: ŷ = {o}."
+  ],
+  "nn_loss": [
+   "Pérdida: entropía cruzada",
+   "Cuán equivocadas son las respuestas: L = {loss}."
+  ],
+  "nn_backward": [
+   "Retropropagación",
+   "El error fluye <b>hacia atrás</b> de la salida a la entrada; la regla de la cadena da la parte de cada peso."
+  ],
+  "nn_update": [
+   "Un paso de aprendizaje",
+   "Cada peso dio un pequeño paso contra su gradiente (η = {lr})."
+  ],
+  "nn_epoch": [
+   "Época {ep}",
+   "La red vio los datos {ep} veces. Pérdida <b>{loss}</b>, exactitud <b>{acc} %</b>."
+  ],
+  "nn_done": [
+   "Aprendido",
+   "Exactitud {acc} %. Las líneas finas son las rectas de las {h} neuronas ocultas; la salida las combina en una frontera curva."
+  ],
+  "tk_text": [
+   "Texto bruto",
+   "El texto tiene {n} palabras. Un modelo de lenguaje primero lo corta en <b>tokens</b> numerados."
+  ],
+  "tk_split": [
+   "Dividir en caracteres",
+   "Cada palabra se divide en caracteres; ▁ marca el inicio de palabra. Vocabulario inicial: {nv} tokens."
+  ],
+  "tk_count": [
+   "Fusión {m} · contar pares",
+   "Se cuenta cada par vecino. Gana el más frecuente: <b>{a}{b}</b> ({bc} veces)."
+  ],
+  "tk_merge": [
+   "Fusión {m} · {ab}",
+   "<b>{a}</b> + <b>{b}</b> → <b>{ab}</b>. El par se vuelve un solo token y entra al vocabulario."
+  ],
+  "tk_done": [
+   "Identificadores",
+   "{ntok} tokens en lugar de {chars} caracteres. Los modelos reales tienen de 30 000 a 200 000 tokens."
+  ],
+  "at_embed": [
+   "Embedding",
+   "Cada una de las {n} palabras es un vector. Aquí cada dimensión tiene un significado; las dos últimas llevan la <b>posición</b>."
+  ],
+  "at_q": [
+   "Consulta (Q)",
+   "Cada palabra por W_Q se vuelve una <b>pregunta</b>: «¿qué busco?»"
+  ],
+  "at_k": [
+   "Clave (K)",
+   "Cada palabra por W_K se vuelve una <b>etiqueta</b>: «¿qué soy?»"
+  ],
+  "at_v": [
+   "Valor (V)",
+   "Cada palabra por W_V se vuelve su <b>contenido</b>."
+  ],
+  "at_score": [
+   "Puntuaciones de «{w}»",
+   "La pregunta de «{w}» se multiplica por la clave de cada palabra."
+  ],
+  "at_softmax": [
+   "«{w}» · softmax",
+   "Softmax da pesos que suman 1. «{w}» mira sobre todo a <b>«{top}»</b> ({p} %)."
+  ],
+  "at_mix": [
+   "«{w}» · nuevo significado",
+   "La salida de «{w}» es la suma ponderada de los valores, sobre todo de «{top}»."
+  ],
+  "at_done": [
+   "Mapa de atención",
+   "Cada fila muestra adónde mira una palabra. Un Transformer lo repite en muchas cabezas y capas."
+  ],
+  "sp_start": [
+   "Un modelo de lenguaje",
+   "Este pequeño modelo contó qué palabra sigue a cuál ({nv} palabras). Escribe a partir de «{w}»."
+  ],
+  "sp_logits": [
+   "Palabra {n} · logits",
+   "Cada palabra que puede seguir a «{prev}» tiene una puntuación (logit)."
+  ],
+  "sp_temp": [
+   "Temperatura T = {T}",
+   "Los logits se dividen por T. T pequeña: modelo seguro; T grande: palabras sorprendentes."
+  ],
+  "sp_softmax": [
+   "Probabilidades",
+   "La palabra más probable: «{top}» ({pp} %); fuera de la lista: {rest} %."
+  ],
+  "sp_topk": [
+   "Top-{k}",
+   "Solo quedan las {k} palabras más probables, reescaladas."
+  ],
+  "sp_sample": [
+   "Tirar el dado",
+   "Un número al azar entre 0 y 1: u = {u}. Donde cae u en la barra acumulada: <b>«{w}»</b> ({pw} %)."
+  ],
+  "sp_append": [
+   "Añadir",
+   "«{w}» se añade. Los modelos de lenguaje escriben <b>un token</b> a la vez."
+  ],
+  "sp_done": [
+   "Texto generado",
+   "El texto con T = {T}. Prueba otras temperaturas o semillas."
+  ],
+  "sp_topp": [
+   "Top-p = {P}",
+   "Se suman las probabilidades de mayor a menor; se queda el conjunto más pequeño que llega a {P} ({nk} palabras)."
+  ],
+  "sp_greedy": [
+   "Elección voraz",
+   "Sin dado: se toma la palabra más probable «{w}» ({pw} %)."
+  ],
+  "lg_data": [
+   "Dos clases",
+   "{n} puntos, dos clases. Esta vez una recta puede bastar: eso hace la <b>regresión logística</b>."
+  ],
+  "lg_init": [
+   "Una neurona, una recta",
+   "Modelo: z = w₁x₁ + w₂x₂ + b, luego p = σ(z). z = 0 es una recta; w es perpendicular a ella."
+  ],
+  "lg_z": [
+   "Un punto: z",
+   "Como la distancia con signo del punto a la recta: z = {z}."
+  ],
+  "lg_sigmoid": [
+   "Sigmoide",
+   "σ(z) lleva cualquier número a 0…1: p = {p}. La respuesta correcta es y = {yv}."
+  ],
+  "lg_loss": [
+   "Pérdida",
+   "Entropía cruzada L = {loss}."
+  ],
+  "lg_grad": [
+   "Gradiente",
+   "El gradiente es sencillo: la media de (p − y)·x."
+  ],
+  "lg_update": [
+   "Actualización",
+   "w y b dieron un paso contra el gradiente (η = {lr})."
+  ],
+  "lg_epoch": [
+   "Época {ep}",
+   "Pérdida {loss}, exactitud {acc} %. w crece y la sigmoide se vuelve más empinada."
+  ],
+  "lg_done": [
+   "Resultado",
+   "Exactitud {acc} %. Una neurona traza una recta; para un círculo hace falta una capa oculta."
+  ],
+  "of_data": [
+   "Entrenamiento y validación",
+   "Se entrena con los puntos azules; los cuadrados naranjas son datos de <b>validación</b>."
+  ],
+  "of_fit": [
+   "Polinomio de grado {d}",
+   "Error de entrenamiento {et}, de validación {ev}. Lo que importa es el error de validación."
+  ],
+  "of_done": [
+   "Mejor grado: {best}",
+   "El error de validación es mínimo en el grado {best} (MSE {ev}). λ = {lam}."
+  ],
+  "kn_data": [
+   "Puntos etiquetados",
+   "{n} puntos y sus clases. k-NN solo guarda los datos. k = {k}."
+  ],
+  "kn_query": [
+   "Punto nuevo {qn}",
+   "La estrella es un punto nuevo de clase desconocida."
+  ],
+  "kn_dist": [
+   "Distancias",
+   "Se calcula la distancia euclídea a cada punto de entrenamiento."
+  ],
+  "kn_nearest": [
+   "Los {k} más cercanos",
+   "Se eligen los {k} puntos más cercanos; el círculo los rodea (radio {r})."
+  ],
+  "kn_vote": [
+   "Votación",
+   "Los vecinos votan ({votes}). Gana la mayoría: clase {c}."
+  ],
+  "kn_map": [
+   "Todo el plano",
+   "La misma regla aplicada en todas partes, con k = {k}."
+  ],
+  "kn_done": [
+   "El efecto de k",
+   "Exactitud de entrenamiento {tr} %, leave-one-out {lo} %."
+  ],
+  "tr_data": [
+   "Una caja mezclada",
+   "Todos los puntos en una caja. Impureza de Gini {g}."
+  ],
+  "tr_scan": [
+   "Nodo {nid} · barrido",
+   "Se probó cada umbral. El mejor: <b>{feat} ≤ {thr}</b> (Gini {g0} → {g})."
+  ],
+  "tr_split": [
+   "Cortar: {feat} ≤ {thr}",
+   "La caja se corta en dos; Gini bajó {gain}."
+  ],
+  "tr_done": [
+   "El árbol",
+   "{leaves} hojas, profundidad como mucho {depth}, exactitud {acc} %."
+  ],
+  "cv_image": [
+   "Imagen",
+   "Una imagen es una cuadrícula de números: aquí 10×10 píxeles."
+  ],
+  "cv_kernel": [
+   "Filtro",
+   "Un filtro 3×3: {kernel}."
+  ],
+  "cv_slide": [
+   "Deslizar · y[0,{c}]",
+   "Los números superpuestos se multiplican y suman: y = {v}."
+  ],
+  "cv_row": [
+   "Fila {row}",
+   "Lo mismo en toda la fila."
+  ],
+  "cv_relu": [
+   "ReLU",
+   "Los valores negativos pasan a cero ({neg} celdas)."
+  ],
+  "cv_pool": [
+   "Max-pooling",
+   "Se queda el máximo de cada bloque 2×2."
+  ],
+  "cv_done": [
+   "Una capa de CNN",
+   "{a} píxeles → {b} números."
+  ],
+  "em_corpus": [
+   "Texto",
+   "{n} frases, {nv} palabras distintas. «Conocerás una palabra por sus compañías.»"
+  ],
+  "em_window": [
+   "Ventana: «{w}»",
+   "Se cuentan los vecinos a ±2 de «{w}»: {ctx}."
+  ],
+  "em_counts": [
+   "Tabla de conteos",
+   "Cuántas veces apareció cada par de palabras cerca."
+  ],
+  "em_ppmi": [
+   "PPMI",
+   "«¿Cuánto más a menudo que el azar?»"
+  ],
+  "em_svd": [
+   "A un mapa",
+   "La SVD comprime la tabla: cada palabra se vuelve un vector corto."
+  ],
+  "em_near": [
+   "¿Quién está cerca de «{word}»?",
+   "Similitud coseno: los más cercanos son {n1}, {n2}, {n3}."
+  ],
+  "em_done": [
+   "Vectores de palabras",
+   "Con textos grandes aparecen relaciones como «rey − hombre + mujer ≈ reina»."
+  ],
+  "bl_input": [
+   "Entrada",
+   "{n} palabras, cada una un vector de 8 números."
+  ],
+  "bl_head": [
+   "Cabeza {h}",
+   "Esta cabeza tiene sus propios W_Q, W_K. Ejemplo: {ex}."
+  ],
+  "bl_concat": [
+   "Unir las cabezas",
+   "Las salidas de las tres cabezas lado a lado: 12 números por palabra."
+  ],
+  "bl_proj": [
+   "W_O",
+   "Una matriz devuelve 12 números a 8."
+  ],
+  "bl_res1": [
+   "Conexión residual",
+   "La salida de la atención se <b>suma</b> a la entrada: X + MHA(X)."
+  ],
+  "bl_norm1": [
+   "Normalización de capa",
+   "Cada fila se lleva a media 0 y desviación 1."
+  ],
+  "bl_ffn1": [
+   "Red feed-forward (1)",
+   "Cada palabra sola: 8 → 16 y ReLU ({alive} % activas)."
+  ],
+  "bl_ffn2": [
+   "Red feed-forward (2)",
+   "16 → 8 de nuevo."
+  ],
+  "bl_res2": [
+   "Residual otra vez",
+   "La salida de la FFN también se suma."
+  ],
+  "bl_norm2": [
+   "Normalizar",
+   "Última normalización de capa."
+  ],
+  "bl_done": [
+   "Un bloque listo",
+   "Atención + FFN, con residuales y normalización. Los grandes modelos apilan decenas de bloques."
+  ],
+  "la_task": [
+   "La tarea",
+   "Se pide el valor de la <b>misma forma</b> que la consulta. {n} ejemplos."
+  ],
+  "la_init": [
+   "Inicio al azar",
+   "W_Q y W_K son aleatorios."
+  ],
+  "la_forward": [
+   "Pasada hacia delante",
+   "Predicción ŷ = {pred}, respuesta correcta {yv}."
+  ],
+  "la_backward": [
+   "Retropropagación",
+   "El error (L = {loss}) vuelve a través de softmax hasta W_Q y W_K."
+  ],
+  "la_epoch": [
+   "Época {ep}",
+   "Pérdida {loss}, exactitud {acc} %."
+  ],
+  "la_done": [
+   "Aprendido",
+   "Exactitud {acc} %. Diagonal menos el resto: {diag}."
+  ],
+  "bm_start": [
+   "Dos caminos",
+   "El voraz toma la palabra más probable; el haz lleva los B mejores caminos (B = {B})."
+  ],
+  "bm_expand": [
+   "Paso {step} · expandir",
+   "Se añadieron continuaciones de cada camino ({n} candidatos)."
+  ],
+  "bm_prune": [
+   "Paso {step} · podar",
+   "Quedan los B mejores. El mejor: «{best}» ({bs})."
+  ],
+  "bm_done": [
+   "Comparación",
+   "Haz: «{best}» ({bs}). Voraz: «{gtext}» ({gsc})."
+  ],
+  "ql_world": [
+   "Mundo en cuadrícula",
+   "El agente empieza abajo a la izquierda. Meta +1, trampas −1, cada paso −0,04."
+  ],
+  "ql_step": [
+   "Un paso: {a}",
+   "En {s} el agente fue {a} ({kind}), recibió {r} y llegó a {s2}. Q(s, a) = {q}."
+  ],
+  "ql_episode": [
+   "Episodio {ep}",
+   "Retorno de este episodio: {ret}."
+  ],
+  "ql_done": [
+   "Política",
+   "El mayor Q de cada celda da una política: {steps} pasos hasta la meta."
+  ],
+  "df_data": [
+   "Datos de entrenamiento",
+   "{n} ejemplos."
+  ],
+  "df_forward": [
+   "Directo · t = {tt}",
+   "Se añade ruido: x_t = {s}·x₀ + {nz}·ε."
+  ],
+  "df_noise": [
+   "Ruido puro",
+   "En t = {tt} solo queda ruido. Partimos de {m} puntos nuevos al azar."
+  ],
+  "df_reverse": [
+   "Inverso · t = {a} → {b}",
+   "El eliminador de ruido predice los datos limpios; las muestras se aclaran."
+  ],
+  "df_done": [
+   "Generado",
+   "Una forma salida del ruido. El eliminador ideal devuelve los ejemplos de entrenamiento (memorización)."
+  ]
+ },
+ "concepts": {
+  "ai": {
+   "title": "Inteligencia artificial",
+   "simple": "Un ordenador que hace cosas que normalmente requieren inteligencia humana: ver, hablar, decidir, aprender.",
+   "detail": "Casi toda la IA actual es <b>aprendizaje automático</b>: nadie escribe las reglas a mano, el sistema las extrae de ejemplos. El aprendizaje profundo es la rama que usa redes neuronales, y los grandes modelos de lenguaje son su mayor aplicación al texto.",
+   "math": "IA ⊃ aprendizaje automático ⊃ aprendizaje profundo ⊃ Transformer / LLM"
+  },
+  "machine_learning": {
+   "title": "Aprendizaje automático",
+   "simple": "En lugar de decirle al ordenador las reglas, se le muestran ejemplos y él mismo encuentra la regla.",
+   "detail": "Un modelo es una fórmula con números ajustables dentro (<b>parámetros</b>). Aprender es ajustar esos números para que el modelo encaje lo mejor posible con los ejemplos. Si conocemos las respuestas correctas es aprendizaje <b>supervisado</b> (regresión, clasificación); si no, <b>no supervisado</b> (agrupamiento).",
+   "math": "θ* = argmin<sub>θ</sub> L(θ; datos)"
+  },
+  "dataset": {
+   "title": "Conjunto de datos",
+   "simple": "Los ejemplos de los que aprende el modelo. Aquí cada ejemplo es un par (x, y): por ejemplo, el tamaño de una casa y su precio.",
+   "detail": "Los puntos se crearon añadiendo <b>ruido</b> aleatorio alrededor de la recta y = 0,8·x + 1. En la vida real no conocemos la regla de fondo; el modelo tiene que adivinarla solo a partir de ejemplos. Cuanto más ruido, más lejos de los puntos queda incluso la mejor recta.",
+   "math": "D = {(x<sub>i</sub>, y<sub>i</sub>)}<sub>i=1..n</sub>,  y<sub>i</sub> = 0,8·x<sub>i</sub> + 1 + ε<sub>i</sub>"
+  },
+  "model_line": {
+   "title": "Modelo: una recta",
+   "simple": "El modelo más simple: una recta. Piensa en una regla cuya inclinación y altura puedes ajustar.",
+   "detail": "La regresión lineal supone una relación en línea recta entre la entrada y la salida. Tiene dos parámetros: <b>w</b> (pendiente: cuánto crece y cuando x crece uno) y <b>b</b> (ordenada en el origen: y cuando x = 0). Cada neurona de una red neuronal es una versión de muchas dimensiones de esto."
+  },
+  "parameters": {
+   "title": "Parámetros",
+   "simple": "Las perillas del modelo. Aprender es girarlas hasta la posición correcta.",
+   "detail": "La regresión lineal tiene 2 parámetros (w, b). La pequeña red neuronal de aquí tiene unas pocas docenas; los modelos de la escala de GPT-4, cientos de miles de millones. Sea cual sea la cantidad, el método es el mismo: pasos pequeños en la dirección que baja la pérdida."
+  },
+  "prediction": {
+   "title": "Predicción (ŷ)",
+   "simple": "El valor que el modelo dice que debería tener y para un x dado.",
+   "detail": "La predicción sale de poner x en la fórmula del modelo. Se escribe ŷ («y gorro») para distinguirla de la y verdadera. Durante el entrenamiento se compara con el valor verdadero; en el uso, el valor verdadero es desconocido y la predicción es todo lo que tenemos."
+  },
+  "residual": {
+   "title": "Error (residuo)",
+   "simple": "La distancia entre la predicción y la realidad. Las líneas verticales del gráfico.",
+   "detail": "Un error positivo significa que el modelo se pasó, uno negativo que se quedó corto. Sumar los errores no funciona porque los positivos y negativos se anulan; por eso la pérdida los eleva al cuadrado."
+  },
+  "mse": {
+   "title": "Pérdida: error cuadrático medio",
+   "simple": "Un solo número que dice cuánto se equivoca el modelo. Cero significa perfecto.",
+   "detail": "Se eleva al cuadrado cada error y se saca la media. El cuadrado hace dos cosas: quita el signo y castiga un error grande mucho más que uno pequeño (el doble de error, el cuádruple de castigo). La pérdida es el <b>objetivo</b> del aprendizaje: todo el entrenamiento consiste en hacer más pequeño este número."
+  },
+  "loss_surface": {
+   "title": "Superficie de pérdida",
+   "simple": "Un mapa de la pérdida para cada par (w, b). Las zonas oscuras son valles, es decir, buenos modelos.",
+   "detail": "El mapa de colores de la derecha muestra la pérdida para todos los valores de w y b; las líneas finas son curvas de nivel. En la regresión lineal la superficie es un único cuenco, así que el descenso de gradiente siempre acaba en el mismo sitio. En las redes neuronales es montañosa y tiene millones de dimensiones, pero el método es el mismo."
+  },
+  "gradient": {
+   "title": "Gradiente",
+   "simple": "Una flecha que te dice hacia dónde se sube desde donde estás, y lo empinado que es.",
+   "detail": "El gradiente es el vector de las derivadas de la pérdida respecto a cada parámetro. Cada componente responde a «si subo un poco este parámetro, ¿cuánto sube la pérdida?». La flecha apunta cuesta arriba, así que el aprendizaje va <b>en contra</b> de ella."
+  },
+  "gradient_descent": {
+   "title": "Descenso de gradiente",
+   "simple": "Como bajar una montaña con niebla y los ojos cerrados: tantear con el pie la bajada más empinada, dar un pasito, repetir.",
+   "detail": "En cada paso se calcula el gradiente y los parámetros se mueven en contra de él, una cantidad fijada por la tasa de aprendizaje. Con suficientes pasos se llega al fondo de la superficie de pérdida (o a alguna hondonada). Casi todas las redes neuronales, ChatGPT incluido, se entrenan con variantes de esto (SGD, Adam)."
+  },
+  "learning_rate": {
+   "title": "Tasa de aprendizaje (η)",
+   "simple": "El tamaño de tus pasos. Demasiado pequeño y nunca llegas; demasiado grande y saltas por encima del fondo del valle.",
+   "detail": "Quizá el ajuste más importante de la IA. Con un η pequeño la pérdida baja despacio pero con seguridad; con uno medio baja rápido pero en zigzag; por encima de cierto límite cada paso cae más alto que el anterior y el aprendizaje <b>diverge</b>. Prueba η = 0,3 en los ajustes de la izquierda.",
+   "math": "η ∈ ℝ<sup>+</sup>; límite de divergencia ≈ 2 / λ<sub>máx</sub>(∇²L)"
+  },
+  "update": {
+   "title": "Actualización",
+   "simple": "El aprendizaje en sí: cada parámetro se mueve un poco en contra de la dirección que señala el gradiente.",
+   "detail": "El gradiente responde a «adónde no ir», la tasa de aprendizaje a «cuánto». La actualización combina ambas. En una red neuronal la misma regla se aplica a todos los pesos a la vez."
+  },
+  "convergence": {
+   "title": "Convergencia",
+   "simple": "Cuando los pasos ya casi no cambian nada, el modelo ha aprendido lo que podía.",
+   "detail": "En el fondo de la superficie de pérdida el gradiente tiende a cero, así que los pasos también se encogen. La mejor solución de la regresión lineal también se puede hallar con una fórmula (mínimos cuadrados); la pantalla final compara las dos. Las redes neuronales no tienen una fórmula así."
+  },
+  "clustering": {
+   "title": "Agrupamiento",
+   "simple": "Ordenar en grupos cosas sin etiqueta según su parecido: clientes, noticias, canciones…",
+   "detail": "El agrupamiento es aprendizaje <b>no supervisado</b>: no se dan respuestas correctas, el algoritmo encuentra por sí mismo la estructura de los datos. K-means es el algoritmo de agrupamiento más conocido; el número de grupos k lo eliges tú."
+  },
+  "centroid": {
+   "title": "Centro de grupo (μ)",
+   "simple": "El representante de cada grupo: su centro de masa. Los puntos grandes con anillo de la pantalla.",
+   "detail": "Al principio los centros son puntos de datos al azar. En cada ronda se mueven a la media de su propio grupo. Sus recorridos se dibujan como líneas finas."
+  },
+  "assignment": {
+   "title": "Paso de asignación",
+   "simple": "Cada uno se une al centro más cercano.",
+   "detail": "Para cada punto se calcula la distancia a cada centro y gana la más pequeña. Esto divide el plano en k regiones; los puntos de una región comparten color."
+  },
+  "centroid_update": {
+   "title": "Paso de actualización",
+   "simple": "Cada centro camina justo al medio de su grupo.",
+   "detail": "Un centro se mueve a las coordenadas medias de los puntos de su grupo. Este paso nunca aumenta J (la suma de distancias al cuadrado), y el paso de asignación tampoco. Por eso el algoritmo no puede dar vueltas para siempre: siempre se detiene."
+  },
+  "inertia": {
+   "title": "Suma de distancias al cuadrado (J)",
+   "simple": "La suma de lo lejos que están los puntos de su propio centro. Pequeña significa grupos apretados.",
+   "detail": "J es la pérdida que k-means intenta bajar. Aumentar k siempre baja J (es cero cuando k = n), así que J por sí sola no puede elegir k; el método del «codo» busca el k a partir del cual J deja de caer rápido."
+  },
+  "convergence_km": {
+   "title": "Convergencia",
+   "simple": "Cuando ningún punto cambia de grupo, el trabajo está hecho.",
+   "detail": "Si las asignaciones no cambian, los centros tampoco y el algoritmo se detiene. Pero el resultado no siempre es el mejor: depende de los centros iniciales. En la práctica k-means se ejecuta varias veces desde distintos inicios y se queda con el J más pequeño (o empieza con astucia con k-means++).",
+   "math": "c<sup>(t)</sup> = c<sup>(t−1)</sup>  ⇒  parar"
+  },
+  "k_choice": {
+   "title": "Elegir k",
+   "simple": "Tú le dices al algoritmo cuántos grupos hay. El k equivocado da grupos equivocados.",
+   "detail": "Pon a la izquierda los «grupos reales» y k distintos: con k demasiado pequeño, grupos separados se funden; demasiado grande, un grupo se parte en dos. El algoritmo siempre da una respuesta; una persona decide si significa algo."
+  },
+  "deep_learning": {
+   "title": "Aprendizaje profundo",
+   "simple": "Aprender con muchas capas apiladas de «neuronas» simples.",
+   "detail": "Cada capa toma la salida de la anterior y la convierte en una representación un poco más abstracta. En imágenes, las primeras capas encuentran bordes, las siguientes formas, las últimas objetos. Aquí hay una sola capa oculta; la misma idea escala a cientos."
+  },
+  "classification": {
+   "title": "Clasificación",
+   "simple": "Decir a qué grupo pertenece algo: spam o no, gato o perro.",
+   "detail": "Es aprendizaje <b>supervisado</b>: se conoce la clase correcta de cada punto y la red aprende a dar esas respuestas. La salida de la red es una probabilidad; el umbral 0,5 define la <b>frontera de decisión</b> entre las dos clases.",
+   "math": "f : ℝ² → [0, 1],  clase = [f(x) > 0,5]"
+  },
+  "weights": {
+   "title": "Pesos",
+   "simple": "La fuerza de las conexiones entre neuronas. Todo lo que sabe la red está guardado en estos números.",
+   "detail": "Un peso positivo deja pasar una señal, uno negativo la invierte, uno cercano a cero la ignora. En el diagrama el grosor de la línea es el tamaño y el color el signo (ámbar +, azul −). Antes del entrenamiento son aleatorios; el azar evita que todas las neuronas aprendan lo mismo."
+  },
+  "input_layer": {
+   "title": "Capa de entrada",
+   "simple": "Los números que entran en la red. Aquí, las dos coordenadas del punto: x₁ y x₂.",
+   "detail": "La capa de entrada no calcula nada, solo pasa los valores. En una imagen cada píxel es una entrada, en una frase la incrustación de cada token; aquí hay solo dos para que podamos verlo todo."
+  },
+  "neuron": {
+   "title": "Neurona",
+   "simple": "Una pequeña unidad que suma los números que recibe según su importancia y toma una decisión.",
+   "detail": "Una neurona multiplica sus entradas por sus pesos, las suma, añade un sesgo y pasa el resultado por una función de activación. En una neurona de dos entradas, el conjunto donde z = 0 es una <b>recta</b> en el plano: la neurona divide el plano en dos. Las líneas finas del último fotograma son exactamente esas."
+  },
+  "activation": {
+   "title": "Función de activación",
+   "simple": "La curva que decide cuánto se «excita» una neurona. Es lo que permite a la red dibujar formas curvas.",
+   "detail": "Apila tantas operaciones lineales como quieras y el resultado sigue siendo lineal: una sola recta. Poner entre ellas una función <b>no lineal</b> como tanh, ReLU o la sigmoide da a la red la capacidad de curvarse. Aquí la capa oculta usa tanh (−1…1) y la salida la sigmoide (0…1); los modelos grandes suelen usar ReLU o GELU."
+  },
+  "output_neuron": {
+   "title": "Neurona de salida",
+   "simple": "La neurona que reúne las opiniones de las neuronas ocultas en una decisión final.",
+   "detail": "Las salidas de la capa oculta se suman de nuevo con pesos y la sigmoide las convierte en una probabilidad entre 0 y 1: lo segura que está la red de que «este punto es de clase 1». El color de la zona de la derecha es esta probabilidad en cada punto."
+  },
+  "cross_entropy": {
+   "title": "Entropía cruzada",
+   "simple": "La nota de la clasificación: cuanto menor la probabilidad que diste a la respuesta correcta, mayor el castigo.",
+   "detail": "Dar 0,9 a la clase correcta cuesta poco, darle 0,01 cuesta mucho (−log 0,01 ≈ 4,6). Junto con la sigmoide su gradiente es muy simple: ŷ − y. Los modelos de lenguaje minimizan exactamente esta pérdida al predecir el siguiente token."
+  },
+  "backprop": {
+   "title": "Retropropagación",
+   "simple": "Repartir la culpa de un error hacia atrás desde la salida, a cada peso según su parte.",
+   "detail": "El error en la salida se lleva hacia atrás capa por capa con la regla de la cadena: primero el gradiente de los pesos de salida, luego el error que llega a las neuronas ocultas, y de ahí el gradiente de los pesos de la primera capa. Una sola pasada hacia atrás da el gradiente de todos los pesos a la vez; esto es lo que hace posible entrenar redes grandes."
+  },
+  "epoch": {
+   "title": "Época",
+   "simple": "Una pasada de la red por todos los datos de entrenamiento.",
+   "detail": "Aquí cada época usa todos los puntos juntos (lote completo). Con muchos datos, estos se dividen en trozos pequeños (<b>minilotes</b>) y cada trozo recibe una actualización. La curva de pérdida muestra cómo baja la pérdida a lo largo de las épocas.",
+   "math": "1 época = n muestras / tamaño de lote actualizaciones"
+  },
+  "decision_boundary": {
+   "title": "Frontera de decisión",
+   "simple": "La línea que separa dónde la red dice «aquí 0, allí 1».",
+   "detail": "El color es la probabilidad de la red: el ámbar intenso está seguro de la clase 1, el azul intenso de la clase 0, los colores pálidos intermedios dudan. Con el entrenamiento la frontera se curva para ajustarse a la forma de los datos. Cambia el número de neuronas ocultas para ver lo flexible que puede ser.",
+   "math": "{x : f(x) = 0,5}"
+  },
+  "hidden_lines": {
+   "title": "Cada neurona es una recta",
+   "simple": "Cada neurona oculta traza una recta en el plano; la red une esas rectas en una frontera curva.",
+   "detail": "En el último fotograma, las líneas finas son la recta z = 0 de cada neurona oculta. Dos rectas bastan para XOR; un círculo necesita al menos tres (rodeándolo como un triángulo); una espiral más. El número de neuronas ocultas es la <b>capacidad</b> de la red: muy pocas y no puede aprender los datos, demasiadas y también puede memorizar el ruido (sobreajuste)."
+  },
+  "corpus": {
+   "title": "Texto (corpus)",
+   "simple": "El texto con el que se entrena el tokenizador. Cuanto más abundante y variado sea, mejores serán los trozos.",
+   "detail": "Los trozos que aprende BPE son los patrones frecuentes en el texto dado. Un tokenizador entrenado sobre todo con español convierte terminaciones como «mos» o «ban» en tokens únicos; uno entrenado con inglés parte las palabras españolas en muchos más trozos, así que la misma frase cuesta más tokens.",
+   "math": "frec(palabra) = apariciones en el texto"
+  },
+  "tokenization": {
+   "title": "Tokenización",
+   "simple": "Cortar el texto en trozos pequeños (tokens) que el modelo entiende y dar a cada uno un número.",
+   "detail": "Meter cada palabra en el vocabulario es imposible (palabras nuevas, erratas, terminaciones); las letras sueltas hacen las secuencias demasiado largas. La tokenización en subpalabras está en medio: las palabras frecuentes se vuelven un token, las raras unos pocos trozos. Modelos como GPT, Llama y Claude usan BPE o algo parecido.",
+   "math": "texto → [t<sub>1</sub>, t<sub>2</sub>, …] → [id<sub>1</sub>, id<sub>2</sub>, …]"
+  },
+  "characters": {
+   "title": "Caracteres y ▁",
+   "simple": "BPE empieza partiendo cada palabra en sus letras. ▁ marca el comienzo de una palabra.",
+   "detail": "El vocabulario inicial son solo los caracteres del texto, así que ningún texto es nunca «desconocido»: en el peor caso se deletrea letra a letra. La marca ▁ (una convención de SentencePiece) hace que «▁habl» al principio de una palabra y «habl» dentro de una palabra sean tokens distintos. Los tokenizadores reales suelen partir de <b>bytes</b> en vez de letras.",
+   "math": "\"hablar\" → [▁, h, a, b, l, a, r]"
+  },
+  "pair_count": {
+   "title": "Contar pares",
+   "simple": "¿Qué dos trozos están juntos más a menudo? Fusionarlos es lo que más ahorra.",
+   "detail": "Para cada palabra, cada par de tokens vecinos se cuenta tantas veces como aparece la palabra. Se fusiona el par más frecuente. En caso de empate gana el par visto primero en el texto (la misma regla en las tres versiones de mindz)."
+  },
+  "merge": {
+   "title": "Fusión",
+   "simple": "El par más frecuente se convierte en un nuevo trozo y entra en el vocabulario.",
+   "detail": "Cada fusión hace crecer el vocabulario en uno y reduce el número total de tokens del texto. Las reglas de fusión se guardan en orden; un texto nuevo se tokeniza aplicando las mismas reglas en el mismo orden. El número de fusiones fija el tamaño del vocabulario."
+  },
+  "vocabulary": {
+   "title": "Vocabulario",
+   "simple": "La lista de todos los tokens que conoce el modelo. Cada uno tiene un número.",
+   "detail": "Un vocabulario más grande significa menos tokens por texto (más rápido, contexto más largo) pero una tabla de incrustaciones más grande que aprender. Los modelos modernos tienen entre 32 000 y 200 000 tokens."
+  },
+  "subword": {
+   "title": "Subpalabra",
+   "simple": "Trozos más pequeños que las palabras y más grandes que las letras: como raíces y terminaciones.",
+   "detail": "BPE no sabe gramática, pero los trozos frecuentes coinciden a menudo con raíces y terminaciones: «habl|amos», «com|emos». Eso permite a un modelo entender incluso una palabra que nunca vio, a partir de trozos conocidos.",
+   "math": "\"hablamos\" → [▁habl, a, mos]"
+  },
+  "token_id": {
+   "title": "Identificador de token",
+   "simple": "El modelo no ve palabras, ve estos números.",
+   "detail": "Cada token recibe un entero, su posición en el vocabulario. La primera tarea del modelo es convertir este número en un vector de <b>incrustación</b>. Los tokens de «el modelo ve 4096 tokens» son estos, no palabras."
+  },
+  "transformer": {
+   "title": "Transformer",
+   "simple": "La arquitectura de todos los grandes modelos de lenguaje. La atención es su corazón.",
+   "detail": "Presentado en 2017 en el artículo «Attention Is All You Need». Procesa todas las palabras a la vez en lugar de una por una; cada capa aplica primero la autoatención (las palabras se miran entre sí) y luego una pequeña red neuronal a cada palabra por separado. GPT, Claude, Llama y Gemini son todos variantes suyas.",
+   "math": "capa(X) = X' + FFN(X'),   X' = X + Attention(X)"
+  },
+  "embedding": {
+   "title": "Embedding",
+   "simple": "Convertir cada palabra en una lista de números. Las palabras de significado parecido reciben números parecidos.",
+   "detail": "En los modelos reales las incrustaciones se aprenden y tienen cientos o miles de dimensiones cuyo significado no se puede leer una a una. Aquí escribimos el significado de cada dimensión (sustantivo, vivo, verbo, pronombre, adjetivo, palabra funcional) para que veas por qué la atención se comporta así. Las palabras que faltan en el pequeño léxico reciben rasgos adivinados (marcados con «?»)."
+  },
+  "positional": {
+   "title": "Codificación posicional",
+   "simple": "La atención no conoce por sí misma el orden de las palabras; se lo decimos sumando la posición a la incrustación.",
+   "detail": "Las dos últimas dimensiones son el coseno y el seno de la posición de la palabra. La consulta gira este ángulo medio paso hacia delante, así que entre dos candidatos igual de buenos una palabra prefiere el más <b>cercano</b>, y en caso de empate el que va <b>después</b> («pequeño» → «perro», no «pelota»). Sin posiciones, «el perro persigue al gato» y «el gato persigue al perro» se verían iguales."
+  },
+  "query": {
+   "title": "Consulta (Q)",
+   "simple": "La pregunta que hace cada palabra: «¿qué estoy buscando?»",
+   "detail": "La consulta (query) es la incrustación multiplicada por W_Q. Aquí escribimos W_Q a mano: un pronombre pregunta «¿dónde hay algo vivo?», un verbo «¿quién lo hace, a qué?», un adjetivo «¿a qué sustantivo pertenezco?». En los modelos reales W_Q se aprende en el entrenamiento y descubre por sí sola patrones así."
+  },
+  "key": {
+   "title": "Clave (K)",
+   "simple": "La etiqueta que lleva cada palabra: «esto es lo que soy».",
+   "detail": "La clave (key) es la incrustación por W_K. Cuando una consulta y una clave son grandes en el mismo canal (pregunta «¿vivo?», etiqueta «estoy vivo»), su producto escalar es grande. Mantener consultas y claves en matrices separadas importa: «lo que busco» y «lo que soy» son distintos."
+  },
+  "value": {
+   "title": "Valor (V)",
+   "simple": "La información que una palabra pasa cuando se le presta atención.",
+   "detail": "Los vectores de valor entran en la suma ponderada. Aquí los canales de valor son «cosa», «vivo», «acción», «cualidad»: cuando «él» mira a «gato», «un ser vivo» fluye a su salida. El pronombre ahora «sabe» a qué se refiere."
+  },
+  "attention_scores": {
+   "title": "Puntuaciones de atención",
+   "simple": "Lo bien que encaja cada pregunta con cada etiqueta. Un número grande es una buena coincidencia.",
+   "detail": "El producto escalar de la consulta de la palabra i y la clave de la palabra j, dividido por la raíz cuadrada de la dimensión. La división evita que las puntuaciones exploten al crecer las dimensiones, lo que haría que el softmax se fijara en una sola palabra."
+  },
+  "attention_weights": {
+   "title": "Pesos de atención",
+   "simple": "Cómo reparte una palabra su atención entre las demás. Siempre suma 100 %.",
+   "detail": "La fila de puntuaciones pasa por softmax: las grandes crecen, las pequeñas se derriten, el total pasa a ser 1. Cada fila del mapa es el reparto de atención de una palabra. Los arcos entre palabras muestran los mismos pesos; el grosor es el tamaño."
+  },
+  "attention_mix": {
+   "title": "Suma ponderada",
+   "simple": "Cada palabra reúne la información de las palabras que mira, en proporción a su atención.",
+   "detail": "La salida es la suma de todos los vectores de valor ponderada por la atención. El vector de cada palabra se enriquece con contexto: la misma palabra «él» lleva vectores distintos en frases distintas. El Transformer pasa estos nuevos vectores a la siguiente capa."
+  },
+  "self_attention": {
+   "title": "Autoatención",
+   "simple": "Cada palabra de una frase mira a todas las demás para precisar su significado.",
+   "detail": "«Auto» porque las preguntas, las etiquetas y los valores vienen todos de la misma frase. Todo es una sola fórmula matricial: las GPU la calculan para todas las palabras a la vez. Este paralelismo es la razón de que los Transformers entrenen mucho más rápido que las antiguas RNN."
+  },
+  "causal_mask": {
+   "title": "Máscara causal",
+   "simple": "En los modelos que generan texto, como GPT, una palabra solo puede mirar las palabras anteriores.",
+   "detail": "Cuando el texto se escribe de izquierda a derecha, las palabras futuras aún no existen, y en el entrenamiento el modelo no debe «hacer trampa». Por eso las puntuaciones con j > i se ponen a −∞ y tras el softmax quedan en cero: el triángulo superior del mapa se vacía. Los modelos de comprensión como BERT miran en ambos sentidos, sin máscara."
+  },
+  "multi_head": {
+   "title": "Atención multicabeza",
+   "simple": "Varios «puntos de vista» a la vez: uno mira la gramática, otro el significado, otro la posición.",
+   "detail": "Aquí hay una sola cabeza que suma todas sus preguntas en una puntuación, así que dos deseos a veces chocan. Los modelos reales tienen de 8 a 128 cabezas por capa, cada una con sus propios W_Q, W_K, W_V, y sus salidas se concatenan."
+  },
+  "language_model": {
+   "title": "Modelo de lenguaje",
+   "simple": "Un modelo que predice qué palabra viene a continuación en un texto.",
+   "detail": "Todo el trabajo se reduce a una pregunta: «¿qué token sigue a este texto?». El modelo de aquí mira solo <b>una</b> palabra anterior y usa recuentos de un texto de ejemplo (un bigrama). Modelos como ChatGPT miran miles de tokens anteriores con un Transformer, pero el último paso de la salida es el mismo que aquí: una distribución de probabilidad y una elección a partir de ella."
+  },
+  "logits": {
+   "title": "Logits",
+   "simple": "La puntuación bruta de cada palabra posible. Aún no es una probabilidad.",
+   "detail": "La última capa de un modelo de lenguaje produce un número para cada token del vocabulario. Aquí un logit es el logaritmo de un recuento: log(recuento + α). Las palabras nunca vistas reciben una puntuación muy baja pero no nula gracias a un α pequeño. El gráfico muestra las 8 mejores palabras.",
+   "math": "z<sub>w</sub> = log(recuento(w<sub>t−1</sub>, w) + α),  α = 0,005"
+  },
+  "temperature": {
+   "title": "Temperatura (T)",
+   "simple": "El ajuste de valentía del modelo. Baja es aburrida pero segura; alta es creativa pero propensa al disparate.",
+   "detail": "Los logits se dividen por T. T &lt; 1 agranda las diferencias: el modelo casi siempre elige la palabra más probable. T = 1 es la distribución que aprendió el modelo. T &gt; 1 la aplana: las palabras raras tienen su oportunidad. Prueba T = 2,5 varias veces y mira cómo se desmoronan las frases."
+  },
+  "softmax": {
+   "title": "Softmax",
+   "simple": "Una función que convierte una lista de números en probabilidades que suman 1.",
+   "detail": "Se toma la exponencial de cada número (e<sup>z</sup>) y se divide por su suma. La exponencial lo hace todo positivo y agranda las diferencias; la división hace que el total sea 1. Los pesos de atención y la salida de un modelo de lenguaje salen de la misma función."
+  },
+  "top_k": {
+   "title": "Top-k",
+   "simple": "Elegir solo entre las k palabras más probables; ignorar el resto.",
+   "detail": "Las miles de palabras poco probables de la larga cola son despreciables una a una, pero juntas suman una parte real; con temperatura alta puede salir una de ellas y estropear la frase. Top-k corta la cola. Un método parecido es top-p (núcleo): quedarse con el conjunto más pequeño de palabras cuyo total llega a p.",
+   "math": "p'<sub>w</sub> = p<sub>w</sub> / Σ<sub>v∈top-k</sub> p<sub>v</sub>  (w ∈ top-k),  0 en otro caso"
+  },
+  "sampling": {
+   "title": "Muestreo",
+   "simple": "Elegir una palabra tirando un dado cargado según las probabilidades.",
+   "detail": "Se saca un número aleatorio u entre 0 y 1; en una barra donde las probabilidades están puestas una tras otra, se elige el tramo donde cae u. Una palabra probable tiene un tramo ancho, así que sale más a menudo, pero no siempre. Elegir siempre la palabra más probable se llama decodificación <b>voraz</b> (greedy); tiende a caer en repeticiones.",
+   "math": "w ~ Categórica(p');  w = min{j : Σ<sub>k≤j</sub> p'<sub>k</sub> &gt; u},  u ~ U(0, 1)"
+  },
+  "autoregressive": {
+   "title": "Generación autorregresiva",
+   "simple": "El modelo escribe una palabra, luego mira lo que escribió y escribe la siguiente.",
+   "detail": "Cada token elegido se añade a la entrada y la siguiente predicción se hace a partir del texto más largo. Por eso los modelos de lenguaje escriben su respuesta token a token, apareciendo en la pantalla. Una mala elección temprana afecta a todos los pasos siguientes."
+  },
+  "generation": {
+   "title": "Texto generado",
+   "simple": "El modelo escribe hasta elegir «.» o llegar al límite de longitud.",
+   "detail": "El mismo modelo, el mismo comienzo: cambia la temperatura, el top-k o la semilla y obtendrás frases muy distintas. Este pequeño modelo solo mira la palabra anterior, así que sus frases derivan pronto hacia el sinsentido; el contexto largo y el Transformer de los modelos grandes lo arreglan."
+  },
+  "logistic_regression": {
+   "title": "Regresión logística",
+   "simple": "El clasificador más simple: separa dos clases con una sola recta. De hecho, una sola neurona.",
+   "detail": "Se calcula una puntuación lineal (z = w·x + b) y la sigmoide la convierte en una probabilidad entre 0 y 1. El entrenamiento baja la entropía cruzada con descenso de gradiente. A pesar de su nombre es un método de clasificación; se sigue usando mucho, desde filtros de spam hasta la evaluación de créditos."
+  },
+  "sigmoid": {
+   "title": "Sigmoide",
+   "simple": "Una curva en forma de S que comprime suavemente cualquier número entre 0 y 1.",
+   "detail": "Los números positivos grandes se acercan a 1, los negativos grandes a 0, y z = 0 da exactamente 0,5, así que se lee como una probabilidad. Al crecer los pesos la curva se empina y el modelo habla con más «seguridad»."
+  },
+  "train_val": {
+   "title": "Datos de entrenamiento y validación",
+   "simple": "Un modelo aprende con un conjunto y se examina con otro. Un examen con las preguntas del propio libro no mide nada.",
+   "detail": "El error de entrenamiento dice lo bien que le va al modelo con datos que ha visto; el de validación, con datos que no ha visto. El segundo es el verdadero objetivo: la <b>generalización</b>. Las decisiones sobre el modelo (aquí el grado del polinomio y λ) se toman según el error de validación; al final del todo se mide una vez con datos de prueba nunca tocados."
+  },
+  "model_capacity": {
+   "title": "Capacidad del modelo",
+   "simple": "Lo complejas que pueden ser las formas que dibuja un modelo. Aquí, el grado del polinomio.",
+   "detail": "El grado 1 es una recta; el grado 12 una curva flexible que puede pasar por casi todos los puntos. Con más capacidad el error de entrenamiento siempre baja; el de validación primero baja y luego sube (una forma de U). La capacidad adecuada depende de cuántos datos hay y de cuánto ruido tienen."
+  },
+  "underfitting": {
+   "title": "Subajuste",
+   "simple": "El modelo es demasiado simple para captar los datos: error alto tanto en entrenamiento como en validación.",
+   "detail": "Una recta no puede seguir una ola. El remedio es más capacidad (más grado, más neuronas) o mejores características.",
+   "math": "L<sub>entr</sub> grande, L<sub>val</sub> ≈ L<sub>entr</sub>"
+  },
+  "overfitting": {
+   "title": "Sobreajuste",
+   "simple": "El modelo memoriza los datos de entrenamiento, ruido incluido. Perfecto en lo que vio, malo en lo que no vio.",
+   "detail": "Un polinomio de grado alto se dobla sin control para pasar por cada punto de entrenamiento y dice disparates entre ellos. Síntoma: error de entrenamiento minúsculo, error de validación grande. Remedios: más datos, un modelo más simple, regularización (λ), parada temprana, dropout."
+  },
+  "regularization": {
+   "title": "Regularización (λ)",
+   "simple": "Obligar al modelo a mantener la calma castigando los pesos grandes.",
+   "detail": "La suma de los pesos al cuadrado se añade a la pérdida (ridge, L2). Al crecer λ la curva se suaviza e incluso los grados altos no pueden sobreajustar; un λ muy grande empuja hacia el subajuste. Observa el tamaño de los pesos en la casilla ‖w‖. En redes neuronales la misma idea se llama «weight decay»."
+  },
+  "knn": {
+   "title": "k vecinos más cercanos",
+   "simple": "«Dime con quién andas y te diré quién eres». La clase de un punto nuevo la deciden sus vecinos más cercanos.",
+   "detail": "k-NN no calcula nada durante el entrenamiento, solo guarda los datos («aprendizaje perezoso»). Todo el trabajo ocurre al predecir: distancias, ordenación, votación. Es simple y funciona sorprendentemente bien, pero es lento con muchos datos y la escala de las características importa.",
+   "math": "ŷ(q) = mayoría{ y<sub>i</sub> : x<sub>i</sub> ∈ N<sub>k</sub>(q) }"
+  },
+  "distance": {
+   "title": "Distancia",
+   "simple": "Lo lejos que están dos puntos entre sí. Aquí, la distancia en línea recta que medirías con una regla.",
+   "detail": "La distancia euclídea es la más común. Si una característica está en metros y otra en kilómetros, domina la de números grandes; por eso las características se suelen escalar antes de k-NN."
+  },
+  "neighbours": {
+   "title": "Los k vecinos más cercanos",
+   "simple": "Los k puntos de entrenamiento más cercanos al punto nuevo. El círculo los encierra.",
+   "detail": "Las distancias se ordenan y se toman las k primeras. El radio del círculo es la distancia del k-ésimo vecino: pequeño en zonas densas, grande en zonas dispersas.",
+   "math": "N<sub>k</sub>(q) = los k argmin<sub>i</sub> d(x<sub>i</sub>, q)"
+  },
+  "vote": {
+   "title": "Votación",
+   "simple": "Cada vecino vota por su propia clase; gana la que tiene más votos.",
+   "detail": "En caso de empate, aquí se elige la clase del vecino más cercano. Una variante pondera los votos por la distancia: un vecino cercano cuenta más. Las proporciones de votos también se pueden leer como probabilidades."
+  },
+  "k_tradeoff": {
+   "title": "Elegir k",
+   "simple": "Un k pequeño da fronteras nerviosas, uno grande fronteras borrosas.",
+   "detail": "Con k = 1 cada punto es su propio vecino, la precisión de entrenamiento es del 100 % pero también se memoriza el ruido (sobreajuste). Con un k muy grande desaparecen los grupos pequeños (subajuste). k se elige con validación, por ejemplo leave-one-out: predecir cada punto a partir de todos los demás."
+  },
+  "decision_tree": {
+   "title": "Árbol de decisión",
+   "simple": "Un diagrama de flujo de preguntas de sí o no: «¿x₁ es menor que 0,3?»… Las hojas dan la respuesta.",
+   "detail": "El árbol corta el plano en cajas con líneas paralelas a los ejes. Cada división elige la pregunta que separa la caja en las dos partes más «puras» (el algoritmo CART). Los árboles son fáciles de leer y no necesitan escalado; los bosques aleatorios y el gradient boosting (XGBoost) combinan muchos.",
+   "math": "f(x) = clase mayoritaria en hoja(x)"
+  },
+  "gini": {
+   "title": "Impureza de Gini",
+   "simple": "Lo mezclada que está una caja. 0: todo de una clase; más grande: mezclada.",
+   "detail": "Es igual a la probabilidad de que dos puntos sacados al azar de la caja sean de clases distintas. Una división vale lo que baja el Gini ponderado por el tamaño de los dos hijos. El gráfico de búsqueda muestra este Gini ponderado para cada umbral; se elige el punto más bajo.",
+   "math": "G = 1 − Σ<sub>k</sub> p<sub>k</sub>²,  G<sub>div</sub> = (n<sub>I</sub>G<sub>I</sub> + n<sub>D</sub>G<sub>D</sub>) / n"
+  },
+  "split": {
+   "title": "Corte",
+   "simple": "Cortar una caja en dos con una sola pregunta: «¿x₂ ≤ 0,15?»",
+   "detail": "Se prueban todas las características y todos los umbrales posibles (los umbrales son puntos medios entre valores ordenados). Gana la pregunta que más baja el Gini. Es una elección voraz: la mejor en cada paso, sin garantía de ser la mejor para todo el árbol.",
+   "math": "(j*, θ*) = argmin<sub>j,θ</sub> G<sub>div</sub>(x<sub>j</sub> ≤ θ)"
+  },
+  "leaf": {
+   "title": "Hoja",
+   "simple": "Una caja del árbol que ya no se divide. La clase mayoritaria de dentro es la respuesta.",
+   "detail": "Una hoja es pura (Gini 0), o se alcanzó la profundidad máxima, o quedan muy pocos puntos. Los números de la caja son los recuentos de puntos por clase.",
+   "math": "ŷ<sub>hoja</sub> = argmax<sub>k</sub> n<sub>k</sub>"
+  },
+  "tree_depth": {
+   "title": "Profundidad del árbol",
+   "simple": "El máximo de preguntas que se pueden hacer de la raíz a una hoja.",
+   "detail": "La profundidad es la capacidad del árbol. Un árbol poco profundo traza fronteras toscas, uno profundo corta finamente los datos de entrenamiento y sobreajusta. Cambia la profundidad de 1 a 6 y mira cómo se afinan las regiones.",
+   "math": "hojas ≤ 2<sup>profundidad</sup>"
+  },
+  "image_pixels": {
+   "title": "Una imagen son números",
+   "simple": "Para un ordenador una imagen es una cuadrícula de números, cada uno un brillo.",
+   "detail": "Una imagen en gris es una matriz; una en color tiene tres (canales rojo, verde, azul). Una foto de 1000×1000 son 3 millones de números; conectar cada píxel con su propio peso es imposible, por eso se usa la convolución."
+  },
+  "filter": {
+   "title": "Filtro (núcleo)",
+   "simple": "Una pequeña cuadrícula de pesos; una «lupa» que busca un patrón en la imagen.",
+   "detail": "Un filtro de borde vertical pesa positivo el lado derecho y negativo el izquierdo: da números grandes donde el brillo aumenta de izquierda a derecha. El desenfoque promedia los vecinos. En las CNN los filtros no se escriben a mano, se aprenden; las primeras capas encuentran solas filtros de bordes."
+  },
+  "convolution": {
+   "title": "Convolución",
+   "simple": "Colocar el filtro en todas partes de la imagen, multiplicar los números superpuestos y sumarlos.",
+   "detail": "El mismo filtro se usa en todas las posiciones (pesos compartidos): un gato se encuentra con el mismo filtro a la izquierda o a la derecha de la imagen. Un filtro 3×3 sobre una imagen 10×10 da un resultado 8×8 (sin relleno). Las redes neuronales calculan en realidad una correlación cruzada, pero la llaman convolución."
+  },
+  "feature_map": {
+   "title": "Mapa de características",
+   "simple": "Una nueva imagen que muestra con qué fuerza «se enciende» el filtro en cada sitio.",
+   "detail": "Los valores positivos grandes marcan dónde está el patrón, los negativos lo contrario. Una capa usa docenas de filtros, cada uno hace su propio mapa; la capa siguiente trabaja sobre esos mapas y busca patrones más complejos."
+  },
+  "relu": {
+   "title": "ReLU",
+   "simple": "La activación más simple: los negativos se vuelven cero, los positivos se quedan como están.",
+   "detail": "Es muy barata de calcular y su gradiente es 1 en el lado positivo, así que la señal no se apaga en redes profundas. Por eso la mayoría de las redes modernas usan ReLU o parientes (GELU)."
+  },
+  "pooling": {
+   "title": "Pooling",
+   "simple": "Encoger el mapa: quedarse con el valor más grande de cada bloque 2×2.",
+   "detail": "El max pooling guarda «¿está el patrón por aquí?» en lugar de su posición exacta; hace la red robusta a pequeños desplazamientos y reduce el cálculo a la cuarta parte."
+  },
+  "cnn": {
+   "title": "Red convolucional (CNN)",
+   "simple": "Una red que apila capas de convolución, ReLU y pooling. El caballo de batalla del reconocimiento de imágenes.",
+   "detail": "Las primeras capas detectan bordes y esquinas, las intermedias texturas y partes, las últimas objetos. Una capa totalmente conectada al final da las probabilidades de las clases. Las CNN también se usan para audio y series temporales."
+  },
+  "distributional": {
+   "title": "Significado distribucional",
+   "simple": "El significado de una palabra se nota en las palabras que aparecen a su alrededor.",
+   "detail": "«Leche» y «bebe» aparecen juntas a menudo, «leche» y «corre» no. Las palabras con vecinos parecidos tienen significados parecidos. Todos los métodos de vectores de palabras (por recuento, word2vec, incrustaciones de Transformer) se basan en esta idea.",
+   "math": "significado(w) ≈ P(contexto | w)"
+  },
+  "context_window": {
+   "title": "Ventana de contexto",
+   "simple": "Unas pocas palabras a la izquierda y a la derecha de una palabra. Aquí ±2.",
+   "detail": "Una ventana pequeña capta más parecido gramatical (palabras del mismo tipo), una grande más parecido temático. La ventana se detiene en el límite de la frase.",
+   "math": "contexto(w<sub>i</sub>) = {w<sub>i−2</sub>, w<sub>i−1</sub>, w<sub>i+1</sub>, w<sub>i+2</sub>}"
+  },
+  "cooccurrence": {
+   "title": "Coapariciones",
+   "simple": "Una tabla de cuántas veces aparece cerca cada par de palabras en el texto.",
+   "detail": "La tabla es simétrica y, con mucho texto, enorme y dispersa (cientos de miles de palabras). En los recuentos brutos las palabras frecuentes parecen muy ligadas a todo, así que el siguiente paso las corrige con PPMI.",
+   "math": "C[w, c] = #{(w, c) en la misma ventana}"
+  },
+  "ppmi": {
+   "title": "PPMI",
+   "simple": "La respuesta a «¿cuántas veces más de lo esperado por azar aparecen juntas estas dos palabras?»",
+   "detail": "La información mutua puntual divide la probabilidad real de aparecer juntas por la que predeciría la independencia y toma el logaritmo. Los valores negativos (más raros de lo esperado) no son fiables y se ponen a cero: PMI positiva."
+  },
+  "svd": {
+   "title": "Compresión con SVD",
+   "simple": "Reducir la gran tabla a unos pocos números por palabra.",
+   "detail": "La descomposición en valores singulares escribe la tabla como U·Σ·Vᵀ; unas pocas columnas con los valores singulares más grandes llevan la mayor parte de la información. La fila de cada palabra (U·Σ) es su vector denso. El mapa usa las dos primeras dimensiones, la similitud las ocho primeras. GloVe y word2vec hacen implícitamente algo muy parecido."
+  },
+  "cosine": {
+   "title": "Similitud coseno",
+   "simple": "Lo mucho que dos vectores apuntan al mismo lado: 1 misma dirección, 0 sin relación, −1 opuestos.",
+   "detail": "Mide la dirección, no la longitud, así que las palabras frecuentes y raras se comparan con justicia. Los buscadores y los sistemas de recomendación comparan documentos y usuarios con la misma medida."
+  },
+  "word_vectors": {
+   "title": "Vectores de palabras",
+   "simple": "Cada palabra, una lista de números; las palabras de significado cercano reciben vectores cercanos.",
+   "detail": "Con este texto diminuto los vectores aprenden sobre todo «aparece en la misma frase». En vectores entrenados con miles de millones de palabras, las direcciones llevan significado: la palabra más cercana a «rey − hombre + mujer» es «reina». La primera capa de un Transformer también es una tabla aprendida de vectores de palabras."
+  },
+  "transformer_block": {
+   "title": "Bloque Transformer",
+   "simple": "El bloque que se repite en un Transformer: primero las palabras se miran entre sí, luego cada palabra piensa por su cuenta.",
+   "detail": "Orden: atención multicabeza → residual → normalización de capa → red feed-forward → residual → normalización de capa. La entrada y la salida tienen el mismo tamaño, así que los bloques se pueden apilar: GPT-3 tiene 96, los modelos pequeños 12."
+  },
+  "concat_heads": {
+   "title": "Unir las cabezas",
+   "simple": "Poner lado a lado lo que encontró cada cabeza.",
+   "detail": "Las cabezas trabajan de forma independiente; sus salidas se concatenan. Aquí 3 cabezas × 4 números = 12 números por palabra."
+  },
+  "output_projection": {
+   "title": "Proyección de salida W_O",
+   "simple": "La matriz que lleva las salidas de las cabezas unidas de vuelta al ancho del modelo.",
+   "detail": "W_O fija el tamaño y mezcla la información de las cabezas. Aquí vuelve a escribir los canales «cosa, vivo, acción, cualidad» en las dimensiones sustantivo, vivo, verbo, adjetivo de la incrustación; en un modelo real se aprende."
+  },
+  "residual_conn": {
+   "title": "Conexión residual",
+   "simple": "Sumar la salida de una capa a su entrada: la capa solo aprende una «corrección».",
+   "detail": "Con X + f(X) el gradiente tiene en el camino de vuelta un atajo que se salta f, lo que hace entrenables redes de cientos de capas (ResNet, Transformer). Además, la información no se pierde a través de las capas."
+  },
+  "layer_norm": {
+   "title": "Normalización de capa",
+   "simple": "Reescalar los números de cada palabra a media 0 y dispersión 1.",
+   "detail": "En redes profundas los valores pueden crecer o encogerse de capa en capa; la normalización los mantiene en un rango fijo y estabiliza el entrenamiento. Los modelos reales añaden una escala (γ) y un desplazamiento (β) aprendidos; aquí γ = 1, β = 0."
+  },
+  "ffn": {
+   "title": "Red feed-forward (FFN)",
+   "simple": "Una pequeña red neuronal aplicada a cada palabra por separado.",
+   "detail": "Primero ensancha (normalmente 4×), aplica ReLU/GELU y luego estrecha. La atención mueve información entre palabras, la FFN «piensa» sobre cada palabra. La investigación sugiere que buena parte del conocimiento factual de un modelo está en los pesos de la FFN. Los pesos de aquí son aleatorios (con semilla fija), solo para mostrar la forma."
+  },
+  "learned_attention": {
+   "title": "Atención aprendida",
+   "simple": "Nadie escribe las reglas de la atención: W_Q y W_K empiezan al azar y el entrenamiento les da forma.",
+   "detail": "La tarea aquí: encontrar la caja con la misma forma que la consulta y dar su valor. A partir de la señal de error en las respuestas correctas, el modelo aprende a alinear los vectores de consulta y clave de formas iguales. Las miles de cabezas de los modelos de lenguaje descubren del mismo modo patrones como «el pronombre encuentra su sustantivo» o «mira la palabra anterior»."
+  },
+  "query_key_match": {
+   "title": "Tabla consulta–clave",
+   "simple": "La puntuación que cada tipo de consulta da a cada tipo de clave.",
+   "detail": "Como los tipos son one-hot, la puntuación q·k es exactamente una celda de W_Q·W_Kᵀ. Antes del entrenamiento es arbitraria; después crece la diagonal: «mismo tipo» puntúa alto y el softmax concentra la atención en la caja correcta."
+  },
+  "greedy": {
+   "title": "Decodificación voraz",
+   "simple": "Tomar la palabra más probable en cada paso. Sin azar.",
+   "detail": "Rápido y repetible pero corto de miras: la palabra que ahora parece mejor puede cerrar el camino a una frase más probable más adelante. También tiende a repetir patrones. Cuando la temperatura tiende a 0, el muestreo se convierte en decodificación voraz."
+  },
+  "beam_search": {
+   "title": "Búsqueda en haz",
+   "simple": "Llevar juntos los B mejores comienzos de frase y quedarse con los mejores en cada paso.",
+   "detail": "La voraz es una búsqueda en haz con B = 1. Un B mayor encuentra frases más probables pero cuesta más. Es habitual en traducción y resumen; los modelos de chat suelen preferir el muestreo por la variedad. La log-probabilidad bruta favorece las frases cortas; en la práctica se añade una normalización por longitud.",
+   "math": "puntuación(w<sub>1..t</sub>) = Σ<sub>i</sub> log P(w<sub>i</sub> | w<sub>i−1</sub>)"
+  },
+  "beam_expand": {
+   "title": "Expandir",
+   "simple": "Añadir las continuaciones posibles de cada camino conservado.",
+   "detail": "Se añaden las pocas palabras más probables tras la última palabra de cada camino; la nueva puntuación es la vieja más la log-probabilidad de la nueva palabra. Las log-probabilidades son negativas, así que las puntuaciones bajan en cada paso.",
+   "math": "puntuación' = puntuación + log P(w | última palabra)"
+  },
+  "beam_prune": {
+   "title": "Podar",
+   "simple": "Quedarse solo con los B mejores de todos los candidatos.",
+   "detail": "El resto (cajas desvaídas) se descarta para siempre. Los caminos que terminaron con «.» están acabados y se quedan como están.",
+   "math": "haz<sub>t</sub> = top-B(candidatos, puntuación)"
+  },
+  "top_p": {
+   "title": "Top-p (nucleus)",
+   "simple": "Sumar las probabilidades de la mayor hacia abajo; parar cuando el total llega a p y descartar el resto.",
+   "detail": "Top-k siempre guarda k palabras; top-p se adapta a lo seguro que está el modelo: pocas palabras cuando está seguro, muchas cuando no. Es el ajuste más común de los modelos de chat actuales (normalmente en torno a p = 0,9).",
+   "math": "V<sub>p</sub> = el conjunto más pequeño con Σ<sub>w∈V<sub>p</sub></sub> p<sub>w</sub> ≥ p"
+  },
+  "reinforcement": {
+   "title": "Aprendizaje por refuerzo",
+   "simple": "No se dan respuestas correctas; el agente prueba, recibe premios o castigos y con el tiempo aprende a comportarse bien.",
+   "detail": "Como enseñar un truco a un perro con golosinas. Lo difícil es que los premios suelen llegar tarde: hay que averiguar qué paso anterior fue bueno. Las IA que juegan, los robots y el ajuste de modelos de lenguaje con retroalimentación humana (RLHF) vienen de este campo."
+  },
+  "agent": {
+   "title": "Agente",
+   "simple": "El aprendiz que se mueve por un entorno y elige acciones según lo que ve.",
+   "detail": "En cada paso está en un estado (s), elige una acción (a) y el entorno le devuelve una recompensa (r) y un nuevo estado (s'). El agente no conoce las reglas; aprende solo de estas experiencias."
+  },
+  "reward": {
+   "title": "Recompensa",
+   "simple": "La puntuación que el entorno da al agente: meta +1, trampa −1, un pequeño castigo por paso.",
+   "detail": "El diseño de las recompensas moldea el comportamiento. Sin castigo por paso el agente no se da prisa; sin castigo por trampa toma atajos arriesgados. Las recompensas futuras se descuentan con γ: una recompensa cercana vale más que una lejana.",
+   "math": "G<sub>t</sub> = r<sub>t</sub> + γ·r<sub>t+1</sub> + γ²·r<sub>t+2</sub> + …,  γ = 0,9"
+  },
+  "q_value": {
+   "title": "Valor Q",
+   "simple": "Una estimación de «si hago esta acción en este estado, ¿cuánta recompensa reuniré al final?»",
+   "detail": "Un número para cada casilla y dirección (una tabla 5×5×4). Todos empiezan en 0. A medida que se aprenden las recompensas, los valores se propagan hacia atrás desde la meta: una casilla a un paso de la meta recibe un valor alto, a dos pasos un poco menos."
+  },
+  "epsilon_greedy": {
+   "title": "Elección ε-voraz",
+   "simple": "Hacer casi siempre lo mejor que conoces y, a veces (con probabilidad ε), probar algo al azar.",
+   "detail": "El equilibrio entre explorar y explotar. Un agente que nunca explora se queda atascado en el primer mal camino que encuentra; uno que siempre explora nunca usa lo que sabe. ε = 1 es un paseo puramente aleatorio; aun así Q-learning puede aprender los valores correctos.",
+   "math": "a = al azar (probabilidad ε),  argmax<sub>a</sub> Q(s, a) (probabilidad 1 − ε)"
+  },
+  "q_update": {
+   "title": "Actualización de Q-learning",
+   "simple": "Mover un poco la estimación hacia «la recompensa que recibí + el mejor valor de donde caigo».",
+   "detail": "El objetivo r + γ·max Q(s', ·) usa la propia estimación del agente para el siguiente paso (bootstrapping). α es la tasa de aprendizaje. La actualización aprende el valor de la mejor acción sin importar qué acción se tomó de verdad; esto se llama aprendizaje fuera de política (off-policy).",
+   "math": "Q(s, a) ← Q(s, a) + α·(r + γ·max<sub>a'</sub> Q(s', a') − Q(s, a)),  α = 0,5"
+  },
+  "episode": {
+   "title": "Episodio",
+   "simple": "Un intento desde la salida hasta la meta o una trampa.",
+   "detail": "El retorno de un episodio es la suma de las recompensas reunidas. El gráfico muestra la media de los diez últimos episodios: sube a medida que el agente aprende. Mientras ε > 0, los pasos aleatorios ocasionales siguen tirando del retorno hacia abajo."
+  },
+  "policy": {
+   "title": "Política",
+   "simple": "La regla que dice qué hacer en cada estado. Las flechas.",
+   "detail": "Leer una política en la tabla Q es fácil: en cada casilla, tomar la dirección con mayor Q. Cuando el aprendizaje termina, el agente sigue un camino corto de la salida a la meta sin caer en trampas."
+  },
+  "generative": {
+   "title": "Modelo generativo",
+   "simple": "Un modelo que aprende cómo son los datos y crea ejemplos nuevos y parecidos.",
+   "detail": "Un clasificador pregunta «¿es esto un gato?»; un modelo generativo dice «dibújame un gato». La mayoría de los generadores de imágenes (Stable Diffusion, DALL·E, Midjourney) son modelos de difusión; los modelos de lenguaje son modelos generativos para texto.",
+   "math": "x ~ p<sub>θ</sub>(x) ≈ p<sub>datos</sub>(x)"
+  },
+  "forward_diffusion": {
+   "title": "Proceso directo",
+   "simple": "Añadir ruido a los datos paso a paso hasta que solo queda ruido aleatorio.",
+   "detail": "Esta parte es fija, no se aprende. Para cualquier t, x_t se puede calcular a partir de los datos limpios en un solo paso. En el entrenamiento el modelo elige un t y un ruido al azar e intenta predecir el ruido (o x₀) a partir de x_t."
+  },
+  "noise_schedule": {
+   "title": "Plan de ruido",
+   "simple": "Las curvas que deciden cuánta señal queda y cuánto ruido se añade en cada paso.",
+   "detail": "√ᾱ_t multiplica la señal, √(1 − ᾱ_t) el ruido; sus cuadrados siempre suman 1. Aquí se usa un plan β lineal de 60 pasos; los modelos reales usan 1000 pasos y opciones como un plan coseno.",
+   "math": "ᾱ<sub>t</sub> = Π<sub>s≤t</sub>(1 − β<sub>s</sub>),  β<sub>t</sub>: 10⁻⁴ → 0,12"
+  },
+  "reverse_diffusion": {
+   "title": "Proceso inverso",
+   "simple": "Partir de ruido puro y quitarlo paso a paso para crear un ejemplo nuevo.",
+   "detail": "En cada paso el modelo mira x_t, predice los datos limpios y pasa al estado anterior, un poco más limpio. Aquí se usan pasos DDIM deterministas; DDPM además añade un poco de ruido nuevo en cada paso. El punto de partida aleatorio es lo que hace distintas las muestras."
+  },
+  "denoiser": {
+   "title": "Eliminador de ruido",
+   "simple": "La parte que mira un ejemplo con ruido y predice su versión limpia. La parte aprendida de un modelo de difusión.",
+   "detail": "En los modelos reales es una red neuronal (normalmente una U-Net o un Transformer). Aquí se usa en su lugar el eliminador de ruido <b>ideal</b> del conjunto de entrenamiento: calcula qué ejemplos de entrenamiento pudieron causar el punto ruidoso y los promedia con esos pesos. Los puntos naranjas son esta predicción (x̂₀)."
+  },
+  "memorization": {
+   "title": "Memorización y generalización",
+   "simple": "Un eliminador de ruido perfecto devuelve exactamente los ejemplos de entrenamiento; no sale nada nuevo.",
+   "detail": "En esta lección los puntos generados caen justo sobre puntos de entrenamiento y las imágenes se vuelven copias de las de entrenamiento. Las redes neuronales reales no pueden aprender exactamente esta solución ideal; gracias a ese «defecto» mezclan ejemplos y crean imágenes nuevas. Copiar datos de entrenamiento es un riesgo que también se mide en los modelos reales."
+  }
+ },
+ "lessons": {
+  "linreg": {
+   "steps": [
+    [
+     "El problema",
+     "Tenemos puntos y buscamos la recta que mejor se ajusta a ellos. La recta tiene dos perillas: la pendiente w y la ordenada b."
+    ],
+    [
+     "¿Cuánto fallamos?",
+     "Mide en cada punto la distancia entre predicción y realidad, elévala al cuadrado y saca la media. Ese único número, la pérdida, es la nota del modelo."
+    ],
+    [
+     "¿Hacia dónde?",
+     "El gradiente apunta adonde la pérdida sube más rápido. Es la flecha del mapa de la derecha. Nosotros vamos al revés."
+    ],
+    [
+     "Un paso pequeño",
+     "w y b se movieron en contra del gradiente, un paso escalado por η. La recta está ahora un poco mejor."
+    ],
+    [
+     "Una y otra vez",
+     "Paso a paso, el camino de la derecha baja al valle. Elige ahora η = 0,3 a la izquierda: ¿qué pasa? Luego prueba η = 0,01."
+    ],
+    [
+     "Llegada",
+     "La recta que encontró el descenso de gradiente está muy cerca de la mejor recta calculada con fórmula. Las redes neuronales no tienen fórmula; este es el único camino."
+    ]
+   ],
+   "q": "¿Qué pasa si la tasa de aprendizaje es demasiado grande?",
+   "options": [
+    "El aprendizaje va más rápido y siempre mejor",
+    "Los pasos se pasan del fondo del valle y la pérdida puede crecer",
+    "No cambia nada",
+    "El modelo gana más parámetros"
+   ]
+  },
+  "logreg": {
+   "steps": [
+    [
+     "Una neurona",
+     "La regresión logística es una sola neurona: una suma ponderada y una sigmoide."
+    ],
+    [
+     "Sigmoide",
+     "Cuanto mayor es z, más se acerca p a 1. En la curva de la derecha cada punto está en su z."
+    ],
+    [
+     "Aprendizaje",
+     "El descenso de gradiente coloca la recta entre las clases; al crecer w la sigmoide se empina."
+    ],
+    [
+     "Frontera",
+     "Una neurona traza una recta. Para un círculo, ve a la lección Red neuronal."
+    ]
+   ],
+   "q": "¿Qué forma tiene la frontera de decisión de la regresión logística?",
+   "options": [
+    "Un círculo",
+    "Una recta",
+    "Una curva al azar",
+    "Una caja"
+   ]
+  },
+  "overfit": {
+   "steps": [
+    [
+     "Dos conjuntos",
+     "Entrenamos con los puntos azules y examinamos con los cuadrados naranjas."
+    ],
+    [
+     "Sube el grado",
+     "Al subir el grado la curva se vuelve más flexible. Mira las dos curvas de error de la derecha."
+    ],
+    [
+     "Forma de U",
+     "El error de entrenamiento siempre baja; el de validación primero baja y luego sube."
+    ],
+    [
+     "La elección",
+     "El mejor modelo se elige por el error de validación. Prueba otra vez con λ = 0,01."
+    ]
+   ],
+   "q": "¿Cuál es la señal del sobreajuste?",
+   "options": [
+    "Los dos errores son grandes",
+    "Error de entrenamiento pequeño, error de validación grande",
+    "Error de validación menor que el de entrenamiento",
+    "El modelo no aprende nada"
+   ]
+  },
+  "knn": {
+   "steps": [
+    [
+     "Aprendizaje perezoso",
+     "k-NN no hace nada al entrenar, guarda los datos."
+    ],
+    [
+     "Vecinos",
+     "Se buscan los k puntos más cercanos al punto nuevo."
+    ],
+    [
+     "Votación",
+     "Gana la mayoría."
+    ],
+    [
+     "Mapa",
+     "Aplicar la misma regla en todas partes da las regiones de decisión. Compara k = 1 y k = 31."
+    ]
+   ],
+   "q": "¿Por qué la precisión de entrenamiento es del 100 % con k = 1?",
+   "options": [
+    "El modelo es muy listo",
+    "Cada punto es su propio vecino más cercano",
+    "Los datos no tienen ruido",
+    "La votación siempre empata"
+   ]
+  },
+  "tree": {
+   "steps": [
+    [
+     "Una caja mezclada",
+     "Al principio todos los puntos están en una caja. El Gini mide lo mezclada que está."
+    ],
+    [
+     "Búsqueda",
+     "Se prueba cada umbral; se elige el que más baja el Gini."
+    ],
+    [
+     "División",
+     "La caja se corta en dos y cada parte repite el trabajo."
+    ],
+    [
+     "El árbol",
+     "El resultado es un árbol de preguntas de sí o no. Prueba otras profundidades."
+    ]
+   ],
+   "q": "¿Cómo elige un árbol de decisión una división?",
+   "options": [
+    "Al azar",
+    "El umbral que más baja la impureza de Gini",
+    "El borde más largo",
+    "El umbral que equilibra los recuentos"
+   ]
+  },
+  "kmeans": {
+   "steps": [
+    [
+     "Sin etiquetas",
+     "No conocemos el grupo de ningún punto. Es aprendizaje no supervisado: el algoritmo encontrará la estructura."
+    ],
+    [
+     "Centros al azar",
+     "Se eligieron k puntos al azar como centros. El resultado puede depender de esta elección."
+    ],
+    [
+     "Ir al más cercano",
+     "Cada punto toma el color del centro más cercano."
+    ],
+    [
+     "Ir al medio",
+     "Cada centro va a la media de su grupo. Luego se reasigna… Estos dos pasos se alternan."
+    ],
+    [
+     "Fin",
+     "Cuando ningún punto cambia de grupo, el algoritmo termina. Pon ahora k distinto del número real de grupos y mira qué pasa."
+    ]
+   ],
+   "q": "¿Adónde se mueve un centro de k-means en cada ronda?",
+   "options": [
+    "Al punto más lejano",
+    "A cualquier sitio al azar",
+    "A la media de los puntos de su grupo",
+    "Al medio de los otros centros"
+   ]
+  },
+  "mlp": {
+   "steps": [
+    [
+     "Una recta no basta",
+     "Ninguna recta sola separa estas dos clases. Probaremos una red con una capa oculta."
+    ],
+    [
+     "Pasada hacia delante",
+     "Sigue un punto: las entradas se multiplican por pesos y se suman…"
+    ],
+    [
+     "La curva",
+     "…y tanh las comprime. Este paso no lineal es el secreto de las fronteras curvas."
+    ],
+    [
+     "El error vuelve atrás",
+     "Se calcula la pérdida; la retropropagación encuentra la parte de culpa de cada peso."
+    ],
+    [
+     "Aprendizaje",
+     "Tras cientos de pasos la frontera se ajusta a la forma de los datos. Mira la curva de pérdida."
+    ],
+    [
+     "Suma de partes",
+     "Las líneas finas son las rectas de las neuronas ocultas. Pon 2 neuronas ocultas y prueba el círculo o la espiral."
+    ]
+   ],
+   "q": "Sin la función de activación (tanh), ¿qué podría dibujar la red?",
+   "options": [
+    "Fronteras más complejas",
+    "Solo una recta",
+    "Nada; no funcionaría",
+    "Solo círculos"
+   ]
+  },
+  "conv": {
+   "steps": [
+    [
+     "Imagen",
+     "Una imagen es una cuadrícula de números."
+    ],
+    [
+     "Filtro",
+     "El filtro 3×3 busca un patrón."
+    ],
+    [
+     "Deslizar",
+     "En cada posición el filtro multiplica y suma."
+    ],
+    [
+     "Encoger",
+     "ReLU y el max pooling simplifican el mapa. Elige otro filtro y compara."
+    ]
+   ],
+   "q": "¿Por qué se usa el mismo filtro en todas las posiciones?",
+   "options": [
+    "Por casualidad",
+    "Para encontrar el patrón esté donde esté en la imagen",
+    "Para encoger la imagen",
+    "Para separar los colores"
+   ]
+  },
+  "tokens": {
+   "steps": [
+    [
+     "Los modelos no leen letras",
+     "Un modelo de lenguaje ve el texto como una secuencia de números. Primero hay que cortar el texto en trozos."
+    ],
+    [
+     "Empezar por las letras",
+     "Cada palabra se parte en sus caracteres. Así el texto sería una secuencia larguísima."
+    ],
+    [
+     "Contar y fusionar",
+     "Los dos trozos que más a menudo van juntos se convierten en uno."
+    ],
+    [
+     "Aparecen las terminaciones",
+     "Tras unas cuantas fusiones, las raíces y terminaciones frecuentes se vuelven tokens. Escribe tu propio texto y prueba."
+    ]
+   ],
+   "q": "¿Qué dos trozos fusiona BPE en cada paso?",
+   "options": [
+    "Las dos primeras letras del alfabeto",
+    "El par que más a menudo va junto en el texto",
+    "Un par al azar",
+    "Las dos palabras más largas"
+   ]
+  },
+  "embed": {
+   "steps": [
+    [
+     "Compañía",
+     "Una palabra se conoce por las palabras que la rodean."
+    ],
+    [
+     "Contar",
+     "Se cuenta cada par de palabras dentro de la ventana."
+    ],
+    [
+     "Corregir",
+     "PPMI quita la frecuencia debida al azar."
+    ],
+    [
+     "Mapa",
+     "SVD da a cada palabra un vector; vectores cercanos son palabras parecidas."
+    ]
+   ],
+   "q": "¿Qué mide la similitud coseno?",
+   "options": [
+    "La longitud de los vectores",
+    "Lo parecidas que son las direcciones de los vectores",
+    "La longitud de la palabra",
+    "Lo frecuente que es la palabra"
+   ]
+  },
+  "attention": {
+   "steps": [
+    [
+     "Las palabras se volvieron números",
+     "Cada palabra tiene un vector de incrustación. Los dos últimos números son su posición."
+    ],
+    [
+     "Pregunta, etiqueta, contenido",
+     "Tres vectores de cada palabra: Q (lo que busco), K (lo que soy), V (lo que paso)."
+    ],
+    [
+     "¿Quién encaja con quién?",
+     "La pregunta de una palabra se compara con cada etiqueta; softmax lo convierte en porcentajes."
+    ],
+    [
+     "Contexto",
+     "La palabra reúne la información de las palabras que mira. El pronombre ahora lleva aquello a lo que se refiere."
+    ],
+    [
+     "El mapa",
+     "Cada fila del mapa es la atención de una palabra. Activa la máscara causal y mira cómo mira GPT."
+    ]
+   ],
+   "q": "En la atención, ¿cómo se calcula la salida de una palabra?",
+   "options": [
+    "Como una copia de la palabra con mayor puntuación",
+    "Como la suma de los vectores de valor ponderada por la atención",
+    "Como la media de todas las incrustaciones",
+    "Como la diferencia entre consulta y clave"
+   ]
+  },
+  "block": {
+   "steps": [
+    [
+     "Cabezas",
+     "Tres cabezas hacen tres preguntas distintas."
+    ],
+    [
+     "Residual",
+     "El resultado se suma a la entrada y se normaliza."
+    ],
+    [
+     "FFN",
+     "Cada palabra pasa por su propia pequeña red neuronal."
+    ],
+    [
+     "Otra vez",
+     "La salida tiene la forma de la entrada: los bloques se apilan."
+    ]
+   ],
+   "q": "¿Qué hace una conexión residual?",
+   "options": [
+    "Se salta la capa y descarta su salida",
+    "Suma la salida de la capa a su entrada",
+    "Ordena las palabras",
+    "Reinicia los pesos"
+   ]
+  },
+  "learnattn": {
+   "steps": [
+    [
+     "Tarea",
+     "Se busca el valor de la caja con la forma de la consulta."
+    ],
+    [
+     "Azar",
+     "Al principio la atención está repartida por todas partes."
+    ],
+    [
+     "Aprendizaje",
+     "El descenso de gradiente ajusta W_Q y W_K; la atención se concentra en la caja correcta."
+    ],
+    [
+     "La regla",
+     "La diagonal de la tabla: el modelo encontró la regla por sí solo."
+    ]
+   ],
+   "q": "¿Quién escribió la regla de atención en esta lección?",
+   "options": [
+    "Un programador a mano",
+    "Nadie; se aprendió con el entrenamiento",
+    "Se quedó al azar",
+    "Softmax"
+   ]
+  },
+  "sampling": {
+   "steps": [
+    [
+     "Un trabajo: la siguiente palabra",
+     "Un modelo de lenguaje solo hace esto: puntúa a cada candidata a siguiente palabra."
+    ],
+    [
+     "Temperatura",
+     "Las puntuaciones se dividen por T. Cambia T a la izquierda y mira cómo cambian las barras."
+    ],
+    [
+     "Probabilidad",
+     "Softmax convierte las puntuaciones en probabilidades."
+    ],
+    [
+     "El dado",
+     "Se saca un número al azar y se elige una palabra. ¡No siempre sale la más probable!"
+    ],
+    [
+     "Palabra a palabra",
+     "La palabra elegida se añade y el mismo bucle se repite. Así escribe también ChatGPT."
+    ]
+   ],
+   "q": "¿Qué pasa cuando sube la temperatura (T)?",
+   "options": [
+    "El modelo siempre elige la palabra más probable",
+    "La distribución se aplana y las palabras improbables salen más a menudo",
+    "El modelo va más rápido",
+    "El vocabulario crece"
+   ]
+  },
+  "beam": {
+   "steps": [
+    [
+     "Dos métodos",
+     "El voraz sigue un camino, la búsqueda en haz lleva B."
+    ],
+    [
+     "Expandir",
+     "A cada camino se le añaden sus continuaciones posibles."
+    ],
+    [
+     "Podar",
+     "Quedan los B mejores caminos."
+    ],
+    [
+     "La diferencia",
+     "La búsqueda en haz puede encontrar una frase más probable. Con B = 1 se vuelve voraz."
+    ]
+   ],
+   "q": "¿Qué es la búsqueda en haz con B = 1?",
+   "options": [
+    "Muestreo",
+    "Decodificación voraz",
+    "Top-k",
+    "Nada"
+   ]
+  },
+  "qlearn": {
+   "steps": [
+    [
+     "El mundo",
+     "El agente no conoce las reglas; encuentra las recompensas probando."
+    ],
+    [
+     "Un paso",
+     "Cada paso actualiza una casilla de la tabla Q."
+    ],
+    [
+     "Propagación",
+     "Los valores se propagan hacia atrás desde la meta."
+    ],
+    [
+     "Política",
+     "Seguir la Q más grande lleva a la meta. Prueba otros ε."
+    ]
+   ],
+   "q": "En la elección ε-voraz, ¿qué fija ε?",
+   "options": [
+    "El tamaño de la recompensa",
+    "La probabilidad de explorar al azar",
+    "La tasa de aprendizaje",
+    "El tamaño de la cuadrícula"
+   ]
+  },
+  "diffusion": {
+   "steps": [
+    [
+     "Datos",
+     "El modelo aprenderá a crear dobles de estos datos."
+    ],
+    [
+     "Añadir ruido",
+     "En el proceso hacia delante la forma desaparece en el ruido."
+    ],
+    [
+     "Quitar ruido",
+     "En el proceso inverso el ruido se limpia paso a paso."
+    ],
+    [
+     "Resultado",
+     "Forma a partir del ruido. Prueba también las pequeñas imágenes."
+    ]
+   ],
+   "q": "¿Qué parte de un modelo de difusión se aprende?",
+   "options": [
+    "El proceso hacia delante",
+    "El eliminador de ruido",
+    "El plan de ruido",
+    "El inicio aleatorio"
+   ]
+  }
+ }
+}

@@ -46,8 +46,18 @@ _FUNC = {
     "en": "the a an because and but with very of to in on for from at by into",
 }
 
+from .lexicon_more import (BEAM_STARTS_MORE, CORPUS_MORE, FEATURES_MORE, PRESETS_MORE, QK_MORE,  # noqa: E402
+                           STARTS_MORE, STOP_MORE, TOKEN_TEXTS, V_MORE, VERB_ENDINGS,
+                           WORDS_MORE)
+
+FEATURES.update(FEATURES_MORE)
+for _lang, _w in WORDS_MORE.items():
+    _LIVING[_lang], _NOUNS[_lang], _VERBS[_lang], _PRONOUNS[_lang], _ADJ[_lang], _FUNC[_lang] = _w
+
+LANGS_WITH_DATA = tuple(_LIVING)
+
 LEXICON: dict[str, dict[str, list[float]]] = {}
-for _lang in ("tr", "en"):
+for _lang in LANGS_WITH_DATA:
     lex: dict[str, list[float]] = {}
     for w in _LIVING[_lang].split():
         lex[w] = [1, 1, 0, 0, 0, 0]
@@ -63,7 +73,15 @@ for _lang in ("tr", "en"):
         lex[w] = [0, 0, 0, 0, 0, 1]
     LEXICON[_lang] = lex
 
-_TR_VERB_ENDINGS = ("dı", "di", "du", "dü", "tı", "ti", "tu", "tü", "mış", "miş", "muş", "müş", "yor", "ecek", "acak")
+VERB_ENDINGS["tr"] = ("dı", "di", "du", "dü", "tı", "ti", "tu", "tü", "mış", "miş", "muş", "müş", "yor", "ecek", "acak")
+VERB_ENDINGS["en"] = ("ed",)
+
+
+def lower(text: str, lang: str) -> str:
+    """Lower case; in Turkish and Azerbaijani dotted and dotless I stay apart (İ → i, I → ı)."""
+    if lang in ("tr", "az"):
+        text = text.replace("İ", "i").replace("I", "ı")
+    return text.lower().replace("i\u0307", "i")
 
 
 def features(word: str, lang: str) -> tuple[list[float], bool]:
@@ -71,25 +89,28 @@ def features(word: str, lang: str) -> tuple[list[float], bool]:
     lex = LEXICON.get(lang, LEXICON["en"])
     if word in lex:
         return list(lex[word]), False
-    if lang == "tr" and word.endswith(_TR_VERB_ENDINGS):
-        return [0, 0, 1, 0, 0, 0], True
-    if lang != "tr" and word.endswith("ed"):
+    ends = VERB_ENDINGS.get(lang, ())
+    if ends and word.endswith(ends):
         return [0, 0, 1, 0, 0, 0], True
     return [1, 0, 0, 0, 0, 0], True
 
 
 def embed(sentence: str, lang: str):
-    if lang == "tr":
-        sentence = sentence.replace("İ", "i").replace("I", "ı")
-    low = sentence.lower().replace("i\u0307", "i")
-    words = [w for w in re.split(r"\s+", re.sub(r"[.,;:!?\"'()…“”‘’]", " ", low)) if w][:12]
+    """Words of a sentence (lower case; German keeps its capital nouns on screen), their
+    embeddings and which of them were guessed."""
+    keep_case = lang == "de"
+    text = sentence if keep_case else lower(sentence, lang)
+    words = [w for w in re.split(r"\s+", re.sub(PUNCT, " ", text)) if w][:12]
     rows, guessed = [], []
     for w in words:
-        f, g = features(w, lang)
+        f, g = features(lower(w, lang) if keep_case else w, lang)
         rows.append(f)
         guessed.append(g)
     E = np.c_[np.array(rows, dtype=float).reshape(len(words), 6), positions(len(words))]
     return words, E, guessed
+
+
+PUNCT = r"[.,;:!?\"'()\[\]{}…“”‘’«»„،؛؟。，、！？]"
 
 
 # Position: two extra dimensions (cos, sin of position·θ). W_Q turns a word's own
@@ -150,6 +171,8 @@ WV = np.array([
 QK_CHANNELS = {"tr": ["kim?", "neyi?", "ait?", "nasıl?", "yakın·c", "yakın·s"],
                "en": ["who?", "what?", "belongs?", "how?", "near·c", "near·s"]}
 V_CHANNELS = {"tr": ["şey", "canlı", "eylem", "nitelik"], "en": ["thing", "alive", "action", "quality"]}
+QK_CHANNELS.update(QK_MORE)
+V_CHANNELS.update(V_MORE)
 
 PRESETS = {
     "tr": ["kedi sütü içti çünkü o acıkmıştı", "küçük köpek büyük topu getirdi", "öğrenci yeni kitabı okudu",
@@ -187,3 +210,17 @@ STARTS = {
     "tr": ["kedi", "köpek", "çocuk", "kız", "model", "öğretmen", "güneş", "veri"],
     "en": ["the", "a", "data"],
 }
+
+PRESETS.update(PRESETS_MORE)
+CORPUS.update(CORPUS_MORE)
+STARTS.update(STARTS_MORE)
+BEAM_STARTS.update(BEAM_STARTS_MORE)
+
+# word-vector lesson: the word whose neighbours are shown first
+EMBED_WORD = {"tr": "kedi", "en": "cat", "az": "pişik", "de": "Katze", "fr": "chat", "es": "gato", "ru": "кошка",
+              "ar": "القطة", "fa": "گربه", "zh": "猫"}
+
+
+def data_lang(lang: str) -> str:
+    """The language whose word data a lesson uses: the lesson language when mindz has data for it."""
+    return lang if lang in CORPUS else "en"

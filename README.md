@@ -40,7 +40,7 @@ Seventeen lessons in six chapters. Each runs a real algorithm and records every 
 - **Click to learn:** every element opens a short bubble; the right panel explains it at three levels (Simple · Detailed · Math) with links to related concepts; hovering shows the exact numbers.
 - **Lessons:** a guided lesson per topic, each step jumping to the moment it talks about, with a question at the end.
 - **Change everything:** learning rates, steps, noise, k, datasets, depth, hidden neurons, filters and pictures, your own text and sentences, temperature, top-k, top-p, beam width, exploration ε, seeds. The run is recomputed at once.
-- **Ten languages:** Türkçe, English, Azərbaycanca, Deutsch, Français, Español, Русский, العربية, فارسی, 中文 (right-to-left for Arabic and Persian). Interface and step narration are translated everywhere; the long concept texts are in Turkish and English, other languages show translated titles and the English text.
+- **Ten languages:** Türkçe, English, Azərbaycanca, Deutsch, Français, Español, Русский, العربية, فارسی, 中文 (right-to-left for Arabic and Persian). Everything is translated in every language: the interface, the narration of every step, all 119 concepts at three levels, the lessons and their questions. The word lessons (tokenization, word vectors, attention, Transformer block, next word, beam search) run on their own example sentences and a small corpus in each language.
 - **9 themes**, your own interface and number fonts and text sizes.
 
 ![Attention learns](docs/learned-attention.png)
@@ -123,7 +123,7 @@ mz update                                  # upgrade with this Python's pip
 mz -v
 ```
 
-`--lang tr` or `--lang en` may stand anywhere on the line; without it the system language is used.
+`--lang tr`, `--lang de`, `--lang zh` … (any of the ten codes) may stand anywhere on the line; without it the system language is used.
 
 ## Keyboard
 

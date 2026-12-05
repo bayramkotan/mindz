@@ -1,4 +1,5 @@
-"""Every concept mindz shows, explained at three levels in Turkish and English.
+"""Every concept mindz shows, explained at three levels in Turkish and English
+(the other eight languages are in locales/<code>.json).
 
 simple  everyday picture, no formulas
 detail  what really happens and why it matters
@@ -646,8 +647,8 @@ _c("generation",
 
 
 def get(key: str, lang: str = "tr") -> dict:
-    """Concept text in ``lang``. Languages other than Turkish and English take what their
-    locale file translates (at least the title) and English for the rest."""
+    """Concept text in ``lang``. Other languages take title, texts and (where the formula has
+    words in it) the formula from their locale file; anything missing falls back to English."""
     entry = G.get(key)
     if entry is None:
         raise KeyError(key)
@@ -656,7 +657,7 @@ def get(key: str, lang: str = "tr") -> dict:
     from .i18n import locale
     loc = locale(lang).get("concepts", {}).get(key, {})
     out = dict(entry["en"])
-    for f in ("title", "simple", "detail"):
+    for f in ("title", "simple", "detail", "math"):
         if loc.get(f):
             out[f] = loc[f]
     return out

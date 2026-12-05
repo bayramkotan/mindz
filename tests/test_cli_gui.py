@@ -54,6 +54,14 @@ def test_window_walks_every_topic(tmp_path):
                 w.player.seek(i, animate=False)
                 w.views[t].set_frame(i, 0.5)
                 w.views[t].grab()
+    for lang in ("az", "de", "fr", "es", "ru", "fa", "zh"):
+        w.set_lang(lang)
+        for t in topics.TOPICS:
+            w.select_topic(t)
+            w.player.seek(len(w.trace) - 1, animate=False)
+            w.views[t].set_frame(len(w.trace) - 1, 1.0)
+            w.views[t].grab()
+            w.show_concept(w.trace.frames[-1].concept, pin=True)
     w.set_theme("paper")
     w.select_topic("linreg")
     w._set_param("lr", 0.3)

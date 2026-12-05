@@ -76,7 +76,7 @@ def build(topic: str, lang: str = "en", **params) -> Trace:
           "learnattn": more_tf.build_learnattn, "beam": more_tf.build_beam, "qlearn": more_gen.build_qlearn,
           "diffusion": more_gen.build_diffusion}[topic]
     if topic in LANG_TOPICS:
-        return fn(lang=lang if lang in ("tr", "en") else "en", **p)
+        return fn(lang=lang if lang in lexicon.CORPUS else "en", **p)
     return fn(**p)
 
 
@@ -373,17 +373,16 @@ DEFAULT_TEXT = {
     "tr": "evler evlerde evde ev kitaplar kitaplarda kitap okullar okullarda okul",
     "en": "low lower lowest new newer newest wide wider widest slow slower slowest",
 }
+DEFAULT_TEXT.update({k: v[0] for k, v in lexicon.TOKEN_TEXTS.items()})
 WORD_MARK = "▁"
 
 
-PUNCT = r"[.,;:!?\"'()\[\]{}…“”‘’]"
+PUNCT = lexicon.PUNCT
 
 
 def lower(text: str, lang: str = "en") -> str:
-    """Lower case; Turkish dotted and dotless I are kept apart (İ → i, I → ı)."""
-    if lang == "tr":
-        text = text.replace("İ", "i").replace("I", "ı")
-    return text.lower().replace("i\u0307", "i")
+    """Lower case; Turkish and Azerbaijani dotted and dotless I are kept apart (İ → i, I → ı)."""
+    return lexicon.lower(text, lang)
 
 
 def split_words(text: str, lang: str = "en") -> list[str]:
